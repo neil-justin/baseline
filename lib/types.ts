@@ -137,6 +137,12 @@ export interface StudentState {
   decisions: {
     verifiedTransferred: string[]; // skills whose ·✓ transferred across a switch
   };
+  /** latest RIASEC interest attempt (authored corporate instrument) */
+  interest?: {
+    answers: Record<string, number>;
+    scores: Record<"R" | "I" | "A" | "S" | "E" | "C", number>;
+    takenAt: string;
+  };
   /** AR's presence factor (3 of 15): the declared entry; absent = not declared yet */
   presence?: PresenceDeclaration;
   /** the funnel-complete marker (2026-11-06): true once the onboarding goal

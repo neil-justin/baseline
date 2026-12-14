@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { actingStudentId, getCurrentProfile } from "@/lib/session";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import { chooseCareer, setTrack } from "@/lib/actions";
+import { scoreInterest, type InterestAnswers } from "@/lib/engines/interest";
 import { getCareer } from "@/lib/fixtures/catalog";
 
 export const runtime = "nodejs";
@@ -39,6 +40,7 @@ export async function POST(req: Request) {
     track?: unknown;
     program?: unknown;
     student?: unknown;
+    interest?: unknown;
   };
   const id = await actingStudentId(body.student);
   if (!id) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
@@ -54,6 +56,21 @@ export async function POST(req: Request) {
     }
   };
   const state = await db.getStudentState(id);
+  if (body.interest && typeof body.interest === "object") {
+    const answers: InterestAnswers = {};
+    for (const [key, value] of Object.entries(body.interest as Record<string, unknown>)) {
+      if (/^INT-[RIASEC]\d+$/.test(key) && typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5) {
+        answers[key] = value as 1 | 2 | 3 | 4 | 5;
+      }
+    }
+    if (Object.keys(answers).length > 0) {
+      state.interest = {
+        answers,
+        scores: scoreInterest(answers),
+        takenAt: new Date().toISOString(),
+      };
+    }
+  }
   const careerId = typeof body.careerId === "string" ? body.careerId : "";
   if (!careerId || !getCareer(careerId)) {
     return NextResponse.json({ error: "unknown career" }, { status: 400 });
