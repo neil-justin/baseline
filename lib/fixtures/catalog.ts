@@ -1,4 +1,5 @@
 import type { Career, CareerTrack } from "@/lib/types";
+import skillsOverlay from "./catalog-skills.json" with { type: "json" };
 
 /**
  * College-scope career catalog — 36 entry-level PH roles, transcribed verbatim
@@ -69,7 +70,7 @@ export function trackLabelOf(trackKey: string): string {
   return TRACKS.includes(trackKey as CareerTrack) ? TRACK_LABELS[trackKey as CareerTrack] : "";
 }
 
-export const CAREERS: Career[] = [
+const CAREERS_BASE: Career[] = [
   // == ─── Track 1 · Computer & IT (11: roster 2.1–2.9 + E1 + E4) ─────────────
   {
     // CANON LOCK (byte-identical rows): swd is Neil's seed role — the seed
@@ -1075,6 +1076,15 @@ export const CAREERS: Career[] = [
     ],
   },
 ];
+
+/** Mapped roles read their skill rows from the pinned O*NET overlay; the
+ *  two unmapped roles (ccqa, treasury) keep their PSOC maps. */
+const OVERLAY_SKILLS = skillsOverlay.skills as unknown as Record<string, Career["skills"]>;
+
+export const CAREERS: Career[] = CAREERS_BASE.map((career) => {
+  const skills = OVERLAY_SKILLS[career.id];
+  return skills && skills.length > 0 ? { ...career, skills } : career;
+});
 
 export function getCareer(id: string | null): Career | null {
   return CAREERS.find((c) => c.id === id) ?? null;

@@ -1,3 +1,4 @@
+import resourcesOverlay from "./resources-onet.json" with { type: "json" };
 import type { Resource } from "@/lib/types";
 
 /**
@@ -62,7 +63,7 @@ import type { Resource } from "@/lib/types";
 /** exists to satisfy lint on the section-comment style; real data below */
 export type { Resource as CatalogResource } from "@/lib/types";
 
-export const RESOURCES: Resource[] = [
+const RESOURCES_BASE: Resource[] = [
   // == ── Associate Software Developer (roster 2.1 · id swd) ─────────────────
   // canon demo row (locked): Neil's onboarding goal + PYTHON_CHECK
   // Wave B audit (2026-11-03): access/form drafted per-row from each row's
@@ -11159,6 +11160,12 @@ export const PURCHASE_BOOKS: PurchaseBook[] = [
     skillsAddressed: ["Sort & classify materials to filing rules", "Filing into storage (drawers/cabinets/boxes)", "Reprographics: photocopy, scan, fax"],
     careerId: "records",
   },
+];
+
+/** Coursera overlay for the mapped O*NET skill rows (pinned release). */
+export const RESOURCES: Resource[] = [
+  ...RESOURCES_BASE,
+  ...(resourcesOverlay.resources as unknown as Resource[]),
 ];
 
 export function getResourcesForCareer(careerId: string): Resource[] {

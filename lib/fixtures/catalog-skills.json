@@ -1,0 +1,2864 @@
+{
+  "source": "O*NET Web Services v2 · O*NET 31.0 · hot technologies, top 15 by employer percentage",
+  "fetchedAt": "2026-12-14",
+  "skills": {
+    "swd": [
+      {
+        "name": "Python",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "Amazon Web Services AWS software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Oracle Java",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "Structured query language SQL",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "JavaScript",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Microsoft Azure software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "Git",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "File versioning software"
+      },
+      {
+        "name": "Kubernetes",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Application server software"
+      },
+      {
+        "name": "Docker",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Application server software"
+      },
+      {
+        "name": "React",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "C#",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "C++",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "Google Angular",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Cascading style sheets CSS",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Linux",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      }
+    ],
+    "qa": [
+      {
+        "name": "Python",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "Atlassian JIRA",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Project management software"
+      },
+      {
+        "name": "Selenium",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Program testing software"
+      },
+      {
+        "name": "Structured query language SQL",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Oracle Java",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "JavaScript",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Jenkins CI",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Enterprise application integration software"
+      },
+      {
+        "name": "Amazon Web Services AWS software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Git",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "File versioning software"
+      },
+      {
+        "name": "C#",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "Linux",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Microsoft Azure software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "C++",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "GitHub",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Application server software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      }
+    ],
+    "ba": [
+      {
+        "name": "Structured query language SQL",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "SAP software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Atlassian JIRA",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Content workflow software"
+      },
+      {
+        "name": "Python",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "ServiceNow",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft Power BI",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Business intelligence and data analysis software"
+      },
+      {
+        "name": "Microsoft SharePoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Adobe Illustrator",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe Photoshop",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "AJAX",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Amazon DynamoDB",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base management system software"
+      }
+    ],
+    "its": [
+      {
+        "name": "Microsoft Active Directory",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Internet directory services software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "ServiceNow",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Apple macOS",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Linux",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Microsoft Azure software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "Microsoft Windows",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Structured query language SQL",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Apple iOS",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Adobe Creative Cloud software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe Illustrator",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe InDesign",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Desktop publishing software"
+      }
+    ],
+    "sysadmin": [
+      {
+        "name": "Linux",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Microsoft Active Directory",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Internet directory services software"
+      },
+      {
+        "name": "Microsoft Windows Server",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Microsoft Azure software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "Microsoft PowerShell",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "Python",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "Amazon Web Services AWS software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Structured query language SQL",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Ansible software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Expert system software"
+      },
+      {
+        "name": "Bash",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Red Hat Enterprise Linux",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "UNIX",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Microsoft SharePoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      }
+    ],
+    "dba": [
+      {
+        "name": "Structured query language SQL",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Python",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "Amazon Web Services AWS software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft Azure software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "Snowflake",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data mining software"
+      },
+      {
+        "name": "Apache Spark",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Business intelligence and data analysis software"
+      },
+      {
+        "name": "Microsoft Power BI",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Business intelligence and data analysis software"
+      },
+      {
+        "name": "Oracle Java",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "PostgreSQL",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object oriented data base management software"
+      },
+      {
+        "name": "Apache Kafka",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "Amazon Redshift",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Apache Airflow",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Procedure management software"
+      },
+      {
+        "name": "Microsoft SQL Server",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "NoSQL",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base management system software"
+      },
+      {
+        "name": "Scala",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      }
+    ],
+    "cybersec": [
+      {
+        "name": "Linux",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Microsoft Azure software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "Python",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "Splunk Enterprise",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Cloud-based management software"
+      },
+      {
+        "name": "Amazon Web Services AWS software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft PowerShell",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "UNIX",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "AJAX",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Amazon DynamoDB",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base management system software"
+      },
+      {
+        "name": "Amazon Elastic Compute Cloud EC2",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Amazon Redshift",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Amazon Web Services AWS CloudFormation",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Cloud-based management software"
+      }
+    ],
+    "webdev": [
+      {
+        "name": "JavaScript",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "React",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Cascading style sheets CSS",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Amazon Web Services AWS software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Hypertext markup language HTML",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Oracle Java",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "Git",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "File versioning software"
+      },
+      {
+        "name": "TypeScript",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "Python",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "Structured query language SQL",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Google Angular",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Node.js",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Docker",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Application server software"
+      },
+      {
+        "name": "Microsoft Azure software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "Kubernetes",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Application server software"
+      }
+    ],
+    "digart": [
+      {
+        "name": "Adobe Photoshop",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe Illustrator",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe Creative Cloud software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe After Effects",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Video creation and editing software"
+      },
+      {
+        "name": "Adobe InDesign",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Desktop publishing software"
+      },
+      {
+        "name": "Figma",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Graphical user interface development software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Hypertext markup language HTML",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Cascading style sheets CSS",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Canva",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "AJAX",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Apple macOS",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      }
+    ],
+    "da": [
+      {
+        "name": "Structured query language SQL",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft Power BI",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Business intelligence and data analysis software"
+      },
+      {
+        "name": "Python",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "SAP software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      },
+      {
+        "name": "Tableau",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Business intelligence and data analysis software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "R",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "Amazon Web Services AWS software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft Azure software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Salesforce software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Customer relationship management CRM software"
+      },
+      {
+        "name": "SAS",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Analytical or scientific software"
+      },
+      {
+        "name": "Snowflake",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data mining software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      }
+    ],
+    "soc": [
+      {
+        "name": "Linux",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Microsoft Azure software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "Python",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "Splunk Enterprise",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Cloud-based management software"
+      },
+      {
+        "name": "Amazon Web Services AWS software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft PowerShell",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "UNIX",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "AJAX",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Amazon DynamoDB",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base management system software"
+      },
+      {
+        "name": "Amazon Elastic Compute Cloud EC2",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Amazon Redshift",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Amazon Web Services AWS CloudFormation",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Cloud-based management software"
+      }
+    ],
+    "hra": [
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Microsoft Word",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Google Docs",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Microsoft Access",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft SharePoint",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Microsoft Visio",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Process mapping and design software"
+      },
+      {
+        "name": "Oracle PeopleSoft",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      },
+      {
+        "name": "SAP ERP",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      }
+    ],
+    "training": [
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Adobe After Effects",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Video creation and editing software"
+      },
+      {
+        "name": "Adobe Creative Cloud software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe Illustrator",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe InDesign",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Desktop publishing software"
+      },
+      {
+        "name": "Adobe Photoshop",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Cisco Webex",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Video conferencing software"
+      },
+      {
+        "name": "Django",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Epic Systems",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Medical software"
+      },
+      {
+        "name": "Hypertext markup language HTML",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "IBM SPSS Statistics",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Analytical or scientific software"
+      }
+    ],
+    "mkt": [
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Salesforce software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Customer relationship management CRM software"
+      },
+      {
+        "name": "Google Analytics",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data mining software"
+      },
+      {
+        "name": "Canva",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe Creative Cloud software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "TikTok",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Video creation and editing software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Adobe After Effects",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Video creation and editing software"
+      },
+      {
+        "name": "Adobe Illustrator",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe InDesign",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Desktop publishing software"
+      },
+      {
+        "name": "Adobe Photoshop",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Amazon Redshift",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      }
+    ],
+    "sales": [
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Salesforce software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Customer relationship management CRM software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Amazon Web Services AWS software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Apache Hadoop",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base management system software"
+      },
+      {
+        "name": "Google Analytics",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data mining software"
+      },
+      {
+        "name": "Google Workspace software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "HubSpot software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Sales and marketing software"
+      },
+      {
+        "name": "IBM SPSS Statistics",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Analytical or scientific software"
+      },
+      {
+        "name": "Intuit QuickBooks",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Accounting software"
+      },
+      {
+        "name": "Linux",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Microsoft Access",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft Azure software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      }
+    ],
+    "csr": [
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Adobe Creative Cloud software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe Illustrator",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe Photoshop",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Apple macOS",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Facebook",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Web page creation and editing software"
+      },
+      {
+        "name": "Google Docs",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Intuit QuickBooks",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Accounting software"
+      },
+      {
+        "name": "Kronos Workforce Timekeeper",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Time accounting software"
+      },
+      {
+        "name": "MEDITECH software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Medical software"
+      },
+      {
+        "name": "Microsoft Access",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      }
+    ],
+    "opsanalyst": [
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Structured query language SQL",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft Power BI",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Business intelligence and data analysis software"
+      },
+      {
+        "name": "Tableau",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Business intelligence and data analysis software"
+      },
+      {
+        "name": "Salesforce software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Customer relationship management CRM software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Python",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "Amazon Redshift",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Apache Hadoop",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base management system software"
+      },
+      {
+        "name": "Apache Hive",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base management system software"
+      },
+      {
+        "name": "Apple macOS",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Bash",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "C",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      }
+    ],
+    "purch": [
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Microsoft Word",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "SAP software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      },
+      {
+        "name": "Microsoft SharePoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Google Docs",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Intuit QuickBooks",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Accounting software"
+      },
+      {
+        "name": "Microsoft Access",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft Project",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Project management software"
+      },
+      {
+        "name": "Microsoft Visio",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Process mapping and design software"
+      },
+      {
+        "name": "Oracle Database",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Oracle PeopleSoft",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      }
+    ],
+    "events": [
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Adobe Creative Cloud software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe InDesign",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Desktop publishing software"
+      },
+      {
+        "name": "Adobe Photoshop",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "ESRI ArcGIS software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Geographic information system"
+      },
+      {
+        "name": "Facebook",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Web page creation and editing software"
+      },
+      {
+        "name": "Google Docs",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Hypertext markup language HTML",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Marketo Marketing Automation",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Sales and marketing software"
+      },
+      {
+        "name": "Microsoft Access",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft Project",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Project management software"
+      },
+      {
+        "name": "Microsoft Word",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      }
+    ],
+    "book": [
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Intuit QuickBooks",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Accounting software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "SAP software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Epic Systems",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Medical software"
+      },
+      {
+        "name": "Google Docs",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "MEDITECH software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Medical software"
+      },
+      {
+        "name": "Microsoft Access",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Microsoft Project",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Project management software"
+      },
+      {
+        "name": "Microsoft SharePoint",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Microsoft Windows",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Microsoft Word",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      }
+    ],
+    "acctclerk": [
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Intuit QuickBooks",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Accounting software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "SAP software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Epic Systems",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Medical software"
+      },
+      {
+        "name": "Google Docs",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "MEDITECH software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Medical software"
+      },
+      {
+        "name": "Microsoft Access",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Microsoft Project",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Project management software"
+      },
+      {
+        "name": "Microsoft SharePoint",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Microsoft Windows",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Microsoft Word",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      }
+    ],
+    "pay": [
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Workday software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      },
+      {
+        "name": "Kronos Workforce Timekeeper",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Time accounting software"
+      },
+      {
+        "name": "Intuit QuickBooks",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Accounting software"
+      },
+      {
+        "name": "Microsoft Access",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Microsoft Word",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Oracle PeopleSoft",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      },
+      {
+        "name": "SAP software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      }
+    ],
+    "fas": [
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Intuit QuickBooks",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Accounting software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "SAP software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Alteryx software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Business intelligence and data analysis software"
+      },
+      {
+        "name": "Epic Systems",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Medical software"
+      },
+      {
+        "name": "Google Docs",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Google Sheets",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "IBM SPSS Statistics",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Analytical or scientific software"
+      },
+      {
+        "name": "Intuit TurboTax",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Tax preparation software"
+      },
+      {
+        "name": "MEDITECH software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Medical software"
+      },
+      {
+        "name": "Microsoft Access",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      }
+    ],
+    "fin": [
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Microsoft Power BI",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Business intelligence and data analysis software"
+      },
+      {
+        "name": "SAP software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      },
+      {
+        "name": "Structured query language SQL",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Tableau",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Business intelligence and data analysis software"
+      },
+      {
+        "name": "Alteryx software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Business intelligence and data analysis software"
+      },
+      {
+        "name": "Apache Hive",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base management system software"
+      },
+      {
+        "name": "Google Docs",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "IBM SPSS Statistics",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Analytical or scientific software"
+      },
+      {
+        "name": "Intuit QuickBooks",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Accounting software"
+      },
+      {
+        "name": "Marketo Marketing Automation",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Sales and marketing software"
+      },
+      {
+        "name": "Microsoft Access",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      }
+    ],
+    "coll": [
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Microsoft Word",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "SAP software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      },
+      {
+        "name": "Intuit QuickBooks",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Accounting software"
+      },
+      {
+        "name": "MEDITECH software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Medical software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      }
+    ],
+    "credit": [
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Microsoft Word",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Microsoft SQL Server",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft Visual Basic",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "Microsoft Visual Basic for Applications VBA",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Development environment software"
+      },
+      {
+        "name": "Python",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Object or component oriented development software"
+      },
+      {
+        "name": "SAP software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      },
+      {
+        "name": "SAS",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Analytical or scientific software"
+      },
+      {
+        "name": "Structured query language SQL",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      }
+    ],
+    "teller": [
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Microsoft Windows",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Microsoft Word",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      }
+    ],
+    "audit": [
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Intuit QuickBooks",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Accounting software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "SAP software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Alteryx software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Business intelligence and data analysis software"
+      },
+      {
+        "name": "Epic Systems",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Medical software"
+      },
+      {
+        "name": "Google Docs",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Google Sheets",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "IBM SPSS Statistics",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Analytical or scientific software"
+      },
+      {
+        "name": "Intuit TurboTax",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Tax preparation software"
+      },
+      {
+        "name": "MEDITECH software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Medical software"
+      },
+      {
+        "name": "Microsoft Access",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      }
+    ],
+    "adminassoc": [
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Microsoft Word",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Adobe Creative Cloud software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe Illustrator",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe InDesign",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Desktop publishing software"
+      },
+      {
+        "name": "Adobe Photoshop",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Apache Cassandra",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base management system software"
+      },
+      {
+        "name": "Apache Hadoop",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base management system software"
+      },
+      {
+        "name": "Apache Hive",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base management system software"
+      },
+      {
+        "name": "Apache Tomcat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Web platform development software"
+      },
+      {
+        "name": "Apple macOS",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      }
+    ],
+    "clerk": [
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Intuit QuickBooks",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Accounting software"
+      },
+      {
+        "name": "Microsoft Word",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Google Workspace software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Adobe InDesign",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Desktop publishing software"
+      },
+      {
+        "name": "Facebook",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Web page creation and editing software"
+      },
+      {
+        "name": "Google Docs",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Henry Schein Dentrix",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Medical software"
+      },
+      {
+        "name": "MEDITECH software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Medical software"
+      },
+      {
+        "name": "Microsoft Access",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft Project",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Project management software"
+      }
+    ],
+    "encode": [
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Microsoft Word",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Google Docs",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Intuit QuickBooks",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Accounting software"
+      },
+      {
+        "name": "Microsoft Access",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "SAP software",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Enterprise resource planning ERP software"
+      }
+    ],
+    "desk": [
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Microsoft Word",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Google Docs",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Intuit QuickBooks",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Accounting software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Microsoft Windows",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      }
+    ],
+    "execsec": [
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Google Workspace software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Word",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "SAP Concur",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Accounting software"
+      },
+      {
+        "name": "Zoom",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Video conferencing software"
+      },
+      {
+        "name": "Microsoft SharePoint",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Adobe Illustrator",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Adobe InDesign",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Desktop publishing software"
+      },
+      {
+        "name": "Adobe Photoshop",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Graphics or photo imaging software"
+      },
+      {
+        "name": "Apple macOS",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      },
+      {
+        "name": "Cisco Webex",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Video conferencing software"
+      }
+    ],
+    "records": [
+      {
+        "name": "Microsoft Office software",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Office suite software"
+      },
+      {
+        "name": "Microsoft Excel",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Spreadsheet software"
+      },
+      {
+        "name": "Microsoft Outlook",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Electronic mail software"
+      },
+      {
+        "name": "Microsoft Word",
+        "tier": "core",
+        "sourceTag": "O*NET",
+        "what": "Word processing software"
+      },
+      {
+        "name": "Adobe Acrobat",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Intuit QuickBooks",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Accounting software"
+      },
+      {
+        "name": "Microsoft Access",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Data base user interface and query software"
+      },
+      {
+        "name": "Microsoft PowerPoint",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Presentation software"
+      },
+      {
+        "name": "Microsoft SharePoint",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Document management software"
+      },
+      {
+        "name": "Microsoft Windows",
+        "tier": "secondary",
+        "sourceTag": "O*NET",
+        "what": "Operating system software"
+      }
+    ]
+  }
+}
