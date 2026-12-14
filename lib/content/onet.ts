@@ -47,6 +47,8 @@ export interface CareerMatch {
 export interface HardSkill {
   name: string;
   category: string;
+  /** O*NET marks this as a hot technology */
+  hot: boolean;
   inDemand: boolean;
   /** share of employers requiring this tool, when O*NET reports one */
   percentage: number | null;
@@ -176,8 +178,8 @@ export async function getHardSkills(soc: string): Promise<HardSkill[]> {
   const data = await get<{
     category: {
       title: string;
-      example?: { title: string; in_demand?: boolean; percentage?: number }[];
-      example_more?: { title: string; in_demand?: boolean; percentage?: number }[];
+      example?: { title: string; hot_technology?: boolean; in_demand?: boolean; percentage?: number }[];
+      example_more?: { title: string; hot_technology?: boolean; in_demand?: boolean; percentage?: number }[];
     }[];
   }>(`/online/occupations/${soc}/summary/technology_skills`, { start: 1, end: 100 });
 
@@ -185,6 +187,7 @@ export async function getHardSkills(soc: string): Promise<HardSkill[]> {
     [...(category.example ?? []), ...(category.example_more ?? [])].map((example) => ({
       name: example.title,
       category: category.title,
+      hot: example.hot_technology === true,
       inDemand: example.in_demand === true,
       percentage: example.percentage ?? null,
     }))
