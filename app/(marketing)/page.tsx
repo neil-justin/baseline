@@ -100,7 +100,17 @@ const ICON_STEPS = {
   extra: "M4 6h.01M4 12h.01M4 18h.01",
 };
 
-export default async function LandingPage() {
+export default async function LandingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ code?: string }>;
+}) {
+  /* Supabase falls back to the Site URL when the redirect allowlist lacks the
+     callback path, so an OAuth/recovery code can land here. Forward it to the
+     PKCE exchange instead of rendering the marketing page. */
+  const { code } = await searchParams;
+  if (code) redirect(`/auth/confirm?code=${encodeURIComponent(code)}&via=google&next=/auth/google`);
+
   await authedRedirect();
 
   return (
