@@ -393,7 +393,7 @@ export default function Onboarding({
           <div className="ob-band-who">
             <span className="ob-band-name">Getting started</span>
             <span className="ob-band-meta">
-              Five short steps — about 15 minutes.
+              Three short steps — a few minutes.
             </span>
           </div>
           <nav className="ob-steps-strip" aria-label="Onboarding steps" data-now={step}>
@@ -804,9 +804,7 @@ function Reveal({
     <section className="ob-screen">
       <div className="screen-head">
         <h1>Your starting line</h1>
-        <p>
-          Every number reads the same way: only verified and checked bars count — nothing else feeds your score. You&apos;ll move it by building the skills your pathway queues.
-        </p>
+        <p>Your baseline before training. It moves as you close skills on your pathway.</p>
       </div>
       <div className="panel readout">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12 }}>

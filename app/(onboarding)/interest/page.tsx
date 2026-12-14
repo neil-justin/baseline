@@ -4,13 +4,14 @@ import { ArrowLeft } from "lucide-react";
 import { db } from "@/lib/db";
 import { requireStudent } from "@/lib/session";
 import InterestSitting from "./InterestSitting";
+import { INTEREST_ITEMS } from "@/lib/fixtures/interest";
 import "./interest.css";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Interest check — Baseline",
-  description: "Thirty work-activity items; the result ranks the careers that fit you.",
+  description: "A short work-activity check; the result ranks the careers that fit you.",
 };
 
 /**
@@ -32,7 +33,7 @@ export default async function InterestPage() {
           <div className="who">
             <h1 className="t">What are you into?</h1>
             <p className="m">
-              Thirty quick items. No wrong answers — your latest check ranks the roles on Careers.
+              {INTEREST_ITEMS.length} quick items. No wrong answers — your latest check ranks the roles on Careers.
             </p>
           </div>
         </div>

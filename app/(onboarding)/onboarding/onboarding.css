@@ -1232,3 +1232,22 @@
   max-width: 600px;
   margin-inline: auto;
 }
+/* ---------- redesign pass (v9 spacing): fill the column, kill the void ----------
+   Short steps (track/program/branch) centered small cards in a 720px column
+   over a 1020 shell — most of the viewport was empty ground. Widen the shell,
+   give pick-cards roomier rows, tighten the band-to-content gap. */
+.v7ob .ob-shell { max-width: 1180px; }
+.v7ob .ob-screen { max-width: 880px; }
+.v7ob .ob-screen.wide { max-width: 1180px; }
+.v7ob .screen-head { max-width: none; margin-bottom: 22px; }
+.v7ob .strand-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.v7ob .strand-card { padding: 22px; }
+.v7ob .strand-card .t-tag { font-size: 13.5px; }
+.v7ob .ob-branch { max-width: none; }
+.v7ob .ob-branch .card { padding: 22px; }
+.v7ob .ob-cards { max-width: none; }
+.v7ob .ob-band { margin-bottom: 20px; }
+.v7ob .ob-quizcard { max-width: 760px; }
+@media (max-width: 720px) {
+  .v7ob .strand-grid { grid-template-columns: 1fr; }
+}

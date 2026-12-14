@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/skeleton";
 /**
  * /onboarding route skeleton (2026-11-06, mirrored per userwalk): it shows
  * what the rest of the page will look like — the stepper header card
- * ("Getting started" bar + 5 chip circles + STEP N bar) and then the
+ * ("Getting started" bar + 3 step chips + STEP N bar) and then the
  * Background step's own content — centered title bar + the 4-card track
  * grid with its card anatomy (bold name bar → tagline ϩbars → count bar).
  * The program select is a SEPARATE page now, so this skeleton must NOT
@@ -22,7 +22,7 @@ export default function Loading() {
             <Skeleton className="skel-count" />
           </div>
           <div className="ob-head-steps">
-            {Array.from({ length: 5 }, (_, i) => (
+            {Array.from({ length: 3 }, (_, i) => (
               <span key={i} className="skel-chipset">
                 <Skeleton className="skel-num" />
                 <Skeleton className="skel-label" />
