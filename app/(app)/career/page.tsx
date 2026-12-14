@@ -140,6 +140,12 @@ export default async function CareerPage() {
   }));
 
   const props: CareerProps = {
+    interest: {
+      scores: state.interest?.scores ?? null,
+      takenAt: state.interest
+        ? new Date(state.interest.takenAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })
+        : null,
+    },
     card,
     verifiedBars,
     activeGoal: activeGoal

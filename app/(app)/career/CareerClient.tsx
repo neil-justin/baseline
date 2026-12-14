@@ -8,6 +8,7 @@ import { SegRubricBar, VBadge } from "@/components/instrument";
 import { rubricParts } from "@/lib/engines/rubric";
 import { roundHalfDown, WEIGHTS, type Score } from "@/lib/engines/score";
 import { reassessDisplay, reassessWhat, shortSkill } from "./career-copy";
+import InterestPanel from "./InterestPanel";
 import type { CareerProps, RoleRowData, VerifiedBarData } from "./types";
 import { degreeGateAllows } from "@/lib/degree-gate";
 
@@ -115,6 +116,7 @@ function BarLabel(score: Score, sub: string): string {
 }
 
 export default function CareerClient({
+  interest,
   card,
   verifiedBars,
   activeGoal,
@@ -422,6 +424,7 @@ export default function CareerClient({
 
   return (
     <div className="v7career">
+      <InterestPanel scores={interest.scores} takenAt={interest.takenAt} />
       {/* ============================================================
           VIEW · Careers — default state (one list, zero sub-tabs)
           ============================================================ */}

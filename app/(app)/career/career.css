@@ -849,3 +849,19 @@
 }
 .v7career .d-grid { gap: 14px 32px; }
 .v7career .d-block.d-wide { margin-top: 8px; padding-top: 16px; }
+
+/* ---------- interest card ---------- */
+
+.v7career .interest-card { margin-bottom: 12px; }
+.v7career .interest-card .head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--v-rows);
+}
+.v7career .interest-card .head b { font: 500 14px/1.4 Roboto, system-ui, sans-serif; color: var(--v-ink); }
+.v7career .interest-card .head .num { font: 400 12.5px Roboto, system-ui, sans-serif; color: var(--v-ink2); }
+.v7career .interest-areas { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 0 0; }
+.v7career .interest-foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px;
+  padding-top: 12px;
+}
+.v7career .interest-foot span { font: 400 12.5px/1.5 Roboto, system-ui, sans-serif; color: var(--v-ink2); }

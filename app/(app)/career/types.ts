@@ -71,6 +71,11 @@ export interface CareerCardData {
 }
 
 export interface CareerProps {
+  /** latest interest profile (null = not taken) — the card retakes it in place */
+  interest: {
+    scores: Record<"R" | "I" | "A" | "S" | "E" | "C", number> | null;
+    takenAt: string | null;
+  };
   /** null = undecided student → the current-career card shows the browse CTA default */
   card: CareerCardData | null;
   /** all proven skills on the profile (verified ·✓ / checked ·✓✓), any career */
