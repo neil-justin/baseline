@@ -25,7 +25,6 @@ export type DraftStep =
   | "careers"
   | "quiz"
   | "cards"
-  | "goal"
   | "reveal";
 
 /** Schema v2 — every field optional except the identity + step + stamp.

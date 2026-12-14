@@ -41,7 +41,6 @@ export function SkeletonBlock({
 export function SkeletonCareerCard() {
   return (
     <div className="skel-card" aria-hidden="true">
-      <Skeleton className="skel-fit" />
       <Skeleton className="skel-name" />
       <Skeleton />
       <Skeleton />

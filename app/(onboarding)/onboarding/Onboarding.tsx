@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Check, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import { SegRubricBar } from "@/components/instrument";
-import { Skeleton, SkeletonBlock, SkeletonQuestionCard } from "@/components/skeleton";
+import { Skeleton, SkeletonBlock } from "@/components/skeleton";
 import { CAREERS, TRACKS, TRACK_LABELS, trackLabelOf } from "@/lib/fixtures/catalog";
 import { RESOURCES } from "@/lib/fixtures/resources";
 import { canonProgramsOf } from "@/lib/fixtures/programs";
@@ -13,13 +13,12 @@ import { degreeGateAllows } from "@/lib/degree-gate";
 import {
   scoreInterest,
   rankCareers,
-  rankLetters,
   lowConfidence,
   type InterestAnswers,
 } from "@/lib/engines/interest";
 import { openSkills, stageOne } from "@/lib/engines/gaps";
 import { WEIGHTS } from "@/lib/engines/score";
-import { GOAL_SUGGESTION, TRACK_TAGLINES } from "./banks";
+import { TRACK_TAGLINES } from "./banks";
 import type { Career, Goal } from "@/lib/types";
 import {
   clearDraft,
@@ -44,7 +43,9 @@ import {
  *   a persistent "COMPETENCY n OF 7 · title" sub-label + "QUESTION k OF
  *   42" counter, Back crossing competency boundaries naturally, ONE
  *   final POST /api/assessment (payload byte-same) →
- * GOAL: suggestion card → reveal (starting-line copy).
+ * the career pick commits AND stamps onboarding finished
+ *   (POST /api/onboarding/finish — the stamp the retired goal
+ *   step carried) → reveal (starting-line copy).
  *
  * Evidence states per product truth: Likert ratings alone → CLAIMED; a
  * competency is VERIFIED ⇔ BOTH of its MCQs are answered correctly in the
@@ -71,10 +72,9 @@ const STEP_OF: Record<Screen, number> = {
   careers: 2,
   quiz: 2,
   cards: 2,
-  goal: 3,
   reveal: 3,
 };
-const STEP_LABELS = ["Background", "Career", "Goal"];
+const STEP_LABELS = ["Background", "Career", "Starting line"];
 
 /** Steps whose state the restore banner can actually rebuild. Screens that
  * need a server round-trip artifact (the NACE grade) fall back in restore. */
@@ -85,7 +85,6 @@ const RESUMABLE: Screen[] = [
   "careers",
   "quiz",
   "cards",
-  "goal",
   "reveal",
 ];
 
@@ -149,9 +148,7 @@ export default function Onboarding({
    * no flash on plain reload) */
   const [restored, setRestored] = useState<OnboardingDraft | null>(null);
   const [draftResolved, setDraftResolved] = useState(false);
-  /* step ⑤ Goal + reveal */
-  const [goalTitle, setGoalTitle] = useState("");
-  const [goalToast, setGoalToast] = useState<string | null>(null);
+  /* reveal */
   const [view, setView] = useState<StateView | null>(null);
   const [armed, setArmed] = useState(false);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -163,10 +160,7 @@ export default function Onboarding({
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    // OB-4 pre-fill: the goal card mounts with the suggested title (OB-4.2),
-    // editable inline; leaving the screen resets it for the next pass.
-    if (screen === "goal" && sug) setGoalTitle(sug.title);
-  }, [screen]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [screen]);
 
   useEffect(
     () => () => {
@@ -222,10 +216,10 @@ export default function Onboarding({
 
     const answers = d.interest ?? {};
     const allAnswered = INTEREST_ITEMS.every((it) => answers[it.id] != null);
-    let target: DraftStep = RESUMABLE.includes(d.step) ? d.step : d.careerId ? "goal" : "careers";
+    let target: DraftStep = RESUMABLE.includes(d.step) ? d.step : d.careerId ? "reveal" : "careers";
     if (target === "quiz" && allAnswered) target = "cards";
     if ((target === "careers" || target === "quiz" || target === "cards") && d.careerId) {
-      target = "goal";
+      target = "reveal";
     }
     setRestored(null);
     setScreen(target);
@@ -248,8 +242,6 @@ export default function Onboarding({
     setCareerId(null);
     setInterest({});
     setQi(0);
-    setGoalTitle("");
-    setGoalToast(null);
     setView(null);
     setScreen("strand");
   }
@@ -275,7 +267,7 @@ export default function Onboarding({
   /** the computed ranking — gate FIRST (lib/degree-gate.ts semantics via the
    *  shared predicate), RIASEC order only; canon roster order breaks ties. */
   function suggestionResults() {
-    if (!strand) return { top: [], low: false, topLetters: [] as ReturnType<typeof rankLetters> };
+    if (!strand) return { top: [], low: false };
     const scores = scoreInterest(
       Object.fromEntries(
         Object.entries(interest).filter(([, v]) => v >= 1 && v <= 5)
@@ -285,7 +277,6 @@ export default function Onboarding({
     return {
       top: rankCareers(scores, trackCareers, gate).slice(0, 3),
       low: lowConfidence(scores),
-      topLetters: rankLetters(scores),
     };
   }
 
@@ -295,7 +286,7 @@ export default function Onboarding({
 
   async function commitCareer(id: string) {
     setCareerId(id);
-    saveDraft(studentId, { step: "goal", careerId: id });
+    saveDraft(studentId, { step: "reveal", careerId: id });
     setCommitting(true);
     try {
       const res = await fetch("/api/career", {
@@ -306,50 +297,19 @@ export default function Onboarding({
       if (!res.ok && !/already/i.test(await res.text().catch(() => ""))) {
         console.warn("career commit failed", res.status);
       }
+      /* the pick completes onboarding — stamp it here (the retired
+         goal step carried the stamp via /api/goal + finish) */
+      fetch("/api/onboarding/finish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ student: studentId }),
+      }).catch(() => {});
     } catch {
       /* offline store is the demo — the draft keeps the funnel walkable */
     } finally {
       setCommitting(false);
-      go("goal");
+      go("reveal");
     }
-  }
-
-  /* ---- step ⑤ Goal ---- */
-  const sug = GOAL_SUGG(((careerId && GOAL_SUGGESTION[careerId]) || (career ? GOAL_SUGGESTION[career.id] : null)) ?? null, career);
-
-  async function setGoal() {
-    if (!career || !sug) return;
-    const edited = goalTitle !== sug.title;
-    let note = "Goal set. It's now on your Progress page.";
-    try {
-      const res = await fetch("/api/goal", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          student: studentId,
-          title: goalTitle,
-          type: "training",
-          resourceId: sug.resourceId,
-          skill: sug.skill,
-        }),
-      });
-      const data = await res.json();
-      if (!edited && typeof data?.note === "string") note = data.note;
-    } catch {
-      /* offline store is the demo; the local toast copy above still stands */
-    }
-    setGoalToast(edited ? "Goal updated." : note);
-    timers.current.push(setTimeout(() => go("reveal"), 1100));
-  }
-
-  function skipGoal() {
-    // the skip-side completion stamp — skip completes onboarding too
-    fetch("/api/onboarding/finish", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ student: studentId }),
-    }).catch(() => {});
-    go("reveal");
   }
 
   /* ---- reveal — every number fetched/engine-derived, never painted ---- */
@@ -369,8 +329,8 @@ export default function Onboarding({
   const step = STEP_OF[screen];
 
   /* audit round 2026-11-06: on narrow screens the steps strip scrolls —
-     keep the CURRENT step in view wherever the walk lands (asses/goal
-     screens sit off-canvas at 390 otherwise). DOM-only, layout-property
+     keep the CURRENT step in view wherever the walk lands (cards/
+     reveal screens sit off-canvas at 390 otherwise). DOM-only, layout-property
      free (scrollLeft is the strip's own scroll — CLS-contract safe). */
   useEffect(() => {
     const strip = document.querySelector<HTMLElement>(".ob-steps-strip");
@@ -479,9 +439,10 @@ export default function Onboarding({
             </button>
             <div className="screen-head" style={{ marginTop: 12 }}>
               <h1>Your program</h1>
+              <p>Careers are mapped to programs — pick yours to see the ones you can start from.</p>
             </div>
             <div className="panel ob-program">
-              <div style={{ padding: "16px 16px 16px" }}>
+              <div style={{ padding: "28px" }}>
                 <label className="q-skill-tag" htmlFor="ob-program">
                   Program
                 </label>
@@ -523,9 +484,20 @@ export default function Onboarding({
             <div className="ob-branch">
               <button className="panel card" type="button" onClick={() => go("careers")}>
                 <h3>Yes — I know what I want to do</h3>
+                <p className="branch-sub">
+                  {program
+                    ? `See the careers mapped to ${program}, and pick one.`
+                    : "See the careers in your track, and pick one."}
+                </p>
+                <ArrowRight className="branch-arrow" size={20} aria-hidden="true" />
               </button>
               <button className="panel card" type="button" onClick={() => { setQi(0); go("quiz"); }}>
                 <h3>No — help me figure it out</h3>
+                <p className="branch-sub">
+                  Answer {INTEREST_ITEMS.length} short statements — we&apos;ll rank careers by how
+                  you answer.
+                </p>
+                <ArrowRight className="branch-arrow" size={20} aria-hidden="true" />
               </button>
             </div>
           </section>
@@ -540,10 +512,17 @@ export default function Onboarding({
           if (committing) {
             return (
               <section className="ob-screen" aria-live="polite" aria-busy="true">
-                {/* fix 3 (2026-11-06): the skeleton is pre-shaped for the
-                    INCOMING screen — the commit's destination is the verify
-                    question card, not the picker grid being left behind */}
-                <SkeletonQuestionCard options={4} className="skel-nace" />
+                {/* pre-shaped for the INCOMING screen — the commit's
+                    destination is the reveal, not the picker grid */}
+                <div className="skel-head">
+                  <Skeleton />
+                  <Skeleton />
+                </div>
+                <SkeletonBlock lines={6} className="skel-single" />
+                <SkeletonBlock lines={4} className="skel-single" />
+                <div className="ob-ctas">
+                  <Skeleton className="skel-pill" />
+                </div>
               </section>
             );
           }
@@ -555,27 +534,39 @@ export default function Onboarding({
             <div className="screen-head" style={{ marginTop: 12 }}>
               <h1>Careers that map to {program}.</h1>
             </div>
-            {/* fix 5 (2026-11-06): the picker rides the SAME card anatomy +
-                grid as the ranked-cards screen (fit line → name → summary →
-                core-skill count → Choose pill). The fit line is the
-                program-fit pattern — no quiz answers exist here, so no
-                fake interest copy. */}
+            {/* the picker rides the SAME card anatomy + grid as the
+                ranked-cards screen (name → summary → ruled footer:
+                core-skill count + Choose pill) */}
             <div className={`ob-cards${gated.length <= 2 ? " ob-cards-solo" : ""}`}>
-              {gated.map((c) => (
-                <div key={c.id} className="panel card">
-                  <p className="fit-line">A direct start from your program&apos;s core subjects.</p>
+              {gated.map((c) => {
+                const core = c.skills.filter((s) => s.tier === "core");
+                return (
+                <button
+                  key={c.id}
+                  type="button"
+                  className="panel card"
+                  aria-label={`Choose ${c.name}`}
+                  onClick={() => commitCareer(c.id)}
+                >
                   <h3>{c.name}</h3>
                   <p className="c-line">{c.roleSummary}</p>
-                  <p className="c-line">
-                    <b>{c.skills.filter((s) => s.tier === "core").length} core skills</b> to build
-                  </p>
-                  <div className="c-cta">
-                    <button className="btn btn-ghost" type="button" onClick={() => commitCareer(c.id)}>
-                      Choose {c.name}
-                    </button>
+                  <div className="c-chips">
+                    {core.slice(0, 3).map((s) => (
+                      <span key={s.name} className="chip c-grey">{s.name}</span>
+                    ))}
+                    {core.length > 3 && <span className="chip c-grey">+{core.length - 3} more</span>}
                   </div>
-                </div>
-              ))}
+                  <div className="c-foot">
+                    <p className="c-line c-skills">
+                      <b>{core.length} core skills</b> to build
+                    </p>
+                    <span className="c-go" aria-hidden="true">
+                      <ArrowRight size={18} />
+                    </span>
+                  </div>
+                </button>
+                );
+              })}
             </div>
             {gated.length === 0 && (
               <p className="ob-note">
@@ -654,14 +645,21 @@ export default function Onboarding({
           if (committing) {
             return (
               <section className="ob-screen" aria-live="polite" aria-busy="true">
-                {/* fix 3 (2026-11-06): same — the ranked pick's commit also
-                    walks to the verify question card, so its skeleton is the
-                    question-card shape (not the outgoing card grid) */}
-                <SkeletonQuestionCard options={4} className="skel-nace" />
+                {/* same: the ranked pick's commit walks to the reveal,
+                    so its skeleton is the reveal shape, not the card grid */}
+                <div className="skel-head">
+                  <Skeleton />
+                  <Skeleton />
+                </div>
+                <SkeletonBlock lines={6} className="skel-single" />
+                <SkeletonBlock lines={4} className="skel-single" />
+                <div className="ob-ctas">
+                  <Skeleton className="skel-pill" />
+                </div>
               </section>
             );
           }
-          const { top, low, topLetters } = suggestionResults();
+          const { top } = suggestionResults();
           const solo = top.length <= 2;
           return (
             <section className={`ob-screen${solo ? " ob-solo" : " wide"}`}>
@@ -670,31 +668,45 @@ export default function Onboarding({
               </button>
               <div className="screen-head" style={{ marginTop: 12 }}>
                 <h1>Careers that fit how you answered</h1>
-                <p>Pick the one that feels right.</p>
               </div>
-              {low && (
-                <p className="ob-note">
-                  Not a strong signal — here&apos;s your program&apos;s careers, lightly ranked.
-                </p>
-              )}
               <div className={`ob-cards${solo ? " ob-cards-solo" : ""}`}>
-                {top.map((r) => {
+                {top.map((r, i) => {
                   const c = getCareer(r.careerId);
                   if (!c) return null;
+                  const core = c.skills.filter((s) => s.tier === "core");
                   return (
-                    <div key={c.id} className="panel card">
-                      <p className="fit-line">{plainFitLine(topLetters, r.matchedLetters)}</p>
-                      <h3>{c.name}</h3>
-                      <p className="c-line">{c.roleSummary}</p>
-                      <p className="c-line">
-                        <b>{c.skills.filter((s) => s.tier === "core").length} core skills</b> to build
-                      </p>
-                      <div className="c-cta">
-                        <button className="btn btn-ghost" type="button" onClick={() => commitCareer(c.id)}>
-                          Choose {c.name}
-                        </button>
+                    <button
+                      key={c.id}
+                      type="button"
+                      className="panel card"
+                      aria-label={`Choose ${c.name}`}
+                      onClick={() => commitCareer(c.id)}
+                    >
+                      <div className="card-title-row">
+                        <span className="sr-only">Rank {i + 1}. </span>
+                        <h3>{c.name}</h3>
+                        {top.length > 1 && (
+                          <span className="ob-rank num" aria-hidden="true">
+                            {i + 1}
+                          </span>
+                        )}
                       </div>
-                    </div>
+                      <p className="c-line">{c.roleSummary}</p>
+                      <div className="c-chips">
+                        {core.slice(0, 3).map((s) => (
+                          <span key={s.name} className="chip c-grey">{s.name}</span>
+                        ))}
+                        {core.length > 3 && <span className="chip c-grey">+{core.length - 3} more</span>}
+                      </div>
+                      <div className="c-foot">
+                        <p className="c-line c-skills">
+                          <b>{core.length} core skills</b> to build
+                        </p>
+                        <span className="c-go" aria-hidden="true">
+                          <ArrowRight size={18} />
+                        </span>
+                      </div>
+                    </button>
                   );
                 })}
               </div>
@@ -707,41 +719,7 @@ export default function Onboarding({
           );
         })()}
 
-        {/* ============ ⑤ Goal suggestion ============ */}
-        {screen === "goal" && career && sug && (
-          <section className="ob-screen">
-            <div className="screen-head" style={{ marginTop: 12 }}>
-              <h1>Set your first goal</h1>
-              <p>One goal is enough to start. We picked it from your first gap.</p>
-            </div>
-            <div className="panel nextcard">
-              {/* fix 5 (2026-11-06): the suggestion is a READ-ONLY display —
-                  plain text (no input affordance, no EDIT hint). The student's
-                  only actions here are Set this goal / Skip for now; edits
-                  happen later in-app. Same data write on Set. */}
-              <h3>{goalTitle || "Your first goal"}</h3>
-              <p className="n-target">{goalTargetLine(sug.resourceId)}</p>
-              <p className="n-why">
-                Closes your first gap in {sug.skill} — the top skill for {career.name}.
-              </p>
-              <div className="n-cta" style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                <button className="btn btn-primary" onClick={setGoal}>
-                  Set this goal
-                </button>
-                <button className="ob-quiet" type="button" onClick={skipGoal}>
-                  Skip for now
-                </button>
-              </div>
-              {goalToast && (
-                <div className="okband" style={{ marginTop: 14 }}>
-                  {goalToast}
-                </div>
-              )}
-            </div>
-          </section>
-        )}
-
-        {/* ============ ⑤ reveal ============ */}
+        {/* ============ reveal ============ */}
         {screen === "reveal" && view?.career && view.score && (
           <Reveal view={view} armed={armed} studentId={studentId} />
         )}
@@ -780,8 +758,7 @@ function Reveal({
 }) {
   const { state, career, score } = view;
   if (!career || !score) return null;
-  const verifiedCount = Object.values(state.bars).filter((b) => b.source === "verified").length;
-  const checkedCount = Object.values(state.bars).filter((b) => b.source === "checked").length;
+
   const closed = Object.keys(state.bars).length;
   const mapSize = career.skills.length;
   const queue = stageOne(career, openSkills(career, state.bars)).queue;
@@ -806,10 +783,11 @@ function Reveal({
         <p>Your baseline before training. It moves as you close skills on your pathway.</p>
       </div>
       <div className="panel readout">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12 }}>
-          <span className="label">
-            READINESS — <b className="ob-who">{whoLine}</b>
-          </span>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 12 }}>
+          <div>
+            <span className="label">Readiness</span>
+            <div className="ob-who">{whoLine}</div>
+          </div>
           <div className="readout-score num">
             <span aria-label={`Readiness ${score.total} of 100`}>{score.total}</span>
             <small>/100</small>
@@ -822,49 +800,68 @@ function Reveal({
             ariaLabel={`Readiness ${score.total} of 100 — skills ${score.sp} of ${WEIGHTS.sp}, training ${score.tp} of ${WEIGHTS.tp}, application readiness ${score.ar === null ? "not yet measured" : `${score.ar} of ${WEIGHTS.ar}`}, direction ${score.cc} of ${WEIGHTS.cc}`}
           />
         </div>
-        <div className="stack" style={{ marginTop: 14 }}>
-          <div className="tickline num">
-            <b>Skills</b> — {score.sp} of {WEIGHTS.sp}, {closed} of {mapSize} skills on your baseline (
-            {verifiedCount} verified <span className="vbadge ok"><Check size={11} aria-hidden="true" /></span>
-            {checkedCount > 0 && (
-              <>
-                {", "}
-                {checkedCount} checked
-              </>
-            )}
-            )
+        <div className="ob-chan-rows" style={{ marginTop: 10 }}>
+          <div className="tickline ob-chan-row">
+            <span className="ob-channel-name">Skills</span>
+            <span className="ob-channel-meta">
+              {closed} of {mapSize} skills on your baseline
+            </span>
+            <span className="ob-channel-score num">
+              {score.sp} <small>of {WEIGHTS.sp}</small>
+            </span>
           </div>
-          <div className="tickline num">
-            <b>Training</b> — {score.tp} of {WEIGHTS.tp},{" "}
-            {state.stageOneDone === 0 ? "First 3 steps ready, none finished yet" : `${state.stageOneDone} of 3 done`}
+          <div className="tickline ob-chan-row">
+            <span className="ob-channel-name">Training</span>
+            <span className="ob-channel-meta">
+              {state.stageOneDone === 0 ? "First 3 steps ready, none finished yet" : `${state.stageOneDone} of 3 done`}
+            </span>
+            <span className="ob-channel-score num">
+              {score.tp} <small>of {WEIGHTS.tp}</small>
+            </span>
           </div>
-          <div className="tickline num">
-            <b>Application readiness</b> — {score.ar === null ? "Not yet measured" : `${score.ar} of ${WEIGHTS.ar}`},{" "}
-            {score.ar === null ? "the resume diagnostic (Prep) opens this channel" : "unlimited re-runs — your latest run counts"}
+          <div className="tickline ob-chan-row">
+            <span className="ob-channel-name">Application readiness</span>
+            <span className="ob-channel-meta">
+              {score.ar === null ? "Not yet measured" : "unlimited re-runs — your latest run counts"}
+            </span>
+            <span className="ob-channel-score num">
+              {score.ar === null ? "—" : `${score.ar} of ${WEIGHTS.ar}`}
+            </span>
           </div>
-          <div className="tickline num">
-            <b>Direction</b> — {score.cc} of {WEIGHTS.cc}, career picked,{" "}
-            {activeGoal ? "plan started" : "no commitment yet — set your first step next"}
+          <div className="tickline ob-chan-row">
+            <span className="ob-channel-name">Direction</span>
+            <span className="ob-channel-meta">
+              career picked, {activeGoal ? "plan started" : "set your first step next"}
+            </span>
+            <span className="ob-channel-score num">
+              {score.cc} <small>of {WEIGHTS.cc}</small>
+            </span>
           </div>
         </div>
       </div>
 
       <div className="ob-section-wide">
         <div className="panel nextcard">
-          <h3>Your learning pathway is ready</h3>
+          <h3>Your pathway to {career.name} is ready</h3>
           <p className="n-why">
-            It starts where your gaps are biggest: the Python basics course first — it feeds your goal
-            directly. Your first 3 steps are queued.
+            It starts where your gaps are biggest. Your first 3 steps are queued.
           </p>
-          <div className="stack" style={{ marginTop: 10 }}>
+          <div className="ob-pathsteps" style={{ marginTop: 10 }}>
             {queue.map((skill, i) => {
               const res = RESOURCES.find(
                 (r) => r.careerId === career.id && r.skillsAddressed.includes(skill) && r.cost === "free"
               );
               return (
-                <div key={skill} className="tickline num">
-                  <b>{i + 1}.</b> {skill}
-                  {res ? ` — ${res.title}, free, ~${res.durationHours} hrs` : ""}
+                <div key={skill} className="tickline ob-pathstep">
+                  <span className="ob-rank num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span className="ob-path-skill">{skill}</span>
+                  {res && (
+                    <span className="ob-path-res num">
+                      {res.title}, free, ~{res.durationHours} hrs
+                    </span>
+                  )}
                 </div>
               );
             })}
@@ -889,52 +886,3 @@ function Reveal({
 }
 
 /* ---------- helpers kept below the component for readability ---------- */
-
-/* ---------- the ranked-card fit line (2026-11-20 distill, critique P1):
- * plain language derived from the SAME computed data the engine ranked on —
- * the student's top letters (rankLetters) and each career's matched letters
- * (rankCareers' matchedLetters). One plain phrase keys to each letter, so
- * the line stays computed, never painted; no RIASEC letters render. */
-type InterestLetter = ReturnType<typeof rankLetters>[number];
-
-const LETTER_PLAIN: Record<InterestLetter, string> = {
-  R: "fixing and building",
-  I: "digging into how things work",
-  A: "making and designing",
-  S: "helping people",
-  E: "leading and persuading",
-  C: "organizing and keeping order",
-};
-
-function plainFitLine(topLetters: InterestLetter[], matched: InterestLetter[]): string {
-  const tops = topLetters.slice(0, 2);
-  const liked = tops.map((l) => LETTER_PLAIN[l]).join(" and ");
-  if (matched.length === 0) return `You liked ${liked}.`;
-  const core = matched.filter((l) => tops.includes(l));
-  const extra = matched.filter((l) => !tops.includes(l));
-  const runsOn =
-    extra.length === 0
-      ? matched.length > 1
-        ? "both"
-        : "that same strength"
-      : [...core, ...extra].map((l) => LETTER_PLAIN[l]).join(" and ");
-  return `You liked ${liked} — this role runs on ${runsOn}.`;
-}
-
-function GOAL_SUGG(
-  direct: { title: string; resourceId: string; skill: string } | null,
-  career: Career | null
-): { title: string; resourceId: string; skill: string } | null {
-  if (direct) return direct;
-  const top = career?.skills[0];
-  if (!top) return null;
-  const res = RESOURCES.find((r) => r.careerId === career!.id && r.skillsAddressed.includes(top.name));
-  return { title: `Build up ${top.name}`, resourceId: res?.id ?? "", skill: top.name };
-}
-
-function goalTargetLine(resourceId: string): string {
-  const res = RESOURCES.find((r) => r.id === resourceId);
-  if (!res) return "";
-  const cost = res.cost === "free" ? "Free" : `₱${res.cost.peso}`;
-  return `${cost}, ~${res.durationHours} hours, ${res.provider} — ${res.title}`;
-}
