@@ -84,7 +84,7 @@ interface Props {
  *  stay in the explanatory captions below their tables. */
 const BADGES: Record<ClosedRow["source"], { text: string; cls: string }> = {
   verified: { text: "Verified", cls: "chip c-green" },
-  checked: { text: "Checked", cls: "chip c-green" },
+  checked: { text: "Checked", cls: "chip c-blue" },
 };
 
 function skillShortLabel(skill: string) {
@@ -322,7 +322,7 @@ export default function ProgressView(props: Props) {
               <span className="f-pass">
                 Check passed, {row.correct} of {row.total}
               </span>
-              <span className="chip c-green">Checked <CheckCheck size={11} aria-hidden="true" /></span>
+              <span className="chip c-blue">Checked <CheckCheck size={11} aria-hidden="true" /></span>
               {/* Pr1 (Wave-3): the "pass at 4 of 5" restatement survives ONLY
                   the 5-of-5 margin case — the pass mark line otherwise just
                   repeats what the score already says */}
@@ -417,7 +417,7 @@ export default function ProgressView(props: Props) {
                 <div className="goal-row done" key={g.id}>
                   <div className="g-top">
                     <span className="g-title">{title}</span>
-                    {g.type === "training" && <span className="chip c-green">Checked <CheckCheck size={11} aria-hidden="true" /></span>}
+                    {g.type === "training" && <span className="chip c-blue">Checked <CheckCheck size={11} aria-hidden="true" /></span>}
                   </div>
                   {/* Pr3 (Wave-3): the completed receipt is ONE line — the
                       auto-note carries the date + score; no doneLine/autoLine

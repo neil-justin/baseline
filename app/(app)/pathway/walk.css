@@ -246,6 +246,10 @@
   background: var(--vd2-green-wash);
   color: var(--vd2-green-text);
 }
+.v7plan .vd2-chip-blue {
+  background: var(--v-blue-wash);
+  color: var(--v-blue-deep);
+}
 /* the working-on toggle — hollow grey ring, transparent fill */
 .v7plan .vd2-ring {
   appearance: none;

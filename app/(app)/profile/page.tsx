@@ -132,7 +132,7 @@ export default async function ProfilePage() {
                 task_alt
               </span>
               <b>{c.title}</b>
-              <span className="chip c-green">Checked <CheckCheck size={11} aria-hidden="true" /></span>
+              <span className="chip c-blue">Checked <CheckCheck size={11} aria-hidden="true" /></span>
               <span className="lsub num">
                 {c.provider ? `${c.provider}, ${c.free ? "free" : "paid"}, ` : ""}
                 check passed {c.date}, counted when its comprehension check passed

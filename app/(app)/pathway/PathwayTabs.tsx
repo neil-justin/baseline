@@ -50,7 +50,11 @@ type ClosedState = Exclude<WalkNode["state"], "open">;
 
 const closedChip = (state: ClosedState) => {
   return (
-    <span className="vd2-chip vd2-chip-green">
+    <span
+      className={`vd2-chip ${
+        state === "verified" ? "vd2-chip-green" : "vd2-chip-blue"
+      }`}
+    >
       {state === "verified" ? (
         <>
           Verified <Check size={11} aria-hidden="true" />
