@@ -41,10 +41,9 @@ export function switchCareer(state: StudentState, toId: string): ActionResult {
   const to = getCareer(toId);
   const from = getCareer(state.careerId);
   if (!to || !from || to.id === from.id) return { state, error: "invalid switch" };
-  // locked: skills proven in ANY role survive via provenArchive; the carried
-  // ·✓ set re-registers at the quick re-assessment (claimAll), not at switch
-  // time. CANON (_fixture-math.md beat 6): the dip state reads SP 0 —
-  // "0 closed bars".
+  // locked: skills proven in ANY role survive via provenArchive and seed the
+  // new map at switch time (verified ·✓ + checked ✓✓ on the target map);
+  // every other bar resets with the role.
   const proven: Record<string, { source: "verified" | "checked" }> = { ...state.provenArchive };
   for (const [name, v] of Object.entries(state.bars)) {
     if (v.source === "verified" || v.source === "checked") proven[name] = { source: v.source };
@@ -53,68 +52,26 @@ export function switchCareer(state: StudentState, toId: string): ActionResult {
     .filter(([name, v]) => v.source === "verified")
     .map(([name]) => name)
     .filter((name) => to.skills.some((s) => s.name === name));
+  const bars: StudentState["bars"] = {};
+  for (const [name, v] of Object.entries(proven)) {
+    if (to.skills.some((s) => s.name === name)) bars[name] = { source: v.source };
+  }
   const next = requeueStageOne(
     {
       ...state,
       careerId: toId,
-      bars: {},
+      bars,
       provenArchive: proven,
       stageOneDone: 0,
       decisions: { verifiedTransferred: transferred },
       events: [
         ...state.events,
-        { date: nowStamp(), kind: "career-switched", detail: `Switched ${from.name} → ${to.name} — proven skills kept in the record; rated baselines reset.` },
+        { date: nowStamp(), kind: "career-switched", detail: `Switched ${from.name} → ${to.name} — proven skills carried to the new role; other bars reset.` },
       ],
     },
     to
   );
   return { state: next, note: `switched to ${to.name}` };
-}
-
-export function claimSkill(state: StudentState, skill: string, level: "confident" | "kindof" | "notyet"): ActionResult {
-  const career = getCareer(state.careerId);
-  if (!career) return { state, error: "no career yet" };
-  if (!career.skills.some((s) => s.name === skill)) return { state, error: "skill not on map" };
-  const bars = { ...state.bars };
-  if (level === "confident") bars[skill] = { source: "claimed" };
-  else if (bars[skill]?.source === "verified") {
-    // a verified bar is earned fact — an "not yet" rating can't un-earn it
-    // (the UI keeps proven skills locked out of the rating set)
-  } else delete bars[skill]; // honest baseline: kind-of/not-yet never hold a bar
-  const next = requeueStageOne({ ...state, bars }, career);
-  return { state: next };
-}
-
-export function claimAll(state: StudentState, claims: { skill: string; level: "confident" | "kindof" | "notyet" }[]): ActionResult {
-  let next = { ...state };
-  for (const c of claims) {
-    const r = claimSkill(next, c.skill, c.level);
-    if (r.error) return r;
-    next = r.state;
-  }
-  // re-register the carried ·✓ set AFTER claims: a stray "not yet" rating can
-  // never erase the switch hand-off (canon beat 6 → re-assessment → 33)
-  for (const skill of state.decisions.verifiedTransferred) {
-    next = { ...next, bars: { ...next.bars, [skill]: { source: "verified" as const } } };
-  }
-  // provenArchive restoration (user ruling 2026-11-02: proven skills are never
-  // lost across role switches): archived verified bars on the active map are
-  // ALREADY in `decisions.verifiedTransferred` (switchCareer computes the
-  // carried set from bars ∪ archive) and re-registered above. What's left here
-  // is archived ✓✓ bars filling ABSENCES on the active map — an existing bar
-  // (claim included) stays untouched, matching submitCheck's no-override rule.
-  const archive = state.provenArchive ?? {};
-  const career = getCareer(next.careerId)!;
-  let bars = { ...next.bars };
-  for (const [skill, v] of Object.entries(archive)) {
-    if (v.source !== "checked") continue;
-    if (!career.skills.some((s) => s.name === skill)) continue;
-    if (!(skill in bars)) bars[skill] = { source: "checked" as const };
-  }
-  next = { ...next, bars };
-  // claims close the baseline — the last full re-rank point of onboarding
-  const after = requeueStageOne({ ...next, stageOneDone: 0 }, career);
-  return { state: after, note: `${claims.filter((c) => c.level === "confident").length} of ${career.skills.length} skills on your baseline` };
 }
 
 export function markVerified(state: StudentState, skill: string): ActionResult {
@@ -318,7 +275,7 @@ export function submitCheck(state: StudentState, resourceId: string, answers: nu
 /**
  * Mark a course done (self-marked completion, ADR 0007 step 8) — closes the
  * skill as ·✓✓checked so SP rises (score.ts counts closed bars). Never
- * downgrades a verified bar; a claimed bar upgrades. Mirrors submitCheck's
+ * downgrades a verified bar. Mirrors submitCheck's
  * stage-① tick so TP moves with the same close.
  */
 export function markCourseDone(state: StudentState, skill: string): ActionResult {
@@ -351,7 +308,7 @@ export function markCourseDone(state: StudentState, skill: string): ActionResult
 /**
  * Undo a self-marked course completion — reopens a ·✓✓checked bar (SP falls
  * back). Verified bars are never reopened here (they came from a quiz/check,
- * not the toggle); claimed bars aren't course completions either.
+ * not the toggle).
  */
 export function markCourseUndone(state: StudentState, skill: string): ActionResult {
   const career = getCareer(state.careerId);

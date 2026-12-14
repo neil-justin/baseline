@@ -20,10 +20,9 @@ import "./walk.css";
  * - One continuous 2px spine down the left, every skill numbered 1..N
  *   continuously, one container card; each row draws its own line
  *   segment (spine geometry in walk.css).
- * - Evidence chips verbatim (`Verified ·✓` / `Checked ·✓✓` / hatched
- *   `Self-reported`); the walk's node circles turn green border only on
- *   a genuine verified/checked close (claimed stays grey — the hatch
- *   chip carries self-report honestly); never red; no animations
+ * - Evidence chips verbatim (`Verified ·✓` / `Checked ·✓✓`); the walk's
+ *   node circles turn green border only on a genuine verified/checked
+ *   close; never red; no animations
  *   (DESIGN.md DNA lock). Blue = action (Start here), amber = the
  *   working-on marker, grey = unmeasured.
  * - The only local write is the working-on marker (hybrid ruling):
@@ -50,9 +49,6 @@ import "./walk.css";
 type ClosedState = Exclude<WalkNode["state"], "open">;
 
 const closedChip = (state: ClosedState) => {
-  if (state === "claimed") {
-    return <span className="vd2-chip vd2-chip-hatch">Self-reported</span>;
-  }
   return (
     <span className="vd2-chip vd2-chip-green">
       {state === "verified" ? (
@@ -332,7 +328,7 @@ export default function PathwayTabs({
                             your adviser.
                           </span>
                         ) : null}
-                        {node.state === "open" && node.material ? (
+                        {node.state === "open" ? (
                           <span className="vd2-done">
                             <button
                               type="button"
@@ -340,7 +336,11 @@ export default function PathwayTabs({
                               disabled={doneBusy !== null}
                               onClick={() => markDone(node.skill, true)}
                             >
-                              {doneBusy === node.skill ? "Marking…" : "Mark course done"}
+                              {doneBusy === node.skill
+                                ? "Marking…"
+                                : node.material
+                                  ? "Mark course done"
+                                  : "Mark as done"}
                             </button>
                           </span>
                         ) : null}

@@ -2,9 +2,8 @@ import type { Career, Resource } from "@/lib/types";
 import { RESOURCES } from "@/lib/fixtures/resources";
 /**
  * M4/M7 gap + ranking engines — LOCKED semantics (features.md §4):
- *  - closed = verified ·✓ | checked ·✓✓ (comprehension pass); self-report
- *    claims CLOSE A BAR for scoring (M4 semantics) but NEVER count toward
- *    skills-match "demonstrated" (locked).
+ *  - closed = verified ·✓ | checked ·✓✓ (comprehension pass or course
+ *    marked done); skills-match counts demonstrated bars only (locked).
  *  - priority = tier weight (core ×3, secondary ×1); ties → free-PH-resource
  *    first; then stable catalog order. Goals never reorder (no multiplier).
  *  - stages: ① next 3 highest-priority open · ② remainder · ③ cert/NC +

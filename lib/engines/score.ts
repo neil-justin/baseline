@@ -5,9 +5,8 @@
  * training. Same half-down rounding convention as before.
  *
  * Channel formulas (recorded bases):
- *  SP = 45 × closed bars ÷ career skill-map size (M4 recipe-A semantics:
- *      self-report claims close a bar, flagged, and count; demonstrated
- *      provenance always rides the bar itself).
+ *  SP = 45 × closed bars ÷ career skill-map size (closed = verified ·✓ or
+ *      checked ✓✓ bars; demonstrated provenance rides the bar itself).
  *  TP = 30 × closed stage-① "First 30 days" items ÷ 3 (the stage basis is
  *      unchanged; the internship/OJT answer and verified credentials join
  *      this channel as their surfaces ship — ADR 0002 re-anchor).

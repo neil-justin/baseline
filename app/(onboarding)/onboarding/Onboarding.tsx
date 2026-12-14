@@ -62,7 +62,6 @@ import {
  * "RESET") and wipes the draft.
  */
 
-type Level = "confident" | "kindof" | "notyet";
 type Screen = DraftStep;
 
 const STEP_OF: Record<Screen, number> = {
