@@ -50,3 +50,34 @@ Secrets/vars to configure:
 - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (repo vars; baked into the image)
 
 Manual deploy with a domain: Actions → CI → Run workflow → `domain` = `example.com`.
+
+## Supabase Auth URL configuration (hosted)
+
+Hosted Auth rejects any `redirectTo` not on its allow-list and silently
+falls back to the Site URL with `?code=` appended. Symptom in prod:
+"Continue with Google" lands on `http://localhost:3000/?code=…` — the
+dashboard-default Site URL. The app code is origin-relative
+(`window.location.origin`) and needs no change.
+
+Canonical values live in `supabase/config.jsonc` (`auth.site_url`,
+`auth.additional_redirect_urls`). Apply to the hosted project
+(ref `kcaajvxiwieqjqzwkgks`) — a human with Supabase account access runs:
+
+```sh
+npx supabase login
+npx supabase link --project-ref kcaajvxiwieqjqzwkgks
+npx supabase config diff   # preview; confirm only site_url / redirect changes
+npx supabase config push
+```
+
+Or set the same values in Dashboard → Authentication → URL Configuration:
+
+- Site URL: `https://baseline-ph.vercel.app`
+- Redirect URLs:
+  - `https://baseline-ph.vercel.app/auth/confirm**`
+  - `http://localhost:3000/auth/confirm**`
+  - `http://127.0.0.1:3000/auth/confirm**`
+
+Verify: sign in with Google on prod → lands on
+`https://baseline-ph.vercel.app/auth/confirm?...`, then the app dest.
+Vercel preview deployments are not allow-listed by design.
