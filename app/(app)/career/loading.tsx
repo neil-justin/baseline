@@ -3,10 +3,10 @@ import "./career.css";
 /**
  * Tier 3.5 route skeleton — Careers (Wave-3 C4 rewrite, 2026-11-03;
  * re-aligned 2026-11-04 to the band-restructure + fit-column-retirement
- * ruling). Mirrors the page's DEFAULT committed stage: the named band
- * (title/meta + CTA pill) with the account skill LEDGER as its second
- * row → the lens chips rail → the ONE rolecard as the RANK / CAREER /
- * ENTRY PATH index table, NOT the zero-confirmed compressed row.
+ * ruling). Mirrors the page's DEFAULT committed stage: the interest
+ * profile card on top → the named band (title/meta + CTA pill) with the
+ * account skill LEDGER as its second row → the 6-chip lens rail → the ONE
+ * rolecard as the RANK / CAREER / ENTRY PATH index table.
  * TEXT-FREE still: the h1, head labels and cell values are shape bars;
  * the index table mirrors the page's REAL page size (10 rows — the
  * CareerClient PAGE_SIZE) so the swap-in doesn't add rows after load (CLS contract);
@@ -18,6 +18,23 @@ export default function Loading() {
   return (
     <div className="v7career" role="status" aria-busy="true" aria-label="Loading Careers">
       <div aria-hidden="true">
+        {/* the interest profile card — first surface on the page */}
+        <div className="card interest-card">
+          <div className="head">
+            <span className="skel" style={{ width: 120, height: 17 }} />
+            <span className="skel" style={{ width: "min(180px, 100%)", height: 15 }} />
+          </div>
+          <div className="interest-areas">
+            {[150, 168, 96, 118, 150, 158].map((w, i) => (
+              <span className="skel" style={{ width: w, height: 24, borderRadius: 999 }} key={i} />
+            ))}
+          </div>
+          <div className="interest-foot">
+            <span className="skel" style={{ width: "min(340px, 100%)", height: 15 }} />
+            <span className="skel" style={{ width: 140, height: 34, borderRadius: 999 }} />
+          </div>
+        </div>
+
         <header className="band">
           <div className="bandrow">
             <div className="who">
@@ -57,8 +74,8 @@ export default function Loading() {
 
         <div className="lens-row">
           <div className="ptabs">
-            {Array.from({ length: 5 }, (_, i) => (
-              <div className="skel" style={{ width: 58 + (i % 3) * 24, height: 30, borderRadius: 999 }} key={i}></div>
+            {[150, 58, 112, 172, 162, 172].map((w, i) => (
+              <div className="skel" style={{ width: w, height: 30, borderRadius: 999 }} key={i}></div>
             ))}
           </div>
           <span className="kicker num">

@@ -3,8 +3,8 @@ import "./dashboard.css";
 /**
  * Tier 3.5 route skeleton — Dashboard (amended 2026-11-03: TEXT-FREE;
  * 2026-11-04: mirrored onto the D1-gauge hero — the segs strip retired).
- * Follows the committed stage order (band → five channel cells →
- * plan/actions deck → ledger) using the page's REAL structural classes
+ * Follows the committed stage order (band → four channel cells →
+ * plan/actions deck) using the page's REAL structural classes
  * so the swap-in reserves the same heights (CLS contract) and every
  * responsive fold (≤1180/1020/720/560) is inherited. NO real text, no
  * headings, no labels, no painted numbers — shapes only; one polite
@@ -39,7 +39,7 @@ export default function Loading() {
         </section>
 
         <section className="kpis">
-          {Array.from({ length: 5 }, (_, i) => (
+          {Array.from({ length: 4 }, (_, i) => (
             <div className="kpi" key={i}>
               {/* the icon disc placeholder — tonal disc, no glyph (nothing
                   is claimed before the data lands) */}
@@ -106,26 +106,10 @@ export default function Loading() {
                 <span className="skel" style={{ width: 46, height: 18 }} />
               </div>
             ))}
+            <span className="skel" style={{ width: "min(280px, 100%)", height: 15, marginTop: 12, display: "block" }} />
           </div>
         </section>
 
-        <section className="card ledger">
-          <div className="head">
-            <span className="skel" style={{ width: "min(250px, 100%)", height: 19 }} />
-          </div>
-          <div className="lgrid">
-            {Array.from({ length: 6 }, (_, r) => (
-              <div className="lrow" key={r}>
-                <span className="skel" style={{ width: 20, height: 20, borderRadius: 999, flex: "none" }} />
-                <span className="skel" style={{ width: "45%", height: 18 }} />
-                <span className="skel" style={{ marginLeft: "auto", width: 66, height: 20 }} />
-              </div>
-            ))}
-          </div>
-          <div className="lcap">
-            <span className="skel" style={{ width: "92%", height: 17 }} />
-          </div>
-        </section>
       </div>
     </div>
   );
