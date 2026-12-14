@@ -318,7 +318,7 @@
 .v7profile .chip.c-green { background: var(--v-green-wash); color: var(--v-green-text); }
 .v7profile .chip.c-amber { background: var(--v-amber-wash); color: var(--v-amber-text); }
 .v7profile .chip.c-grey { background: var(--v-grey-wash); color: var(--v-grey-text); }
-/* the self-report hatch — quiet 45° stripes over the grey wash */
+/* the pending hatch — quiet 45° stripes over the grey wash (NEEDS CHECK chips) */
 .v7profile .chip.hatch-chip {
   background-image: repeating-linear-gradient(
     45deg,

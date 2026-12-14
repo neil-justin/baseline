@@ -32,9 +32,8 @@ import skillsOverlay from "./catalog-skills.json" with { type: "json" };
  *    corroboration; verify list §10 flagged extraction now read).
  *  - Canon demo Trio is a HARD GATE: `swd` (8 rows), `qa` (7), `its` (7),
  *    `da` (13), plus the extracted `execsec` (17) / `records` (11) maps stay
- *    byte-identical — the canonical Neil seed math (score 40, verified/
- *    claimed pattern) keys on these row names and counts
- *    (scripts/verify-fixtures.test.ts asserts it). The conversion enriches
+ *    byte-identical — canon demo math keys on these row names and counts.
+ *    The conversion enriches
  *    the other 30 roles per the blessed specs; the demo-trio deep data rides
  *    the rowspec layer.
  *  - 5.4 Administrative Officer was DROPPED (entry-level ruling R3: 2-year

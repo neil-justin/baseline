@@ -5,7 +5,7 @@
    DNA v9 surface — Dashboard surface (LOCKED 2026-10-29)
    Header band → four channel cells → plan table + queue →
    ledger. v9 register via tail blocks (borderless M3 cards, 16px).
-   honest fractions — verified solid, self-report hatched,
+   honest fractions — closed solid,
    unmeasured empty, never red. Scoped under `.v7dash` (the
    page root) — shell chrome lives in ../v7.css, the rest of the
    app still wears the Index system until its own re-skin.
@@ -68,7 +68,7 @@
 .v7dash .kpi .kbar { order: 1; }
 .v7dash .kpi .chip { order: 2; }
 
-/* honest bars in the cells: solid verified + hatched self-report portions */
+/* honest bars in the cells: solid closed portion */
 .v7dash .kbar {
   position: relative;
   overflow: hidden;

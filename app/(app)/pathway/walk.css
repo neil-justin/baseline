@@ -14,7 +14,7 @@
    node's center. Color canon shared with the mock: blue =
    action (Start here, focus), green = verified/earned (chips,
    earned circle borders), amber = the local working-on marker,
-   grey = unmeasured/self-report hatch. No region washes; no red;
+   grey = unmeasured. No region washes; no red;
    no animations/transitions (DNA lock). Every numeral is tabular.
    Scoped under .v7plan; canonical hexes are restated as local
    tokens so the mock never depends on unscoped globals.
@@ -153,8 +153,7 @@
   font-variant-numeric: tabular-nums;
   color: var(--mk-ink);
 }
-/* earned = the ONLY green border (verified/checked closes; claimed
-   stays grey — the hatch chip carries self-report honestly) */
+/* earned = the ONLY green border (verified/checked closes) */
 .v7plan .vd2-cir.vd2-cir-earned {
   border-color: var(--mk-green);
 }

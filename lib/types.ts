@@ -1,9 +1,8 @@
 /** Domain types — The canon is `features/content/_fixture-math.md`. **/
 
 export type BarSource =
-  | "verified" // ·✓ login-verified MCQ (transfers across career switches)
-  | "checked" // ✓✓ comprehension-checked resource completion
-  | "claimed"; // self-report only (flagged; never counts toward skills-match)
+  | "verified" // ·✓ verified (quiz/credential audit; transfers across career switches)
+  | "checked"; // ✓✓ check passed or course marked done in My Plan
 
 /**
  * The takeability fact behind a resource's front door (2026-11-03 audit
@@ -95,8 +94,7 @@ export interface StudentState {
   bars: Record<string, { source: BarSource }>;
   /** career-agnostic record of PROVEN bars earned in ANY role (verified ·✓ /
    *  checked ✓✓) — merges back into `bars` at re-assessment for whatever sits
-   *  on the active map, so switching roles never loses proven skills.
-   *  claimed bars never land here (self-ratings are per-role baselines). */
+   *  on the active map, so switching roles never loses proven skills. */
   provenArchive?: Record<string, { source: "verified" | "checked" }>;
   goals: Goal[];
   /** locked TP basis: snapshot of stage-① ranked queue at the last re-rank;

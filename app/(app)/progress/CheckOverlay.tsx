@@ -84,7 +84,7 @@ export default function CheckOverlay({
       );
       const passed = data.note === "passed" || correct >= PASS_MARK;
       const st = data.state;
-      // only a ·✓✓ bar (not a self-report already on the baseline) earns the "gap closed" claim
+      // only a newly closed ·✓✓ bar earns the "gap closed" claim
       const gapClosed = st?.bars?.[resource.skill]?.source === "checked";
       const goalDone = Boolean(goalLinked && st?.goals?.some?.((g: { resourceId?: string; status: string }) =>
         g.resourceId === resource.id && g.status === "completed"

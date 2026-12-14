@@ -35,7 +35,7 @@ A pre-graduation **career-readiness diagnostic**: a student picks a discipline t
 
 - **7 features** (post-interview-descope): Competency Assessment (NACE 7/8, E&I excluded, with verification) · Skills Gap Analysis · Career Readiness Index & Competency Profile · AI-Assisted Career Path Exploration (advisory, never deterministic) · Course/Cert/Pathway Recommendation · Personalized Career Development Plan (goals fully absorbed — the plan's next step IS the goal; no goal object) · Application Materials Diagnostic (resume now; cover-letter check + professional-presence entry per ticket 12 — feedback-only, no auto-writing, never "ATS pass").
 - **Rubric (ADR 0002, amended): ES 30 / SP 25 / TP 20 / AR 15 / CC 10** — five channels, each with a measuring feature; computed, never painted; formative composite (Lawshe CVR/CVI validation planned); no predictive-validity claims.
-- **Evidence/cognition rules:** verified (·✓ skills transfer across career switches) / checked (✓✓ role-specific, don't transfer) / claimed (never closes bars); verified credentials close gaps; assessment re-take = **latest counts**; reject-with-reason + revision loop for credentials.
+- **Evidence/cognition rules:** verified (·✓) / checked (✓✓ course marked done or check passed) — proven skills (verified + checked) carry across career switches via `provenArchive` and seed the new map at switch; verified credentials close gaps; reject-with-reason + revision loop for credentials. No skill self-rating: a student who already knows a skill marks it done in My Plan.
 - **Locked surfaces:** Dashboard · Careers (one list, AI-ranked default lens) · My Plan (Steps · Progress, full ranked list) · Prep (single diagnostic surface) · Profile (Competencies · Credentials · Account incl. DPA export/erase) · Admin (plain roster + row marks, composite read-only per-student, timestamped credential audit).
 - **DPA posture:** consent + data-subject rights as working artifacts (export my data; delete my account = real cascade incl. uploaded evidence).
 - **Deprecated (must NOT appear):** interview (post-defense stage 2), resume builder/gen-text beyond the tiered-suggestion fence, university finder, LinkedIn-feedback-as-feature, SHS anything (strands, grade levels, RIASEC).
@@ -57,5 +57,5 @@ A pre-graduation **career-readiness diagnostic**: a student picks a discipline t
 1. **The score is earned, never painted** — every number traces to computed state; honest zeros ("not yet measured") are a feature.
 2. **Advisory, never deterministic** — AI explains; engines compute; the student authors their own materials.
 3. **Counselor-run, student-owned** — the same product renders both views; audits and flags are advisory, never gates.
-4. **Receipts on the surface** — provenance tags, source citations, verified/claimed distinctions are visible where they answer a question.
+4. **Receipts on the surface** — provenance tags, source citations, verified/checked distinctions are visible where they answer a question.
 5. **Coherence over feature grid** — five questions, one journey; features surface through their question, never as a directory.

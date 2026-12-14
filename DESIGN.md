@@ -205,7 +205,7 @@ invented affordances. Sign-out is ratified chrome (sidebar tail + bottom
 nav). Prune, don't dress.
 
 Honesty is the material: numbers are computed (`lib/engines/*`), never
-painted; verified state reads solid, self-report hatched, unmeasured empty
+painted; closed state (verified/checked) reads solid, unmeasured empty
 with an honest "not yet measured"/"—", and nothing is ever red. Motion
 follows the M3 Motion Rule below.
 
@@ -228,8 +228,8 @@ quiet-but-real. Wash chips state verdicts; washes never fill regions.
   verified/checked evidence, closed evidence bars, "Complete" chips.
 - **Pending Amber** (#B45309 · text #96590A · wash #FEF7E0): pending
   evidence (TP before an internship datum or assessment).
-- **Unmeasured Grey** (text #3C4043 on white; wash #F1F3F4, optionally
-  grey-hatched): not-yet-measured, self-report, "no resource cataloged",
+- **Unmeasured Grey** (text #3C4043 on white; wash #F1F3F4):
+  not-yet-measured, "no resource cataloged",
   "—".
 
 ### Neutral
@@ -252,8 +252,7 @@ view, the active nav state, in-progress fills. Blue never masquerades as
 every signed-in surface.
 
 **The Honest Fraction Rule.** Bar fills render at their computed fraction
-at rest: solid green/blue for earned/verifiable portions, the self-report
-portion hatched (45°, blue 16% or grey 9%), unmeasured empty track. Never
+at rest: solid green/blue for earned portions, unmeasured empty track. Never
 a full-length tint, never a painted number.
 
 ## Typography
@@ -354,9 +353,9 @@ CSS-drawn — glyphs come only from the 7-glyph subset.
   Primary text, pill hover wash). One primary per view; it is the plan's
   next step.
 - **Wash Chips** — blue/green/amber/grey 500 12px, 8px radius; grey chip
-  optionally grey-hatched for self-report. Chips-as-controls are pills.
+  for unmeasured/pending states. Chips-as-controls are pills.
 - **Honest bars** — 4px (KPI) / 8px (ledgers) tracks at 2px radius;
-  solid/hatched/empty per the fraction rules.
+  solid/empty per the fraction rules.
 - **The One-Progress-Visual Rule.** Each page carries exactly ONE
   computed-state progress visual (dashboard = readiness gauge; my plan =
   130px ring; prep = readiness ring). A second numeric readout of the same
@@ -405,7 +404,7 @@ immediately). Tokens live once in `app/(app)/v7.css` (`--ob-dur-*`,
 4. **Surface-Tone Rule** — borderless tone + M3 level-1 shadow; no hairline cards.
 5. **Pill Rule** — every interactive control is a full pill; non-interactive chips 8px.
 6. **Radius Ladder** — 16/24/pill/8/6/2; children never exceed their container.
-7. **Honest Fraction Rule** — fills at computed fraction; hatched self-report.
+7. **Honest Fraction Rule** — fills at computed fraction; solid closed, empty open.
 8. **Tabular Rule** — numerals Roboto tabular, min-width guarded.
 9. **Sparing Label Rule** — one tracked label per instrument block.
 10. **Floor Rule** — ≥11.5px UI text; state grey ≥4.5:1.

@@ -619,8 +619,7 @@
 
 /* walk cards: white, roomier — state = numerals + one chip + ONE rail */
 .v7plan .vd2-ncard { padding: 20px 24px; }
-/* earned numerals: solid green discs (claimed stays grey — the hatch
-   chip carries self-report honestly) */
+/* earned numerals: solid green discs */
 .v7plan .vd2-cir.vd2-cir-earned {
   background: var(--v-green);
   border-color: var(--v-green);
