@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  /* Container image (Dockerfile) ships the traced standalone server. */
+  output: "standalone",
   /* v7.1 shell fix (user-ruled 2026-10-29): at 390px the dev-tools N disc
      (default bottom-left anchor) sits directly on the "Dashboard" bottom-nav
      label and reads as a stray fixed avatar disc. Every indicator corner
