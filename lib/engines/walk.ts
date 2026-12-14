@@ -105,7 +105,7 @@ export function buildWalk(
         ? {
             title: res.title,
             cost: costText(res),
-            hrs: `~${res.durationHours} hrs`,
+            hrs: res.durationHours ? `~${res.durationHours} hrs` : "hours not listed",
             url: res.url ?? null,
             learn: pick.learn,
             access: pick.access,
