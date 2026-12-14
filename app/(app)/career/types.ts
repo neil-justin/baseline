@@ -43,13 +43,10 @@ export interface RoleRowData {
   /** degree-gate truth — the ranked lens lists only roles where this is true;
    *  the gate itself lives in lib/degree-gate.ts */
   degreeAllowed: boolean;
-}
-export interface ReassessRow {
-  /** catalog-canonical name (what /api/claim expects) */
-  name: string;
-  /** prototype display string (may differ, e.g. "Dashboards (Power BI/Tableau)") */
-  display: string;
-  what: string;
+  /** interest fit score (lib/engines/interest rankCareers) — null when the
+   *  student has no interest profile yet; the ranked lens sorts by this,
+   *  demonstrated-skill overlap only breaks ties */
+  fit: number | null;
 }
 
 export interface CareerCardData {
@@ -94,6 +91,4 @@ export interface CareerProps {
   /** the signed-in student's intake program (degree-gate feed for the
    *  switch modal — null/"" means no gate) */
   program: string | null;
-  /** the switch target's 7-skill map for the quick re-assessment screen (canon: qa) */
-  reassess: ReassessRow[];
 }

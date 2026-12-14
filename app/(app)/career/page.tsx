@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { getStudentView } from "@/lib/db";
 import { requireStudent } from "@/lib/session";
-import { CAREERS, getCareer } from "@/lib/fixtures/catalog";
+import { CAREERS } from "@/lib/fixtures/catalog";
 import { skillsMatch } from "@/lib/engines/gaps";
+import { rankCareers } from "@/lib/engines/interest";
 import { scoreView } from "@/lib/engines/rubric";
 import { degreeGateAllows } from "@/lib/degree-gate";
 import { TRACK_LABELS, trackLabelOf } from "@/lib/fixtures/catalog";
@@ -12,8 +13,6 @@ import {
   careerWhat,
   careerWhyLine,
   entryDisplay,
-  reassessDisplay,
-  reassessWhat,
   shortSkill,
 } from "./career-copy";
 import type { CareerProps, RoleRowData } from "./types";
@@ -34,10 +33,6 @@ export const metadata: Metadata = {
  * role-detail blocks are catalog truth (PSOC / majors / JobsFit receipt /
  * provenance). Nothing here is painted.
  */
-
-/** the switch demo runs through the Software QA Analyst row (beat 6) — its
- *  skill map feeds the canon re-assessment screen */
-const SWITCH_TARGET = getCareer("qa")!;
 
 /** the current card keeps its hand-authored baseline copy */
 function demandLine(c: (typeof CAREERS)[number]): string {
@@ -109,6 +104,18 @@ export default async function CareerPage() {
   );
   const zeroConfirmed = demonstrated.length === 0;
 
+  /* Best matches basis (user ruling): the student's degree gates the list
+     FIRST (degreeGateAllows below), the interest profiler orders it —
+     skillsMatch overlap is only the tie-break. No profile → fit null and
+     the lens prompts for the check instead of ranking on checks. */
+  const fitById = new Map(
+    state.interest
+      ? rankCareers(state.interest.scores, CAREERS, (c) =>
+          degreeGateAllows(profile.program, c.degreeMap)
+        ).map((f) => [f.careerId, f.fitScore])
+      : []
+  );
+
   const roles: RoleRowData[] = CAREERS.map((c) => {
     const m = skillsMatch(c, state.bars);
     return {
@@ -129,15 +136,9 @@ export default async function CareerPage() {
       /** degree-gate truth (user ruling 2026-11-02): the ranked "Best matches"
        *  lens lists only roles that map to the student's program */
       degreeAllowed: degreeGateAllows(profile.program, c.degreeMap),
+      fit: fitById.get(c.id) ?? null,
     };
   });
-
-  // --- switch target's quick re-assessment rows (beat 6) ---
-  const reassess = SWITCH_TARGET.skills.map((s) => ({
-    name: s.name,
-    display: reassessDisplay(s.name),
-    what: reassessWhat(s.name, s.what),
-  }));
 
   const props: CareerProps = {
     interest: {
@@ -156,7 +157,6 @@ export default async function CareerPage() {
     ),
     roles,
     zeroConfirmed,
-    reassess,
     program: profile.program,
   };
 

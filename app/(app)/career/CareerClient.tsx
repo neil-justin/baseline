@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import TablePager from "@/components/TablePager";
-import { ArrowRight, Check, CheckCheck } from "lucide-react";
+import { ArrowRight, Check, CheckCheck, X } from "lucide-react";
 import { SegRubricBar, VBadge } from "@/components/instrument";
 import { rubricParts } from "@/lib/engines/rubric";
 import { roundHalfDown, WEIGHTS, type Score } from "@/lib/engines/score";
-import { reassessDisplay, reassessWhat, shortSkill } from "./career-copy";
+import { shortSkill } from "./career-copy";
 import InterestPanel from "./InterestPanel";
 import type { CareerProps, RoleRowData, VerifiedBarData } from "./types";
 import { degreeGateAllows } from "@/lib/degree-gate";
@@ -28,8 +28,7 @@ import { degreeGateAllows } from "@/lib/degree-gate";
  */
 
 type Lens = "ranked" | (typeof TRACK_CHIPS)[number];
-type Flow = "tabs" | "locked" | "confirm" | "reset" | "recovered";
-type Rating = "yes" | "some" | "no";
+type Flow = "tabs" | "locked" | "confirm" | "recovered";
 
 const TRACK_CHIPS = [
   "All",
@@ -56,16 +55,6 @@ const CANON_TARGET: { id: string; name: string } = {
    /api/switch route enforces server-side) — the ranked lens lists only the
    roles that map to the student's program */
 
-const LEVEL_BY_RATING: Record<Rating, "confident" | "kindof" | "notyet"> = {
-  yes: "confident",
-  some: "kindof",
-  no: "notyet",
-};
-const DEFAULT_RATINGS: Record<string, Rating> = {
-  "Test Planning": "yes",
-  "Defect management": "yes",
-  "Applications Support and Enhancement": "yes",
-};
 /* the pager's page size — 10 rows a page is a REAL data need: the one-list
    shows the whole 36-career catalog on both lenses */
 const PAGE_SIZE = 10;
@@ -75,20 +64,8 @@ interface DipView {
   parts: ReturnType<typeof rubricParts>;
 }
 
-interface ResetData {
-  dip: DipView;
-  bars: Record<string, { source: string }>;
-  closedNow: number;
-  /** persisted ·✓ hand-off from the switch (decisions.verifiedTransferred) */
-  carried: string[];
-}
-
 interface RecoveredData {
-  from: number;
   score: Score;
-  closed: number;
-  transferred: string[];
-  selfReported: string[];
 }
 
 /** degree-gate lockout — the target's majors don't include the student's program */
@@ -123,8 +100,6 @@ export default function CareerClient({
   barsSources,
   roles,
 
-  zeroConfirmed,
-  reassess: reassessCanon,
   program,
 }: CareerProps) {
   const router = useRouter();
@@ -143,10 +118,8 @@ export default function CareerClient({
     goal: string | null;
     bars: Record<string, string>;
   } | null>(null);
-  const [reset, setReset] = useState<ResetData | null>(null);
   const [recovered, setRecovered] = useState<RecoveredData | null>(null);
   const [qaGoalPosted, setQaGoalPosted] = useState(false);
-  const [reassess, setReassess] = useState(reassessCanon);
 
   /* pager — rows keep their ABSOLUTE indices (page 2 opens at rank 11, never
      a re-numbered list). The auto-position guard covers the case where the
@@ -170,13 +143,10 @@ export default function CareerClient({
     setPage(1);
   };
 
-  const [ratings, setRatings] = useState<Record<string, Rating>>(() =>
-    Object.fromEntries(reassessCanon.map((r) => [r.name, DEFAULT_RATINGS[r.name] ?? "no"]))
-  );
 
   /* arm the reset/recovered rubric bars ~250ms after the section shows */
   useEffect(() => {
-    if (flow === "reset" || flow === "recovered") {
+    if (flow === "recovered") {
       const t = setTimeout(() => setArmed(true), 250);
       return () => clearTimeout(t);
     }
@@ -192,13 +162,14 @@ export default function CareerClient({
   const scrollTop = () => window.scrollTo(0, 0);
 
   // ---------- lens + the one list ----------
-  /* ranked ordering reads the engine's fit numbers (server-computed
-     skillsMatch), deepest overlap first, catalog order breaking ties —
-     never a painted rank. The lens lists ONLY degree-mappable roles
-     (user ruling 2026-11-02): sorting runs after the degree filter. */
+  /* Best matches (user ruling): ONLY the student's degree careers, ordered
+     by the interest profiler's fit (server-computed rankCareers) —
+     demonstrated-skill overlap breaks fit ties. No profile yet → the lens
+     prompts for the check; it never ranks on confirmed checks. */
   const ranked = [...roles]
     .filter((r) => r.degreeAllowed)
-    .sort((a, b) => b.x - a.x);
+    .sort((a, b) => (b.fit ?? -1) - (a.fit ?? -1) || b.x - a.x);
+  const noInterest = !interest.scores;
   const rows: RoleRowData[] =
     lens === "ranked"
       ? ranked
@@ -227,17 +198,6 @@ export default function CareerClient({
       const t = getCareer(id);
       if (!t) return; // unknown id — honest failure, nothing changes
       setFlowTarget({ id: t.id, name: t.name });
-      const next = t.skills.map((s) => ({
-        name: s.name,
-        display: reassessDisplay(s.name),
-        what: reassessWhat(s.name, s.what),
-      }));
-      setReassess(next);
-      setRatings((prev) => {
-        const merged: Record<string, Rating> = {};
-        for (const r of next) merged[r.name] = prev[r.name] ?? DEFAULT_RATINGS[r.name] ?? "no";
-        return merged;
-      });
       // degree gate (user ruling 2026-11-02): the program not being in the
       // target's major map locks the switch; an empty program feeds no gate
       if (!degreeGateAllows(program, t.degreeMap)) {
@@ -284,6 +244,7 @@ export default function CareerClient({
   };
 
   const cancelSwitch = () => {
+    if (busy) return;
     setBanner(false);
     setFlow("tabs");
     scrollTop();
@@ -318,60 +279,11 @@ export default function CareerClient({
         cc: v.score.cc,
         total: sp + v.score.tp + (v.score.ar ?? 0) + v.score.cc,
       };
-      setReset({
-        dip: { score: dipScore, parts: rubricParts(dipScore) },
-        bars: v.state.bars,
-        closedNow: Object.keys(v.state.bars).length,
-        carried: v.state.decisions?.verifiedTransferred ?? [],
-      });
-      setFlow("reset");
-      scrollTop();
-    } catch {
-      setFlow("tabs");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const isLockedSkill = (name: string): "verified" | "checked" | null => {
-    // the carried ·✓ set is persisted at switch time (decisions) — reading bars
-    // here would always see {} (canon dip: SP 0 until re-assessment)
-    if ((reset?.carried ?? []).includes(name)) return "verified";
-    const b = reset?.bars[name];
-    if (!b) return null;
-    if (b.source === "verified") return "verified";
-    if (b.source === "checked") return "checked";
-    return null;
-  };
-
-  async function submitReassessment() {
-    if (busy || !reset) return;
-    setBusy(true);
-    try {
-      const claims = reassess
-        .filter((r) => !isLockedSkill(r.name))
-        .map((r) => ({ skill: r.name, level: LEVEL_BY_RATING[ratings[r.name] ?? "no"] }));
-      const res = await fetch("/api/claim", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ claims, student: "neil" }),
-      });
-      if (!res.ok) throw new Error("claim failed");
-      router.refresh();
-      const v = await (await fetch("/api/state", { cache: "no-store" })).json();
-      setRecovered({
-        from: reset.dip.score.total,
-        score: v.score as Score,
-        closed: Object.keys(v.state.bars).length,
-        transferred: v.state.decisions?.verifiedTransferred ?? [],
-        selfReported: Object.entries(v.state.bars as Record<string, { source: string }>)
-          .filter(([, b]) => b.source === "claimed")
-          .map(([name]) => name),
-      });
+      setRecovered({ score: dipScore });
       setFlow("recovered");
       scrollTop();
     } catch {
-      setFlow("reset");
+      setFlow("tabs");
     } finally {
       setBusy(false);
     }
@@ -563,7 +475,7 @@ export default function CareerClient({
           </div>
           {/* the ONE tracked SHOWING line — page-true range on the paged list
               (rows keep absolute positions); the zero-branches keep bytes */}
-          {!(zeroConfirmed && lens === "ranked") && (
+          {!(noInterest && lens === "ranked") && (
             <span className="kicker num" id="explore-count">
               {rows.length === 0 ? (
                 <>SHOWING {rows.length} OF {rows.length} CAREERS</>
@@ -584,15 +496,18 @@ export default function CareerClient({
             </div>
           )}
 
-          {zeroConfirmed && lens === "ranked" ? (
-            /* zero-demonstrated default (edge-case audit §2): the compressed row */
+          {noInterest && lens === "ranked" ? (
+            /* no profiler yet: Best matches cannot rank — prompt for the check */
             <div className="match-table">
               <div className="match-row">
                 <div className="m-main">
-                  <span className="m-name">Nothing confirmed yet</span>
+                  <span className="m-name">No interest profile yet</span>
                 </div>
                 <p className="m-sub num">
-                  Matching starts once a skill is confirmed by a check.
+                  Best matches ranks the careers under your degree by your interest
+                  profile.{" "}
+                  <a href="/interest">Take the interest check</a> — then this list
+                  orders itself.
                 </p>
               </div>
             </div>
@@ -751,6 +666,15 @@ export default function CareerClient({
               if (e.key === "Escape" && (flow === "confirm" || flow === "locked")) cancelSwitch();
             }}
           >
+            <button
+              className="sw-close"
+              type="button"
+              aria-label={flow === "recovered" ? "Close" : "Cancel switch"}
+              disabled={busy}
+              onClick={flow === "recovered" ? backToCareer : cancelSwitch}
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
             {/* state 0 · degree gate: the target isn't mapped from the
                 student's program — no switch offered */}
             <section id="sw-locked" hidden={flow !== "locked"}>
@@ -821,7 +745,7 @@ export default function CareerClient({
                 >
                   {busy ? "Switching…" : `Switch to ${flowTarget.name}`}
                 </button>
-                <button className="btn btn-ghost" type="button" onClick={cancelSwitch}>
+                <button className="btn btn-ghost" type="button" disabled={busy} onClick={cancelSwitch}>
                   Keep {preSwitch.fromName}
                 </button>
               </div>
@@ -830,116 +754,7 @@ export default function CareerClient({
         )}
       </section>
 
-      {/* state 2 · honest drop + quick re-assessment */}
-      <section id="sw-reset" hidden={flow !== "reset"}>
-        {flow === "reset" && reset && preSwitch && (
-          <>
-            <header className="sw-head">
-              <h1 className="t">Score reset for your new career</h1>
-              <p className="m">
-                Gap bars and training progress were built around {preSwitch.fromName} — the switch
-                resets them toward {flowTarget.name}.
-              </p>
-            </header>
-
-            <div className="card readout">
-              <div className="readout-head">
-                <div>
-                  <span className="label">
-                    READINESS — <b className="sample-tag">{flowTarget.name.toUpperCase()}</b>
-                  </span>
-                  <div className="readout-sub">out of 100, right after the switch</div>
-                </div>
-                <div className="readout-score num">
-                  {reset.dip.score.total}
-                  <small>/100</small>
-                </div>
-              </div>
-              <div className="rubric-mini">
-                <SegRubricBar
-                  parts={reset.dip.parts}
-                  armed={armed}
-                  height={10}
-                  ariaLabel={BarLabel(reset.dip.score, "after the switch")}
-                />
-              </div>
-              <div className="readout-legend">
-                <span><b>Skill progress</b> {reset.dip.score.sp}/{WEIGHTS.sp}</span>
-                <span><b>Training</b> {reset.dip.score.tp}/{WEIGHTS.tp}</span>
-                <span><b>Application readiness</b> {reset.dip.score.ar === null ? "—" : `${reset.dip.score.ar}/${WEIGHTS.ar}`}</span>
-                <span><b>Career direction</b> {reset.dip.score.cc}/{WEIGHTS.cc}</span>
-              </div>
-              <div className="readout-fit">
-                What stays is competencies and career direction: verified skills and an active
-                goal survive career-specific resets.
-              </div>
-            </div>
-
-            <div className="reassess">
-              <h2>Where you stand on {flowTarget.name}</h2>
-              <p>
-                Rate each skill: claims feed your baseline, but only skills you pass a check on count as
-                confirmed.
-              </p>
-              <div className="card skill-list">
-                {reassess.map((r) => {
-                  const locked = isLockedSkill(r.name);
-                  return (
-                    <div className={`skill-row ${locked ? "skill-locked" : ""}`} key={r.name}>
-                      <span className="s-name">{r.display}</span>
-                      <span className="s-what">
-                        {locked ? (
-                          <VBadge ok>
-                            Confirmed{" "}
-                            {locked === "verified" ? (
-                              <>
-                                transferred{" "}
-                                <Check size={11} aria-hidden="true" />
-                              </>
-                            ) : (
-                              <CheckCheck size={11} aria-hidden="true" />
-                            )}
-                          </VBadge>
-                        ) : (
-                          r.what
-                        )}
-                      </span>
-                      {!locked && (
-                        <div className="choice choice-sm" role="group" aria-label={`Rate: ${r.display}`}>
-                          {(["yes", "some", "no"] as const).map((v) => (
-                            <button
-                              key={v}
-                              type="button"
-                              aria-pressed={ratings[r.name] === v}
-                              onClick={() => setRatings((rs) => ({ ...rs, [r.name]: v }))}
-                            >
-                              {v === "yes" ? "Can do" : v === "some" ? "Some" : "Not yet"}
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-              <p className="reassess-note">
-                Self-reported skills never count toward Skills-match; a check you pass later confirms
-                them.
-              </p>
-              <button
-                className="btn btn-primary"
-                type="button"
-                disabled={busy}
-                onClick={submitReassessment}
-              >
-                {busy ? "Reading…" : "See my baseline"}
-              </button>
-            </div>
-          </>
-        )}
-      </section>
-
-      {/* state 3 · recovered */}
+      {/* state 2 · recovered — score reset, simplified */}
       <section id="sw-recovered" hidden={flow !== "recovered"}>
         {flow === "recovered" && recovered && (
           <>
@@ -953,14 +768,10 @@ export default function CareerClient({
                   <span className="label">
                     READINESS — <b className="sample-tag">{flowTarget.name.toUpperCase()}</b>
                   </span>
-                  <div className="readout-sub">out of 100, reset, then rebuilt from your re-assessment</div>
+                  <div className="readout-sub">out of 100, right after the switch</div>
                 </div>
                 <div className="readout-score num">
-                  <span className="score-from">{recovered.from}</span>
-                  <span className="score-arrow" aria-hidden="true">
-                    <ArrowRight size={22} aria-hidden="true" />
-                  </span>
-                  <span className="score-to">{recovered.score.total}</span>
+                  {recovered.score.total}
                   <small>/100</small>
                 </div>
               </div>
@@ -969,7 +780,7 @@ export default function CareerClient({
                   parts={rubricParts(recovered.score)}
                   armed={armed}
                   height={10}
-                  ariaLabel={BarLabel(recovered.score, "after re-assessment")}
+                  ariaLabel={BarLabel(recovered.score, "after the switch")}
                 />
               </div>
               <div className="readout-legend">
@@ -980,38 +791,7 @@ export default function CareerClient({
               </div>
             </div>
 
-            <div className="card recover-panel">
-              <span className="label">YOUR BASELINE</span>
-              <p className="rec-line num">
-                {recovered.closed} of {reassess.length} skills on your baseline
-                {recovered.transferred.length > 0 && (
-                  <>
-                    {" — "}
-                    {recovered.transferred.map((t, i) => (
-                      <span key={t}>
-                        {i > 0 && " "}
-                        <VBadge ok>
-                          {t}
-                          <Check size={11} aria-hidden="true" />
-                        </VBadge>
-                      </span>
-                    ))}
-                    {" "}transferred
-                  </>
-                )}
-                {recovered.selfReported.length > 0 && (
-                  <>
-                    {recovered.transferred.length > 0 ? "; " : " — "}
-                    {recovered.selfReported.map((n) => n.toLowerCase()).join(", ")} self-reported.
-                  </>
-                )}
-                {recovered.transferred.length === 0 && recovered.selfReported.length === 0 && "."}
-              </p>
-              <p className="rec-note">
-                Self-reported skills feed the baseline but never count toward Skills-match — only checks
-                you pass do.
-              </p>
-              {/* canon Q13: a new Training goal is suggested in the new career's terms —
+            {/* existing Q13: a new Training goal is suggested in the new career's terms —
                   the canon suggestion is wired to the QA walk (beat 7) */}
               {flowTarget.id === CANON_TARGET.id && (
                 <div className="card nextcard">
@@ -1053,7 +833,6 @@ export default function CareerClient({
                   Back to Career
                 </button>
               </div>
-            </div>
           </>
         )}
       </section>

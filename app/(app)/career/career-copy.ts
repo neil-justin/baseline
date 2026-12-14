@@ -49,24 +49,3 @@ export function trackLabel(c: Career): string {
 export function shortSkill(name: string): string {
   return skillDisplay(name).replace(/\s*\(.*\)$/, "");
 }
-
-/** prototype re-assessment screen wording (catalog-canonical names as keys) */
-const REASSESS_WHAT: Record<string, string> = {
-  "Software Testing": "Running test cases across levels of the build",
-  "Test Planning": "Reading requirements into testable conditions",
-  "Defect management": "Logging, tracking and verifying fixes",
-  "Quality Assurance / Quality Standards": "Metrics, coverage, release readiness",
-  "Applications Support and Enhancement": "Fixing and extending live applications",
-  "Business Needs Analysis": "Translating user requirements into specs",
-};
-
-/** strip source-bundle rows to their headline skill for the re-assessment display;
- *  sub-row markers never render (display ruling 2026-11-05) */
-export function reassessDisplay(name: string): string {
-  if (name.includes("Enabling")) return "Enabling skills";
-  return skillDisplay(name);
-}
-
-export function reassessWhat(skill: string, fallback: string): string {
-  return REASSESS_WHAT[skill] ?? fallback;
-}
