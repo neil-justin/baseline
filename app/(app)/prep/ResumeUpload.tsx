@@ -66,7 +66,7 @@ export default function ResumeUpload({ slim = false }: { slim?: boolean }) {
   const [err, setErr] = useState<string | null>(null);
   const [drag, setDrag] = useState(false);
   const head = slim ? "Check another version" : "Drop your resume here";
-  const sub = slim ? "PDF or DOCX, drop or browse" : "PDF or DOCX, the format & evidence check runs the moment the file lands";
+  const sub = slim ? "PDF or DOCX, drop or browse" : "PDF or DOCX, the format & hard-skill evidence check runs the moment the file lands";
 
   /* the landing signal: startTransition(() => router.refresh()) flips
    * isPending true, then false when the swapped server tree commits —

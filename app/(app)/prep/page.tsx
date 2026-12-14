@@ -19,7 +19,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Prep — Application Materials Baseline",
   description:
-    "A format & evidence screen for your application materials: the resume checker (7 of the 15-point AR channel) and the cover-letter checker (5 of 15) each surface the format checks and the role's evidence names; the presence declaration lives in the profile's Credentials tab (3 of 15). Feedback-only — it never claims an ATS pass.",
+    "A format & hard-skill evidence screen for your application materials: the resume checker (7 of the 15-point AR channel) and the cover-letter checker (5 of 15) each surface the format checks and whether the target role's O*NET hard skills are named in the file; the presence declaration lives in the profile's Credentials tab (3 of 15). Feedback-only — it never claims an ATS pass.",
 };
 
 /**
@@ -331,7 +331,7 @@ function RunResult({
     },
     {
       name: "Evidence",
-      meaning: `core skills of ${run.careerName} found in the file`,
+      meaning: `hard skills of ${run.careerName} (O*NET technology skills) found in the file`,
       checks: run.keywords.checks,
       missLabel: "Not found",
     },
@@ -456,7 +456,7 @@ function LetterResult({ run, staleFor, children }: {
 
       <FactorGroup
         name="Evidence"
-        meaning={`core skills of ${run.careerName} found in the letter, and the role anchor is always the declared Target Role`}
+        meaning={`hard skills of ${run.careerName} (O*NET technology skills) found in the letter, and the role anchor is always the declared Target Role`}
         checks={evidence}
         missLabel="Not found"
       />
@@ -600,7 +600,7 @@ export default async function PrepPage() {
           <div className="who">
             <h1 className="t">Prep</h1>
             {career ? (
-              <p className="m">For {career.name} — a format &amp; evidence screen for your resume and cover letter.</p>
+              <p className="m">For {career.name} — a format &amp; hard-skill evidence screen for your resume and cover letter.</p>
             ) : (
               <p className="m">A format &amp; evidence screen for your resume and cover letter.</p>
             )}
