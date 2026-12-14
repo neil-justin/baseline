@@ -74,10 +74,6 @@ export default async function DashboardPage() {
   const head = planHead(career, state, ar);
   const plan = planFor(career, state, ar);
 
-  // bar provenance (real data): verified ·✓ vs claimed vs open on the map
-  const barValues = Object.values(state.bars);
-  const verifiedBars = barValues.filter((b) => b.source === "verified").length;
-  const claimedBars = barValues.length - verifiedBars;
   const mapSize = v.mapSize;
 
   // SP projection when one more bar closes (locked half-down convention)
@@ -182,13 +178,9 @@ export default async function DashboardPage() {
           <div
             className="kbar"
             role="img"
-            aria-label={`Skill progress ${score.sp} of ${WEIGHTS.sp} — ${verifiedBars} verified, ${claimedBars} self-report`}
+            aria-label={`Skill progress ${score.sp} of ${WEIGHTS.sp} — ${v.closed} of ${mapSize} skills closed`}
           >
-            <i className="solid" style={{ width: pct(verifiedBars, mapSize) }} />
-            <i
-              className="hatch"
-              style={{ left: pct(verifiedBars, mapSize), width: pct(claimedBars, mapSize) }}
-            />
+            <i className="solid" style={{ width: pct(v.closed, mapSize) }} />
           </div>
           <span className={`chip ${score.sp >= WEIGHTS.sp ? "c-green" : "c-blue"}`}>
             {score.sp >= WEIGHTS.sp ? "Complete" : "In progress"}

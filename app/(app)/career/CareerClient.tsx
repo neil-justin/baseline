@@ -18,13 +18,12 @@ import { degreeGateAllows } from "@/lib/degree-gate";
  * the DEFAULT reader of the single role card, with the track-filtered "All
  * roles" fallback; role rows expand into the ruled role-detail blocks
  * (catalog truth only), and the beat-6 SWITCH chain stays byte-honest:
- * confirm → POST /api/switch → honest dip → quick re-assessment →
- * POST /api/claim → recovered baseline.
+ * confirm → POST /api/switch → honest dip → recovered baseline.
  *
- * Dip basis: canon `_fixture-math.md` beat 6 reads SP 0 at the switch — a
- * ·✓ skill's transfer re-registers on the new career map at the re-assessment.
- * The readout therefore counts bars closed on the new map EXCLUDING the
+ * Dip basis: canon `_fixture-math.md` beat 6 reads SP 0 at the switch — the
+ * readout therefore counts bars closed on the new map EXCLUDING the
  * carried set (computed from the real state transition, never painted).
+ * Proven skills themselves seed the new map in `switchCareer`.
  */
 
 type Lens = "ranked" | (typeof TRACK_CHIPS)[number];
@@ -438,7 +437,7 @@ export default function CareerClient({
                   {ledger.map((s) => (
                     <span
                       className={`chip ${
-                        s.src === "verified" ? "c-green" : s.src === "checked" ? "c-blue" : "c-grey hatch-chip"
+                        s.src === "verified" ? "c-green" : "c-blue"
                       }`}
                       key={s.name}
                     >
@@ -561,7 +560,7 @@ export default function CareerClient({
                         the skills block (user ruling 2026-11-04, take 2): the
                         role's FULL map renders every time — a chip's STATE
                         highlights the overlap with the student's account bars
-                        (green = verified, blue = checked, hatch = claimed,
+                        (green = verified, blue = checked,
                         quiet outline = not on file); no "skills in common"
                         dead end, the fit column's count stays the headline
                         truth */}
@@ -590,9 +589,7 @@ export default function CareerClient({
                                     ? "c-green"
                                     : src === "checked"
                                       ? "c-blue"
-                                      : src === "claimed"
-                                        ? "c-grey hatch-chip"
-                                        : "c-outline";
+                                      : "c-outline";
                                 return (
                                   <span className={`chip ${cls}`} key={s.name}>
                                     {s.display}

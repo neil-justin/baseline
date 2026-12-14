@@ -33,7 +33,7 @@ const isTab = (v: string): v is TabId => TABS.some((t) => t.id === v);
 
 /* the shared chip legend — rides the evidence-bearing tab */
 const LEGEND =
-  "Verified = passed a verification quiz. Checked = passed a comprehension check. Self-reported = your claim, until its check passes";
+  "Verified = passed a verification quiz or a credential audit. Checked = passed a comprehension check or marked the course done";
 
 export default function ProfileTabs({
   panels,

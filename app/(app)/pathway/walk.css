@@ -247,17 +247,6 @@
   background: var(--vd2-green-wash);
   color: var(--vd2-green-text);
 }
-.v7plan .vd2-chip-hatch {
-  background: var(--vd2-grey-wash);
-  color: var(--vd2-grey-text);
-  /* the self-report hatch — quiet 45° stripes over the grey wash
-     (the ONLY gradient in this variant) */
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(60, 64, 67, 0.09) 0 2px,
-    transparent 2px 5px
-  );
-}
 /* the working-on toggle — hollow grey ring, transparent fill */
 .v7plan .vd2-ring {
   appearance: none;

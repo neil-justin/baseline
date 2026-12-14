@@ -748,16 +748,6 @@
   padding: 5px 12px;
   border-radius: 999px;
 }
-/* the self-report hatch — quiet 45° stripes over the grey wash (the
-   family recipe, ported: career's hatch-chip class previously had no
-   local rule, so its self-reported chips rendered plain grey) */
-.v7career .chip.hatch-chip {
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(60, 64, 67, 0.09) 0 2px,
-    transparent 2px 5px
-  );
-}
 .v7career .skill-map-note {
   margin-top: 12px;
   padding-top: 10px;

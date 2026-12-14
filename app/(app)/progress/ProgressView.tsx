@@ -23,7 +23,7 @@ export interface FeedRow {
 
 export interface ClosedRow {
   name: string;
-  source: "verified" | "checked" | "claimed";
+  source: "verified" | "checked";
   note: string;
 }
 
@@ -85,7 +85,6 @@ interface Props {
 const BADGES: Record<ClosedRow["source"], { text: string; cls: string }> = {
   verified: { text: "Verified", cls: "chip c-green" },
   checked: { text: "Checked", cls: "chip c-green" },
-  claimed: { text: "Self-reported", cls: "chip c-grey hatch-chip" },
 };
 
 function skillShortLabel(skill: string) {
@@ -363,7 +362,7 @@ export default function ProgressView(props: Props) {
               </div>
               <div className="g-bar">
                 <i
-                  className={row.source === "claimed" ? "claim" : ""}
+                  className=""
                   style={{ ["--earn" as string]: "1" } as CSSProperties}
                 />
               </div>

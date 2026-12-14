@@ -224,14 +224,6 @@
 .v7prog .chip.c-green { background: var(--v-green-wash); color: var(--v-green-text); }
 .v7prog .chip.c-amber { background: var(--v-amber-wash); color: var(--v-amber-text); }
 .v7prog .chip.c-grey { background: var(--v-grey-wash); color: var(--v-grey-text); }
-/* the self-report hatch — quiet 45° stripes over the grey wash */
-.v7prog .chip.hatch-chip {
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(60, 64, 67, 0.09) 0 2px,
-    transparent 2px 5px
-  );
-}
 
 /* ---------- feed — dated event rows (resource → result → when) ---------- */
 
@@ -297,14 +289,6 @@
   background: var(--v-green); /* evidence-closed reads solid green */
   transform: scaleX(var(--earn, 0));
   transform-origin: left;
-}
-/* self-report closed the bar but bought no evidence — hatch, never green */
-.v7prog .c-gap .g-bar i.claim {
-  background: repeating-linear-gradient(
-    45deg,
-    rgba(26, 115, 232, 0.16) 0 2px,
-    transparent 2px 5px
-  );
 }
 .v7prog .c-gap-note { font: 400 11.5px/1.5 Roboto, system-ui, sans-serif; color: var(--v-ink2); font-variant-numeric: tabular-nums; }
 .v7prog .open-foot {

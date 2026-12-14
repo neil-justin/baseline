@@ -82,7 +82,7 @@ async function buildLive(id: string): Promise<ScreenB> {
   // source breakdown of the closed bars (echo, never originate)
   const src = sourceCounts(state);
   const checkedSuffix = src.checked > 0 ? ` · ${src.checked} check-verified ·✓✓` : "";
-  const spNote = `${v.closed} of ${v.mapSize} ${career.name} skills on the map · ${src.verified} verified ·✓, ${src.claimed} self-reported${checkedSuffix}.`;
+  const spNote = `${v.closed} of ${v.mapSize} ${career.name} skills on the map · ${src.verified} verified ·✓${checkedSuffix}.`;
 
   const tpNote =
     v.stageOne.done === 0
@@ -120,7 +120,7 @@ async function buildLive(id: string): Promise<ScreenB> {
 }
 
 function sourceCounts(s: StudentState) {
-  const counts = { verified: 0, checked: 0, claimed: 0 };
+  const counts = { verified: 0, checked: 0 };
   for (const b of Object.values(s.bars)) counts[b.source]++;
   return counts;
 }

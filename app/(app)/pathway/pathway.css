@@ -52,14 +52,6 @@
 .v7plan .chip.c-blue { background: var(--v-blue-wash); color: var(--v-blue-deep); }
 .v7plan .chip.c-green { background: var(--v-green-wash); color: var(--v-green-text); }
 .v7plan .chip.c-grey { background: var(--v-grey-wash); color: var(--v-grey-text); }
-/* the self-report hatch — quiet 45° stripes over the grey wash */
-.v7plan .chip.hatch-chip {
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(60, 64, 67, 0.09) 0 2px,
-    transparent 2px 5px
-  );
-}
 
 /* ---------- the tabbed content card (v7.3 tab re-cut) ----------
    the lens-row toolbar OUTSIDE the card (Careers register) controls ONE
@@ -315,14 +307,6 @@
   background: var(--v-green);
   transform: scaleX(var(--earn, 0));
   transform-origin: left;
-}
-/* honest fills: evidence-closed solid green, self-report hatched blue, open empty */
-.v7plan .g-bar i.claim {
-  background: repeating-linear-gradient(
-    45deg,
-    rgba(26, 115, 232, 0.16) 0 2px,
-    transparent 2px 5px
-  );
 }
 
 /* ---------- resources tab — typed catalog table ---------- */

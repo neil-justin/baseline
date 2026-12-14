@@ -85,13 +85,6 @@
   background: var(--v-blue);
 }
 .v7dash .kbar i.solid.green { background: var(--v-green); }
-.v7dash .kbar i.hatch {
-  background: repeating-linear-gradient(
-    45deg,
-    rgba(26, 115, 232, 0.16) 0 2px,
-    transparent 2px 5px
-  );
-}
 
 /* ---------- Material wash chips ---------- */
 
@@ -107,14 +100,6 @@
 .v7dash .chip.c-green { background: var(--v-green-wash); color: var(--v-green-text); }
 .v7dash .chip.c-amber { background: var(--v-amber-wash); color: var(--v-amber-text); }
 .v7dash .chip.c-grey { background: var(--v-grey-wash); color: var(--v-grey-text); }
-/* the self-report hatch — quiet 45° stripes over the grey wash */
-.v7dash .chip.hatch-chip {
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(60, 64, 67, 0.09) 0 2px,
-    transparent 2px 5px
-  );
-}
 .v7dash .vbadge.ok { color: var(--v-green); font: 500 11px Roboto, system-ui, sans-serif; } /* v7.1 floor: ≥11px */
 .v7dash .s-note .vbadge { font-family: Roboto, system-ui, sans-serif; }
 

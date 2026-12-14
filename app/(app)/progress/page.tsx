@@ -144,14 +144,12 @@ export default async function ProgressPage() {
       note = bc
         ? `closed ${fmtDate(bc.date)}, via “${resource?.title ?? skillDisplay(spec.name)}” from ${resource?.provider ?? ""}${resource ? (resource.cost === "free" ? ", free" : "") : ""}`
         : "closed via passed comprehension check";
-    } else if (bar.source === "verified") {
+    } else {
       note = state.decisions.verifiedTransferred.includes(spec.name)
         ? "confirmed, transferred from your previous career match"
         : "confirmed by the check-in quiz at set-up";
-    } else {
-      note = "on your baseline, marked as self-reported";
     }
-    closedRows.push({ name: spec.name, source: bar.source, note, checked: bar.source !== "claimed" });
+    closedRows.push({ name: spec.name, source: bar.source, note, checked: true });
   }
 
   // ---- goals section -------------------------------------------------------
