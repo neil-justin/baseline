@@ -45,3 +45,4 @@ Thumbs.db
 test-results/
 .superpowers/
 .worktrees/
+.vercel
