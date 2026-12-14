@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Baseline — know exactly where you stand",
   description:
-    "Know where you stand for your first career — a readiness score from skills you build, careers ranked by your degree and interests, with a ranked path for every gap.",
+    "Know where you stand for your first career — a readiness score from skills you build and rate yourself, careers filtered by your degree and ranked by your interests, with a step-by-step path for every gap.",
 };
 
 /**
@@ -64,15 +64,15 @@ const FAQS = [
   },
   {
     q: "What counts toward the score?",
-    a: "Skills close as you complete resources: mark a course done, pass its check, or declare a credential. What you claim alone stays visible but never closes a gap.",
+    a: "Skills close as you complete resources: mark a course done, pass its check, or declare a credential your counselor verifies. Skills you rate as your own during setup count toward your score too, but they stay flagged as claimed — never passed off as proven.",
   },
   {
     q: "Who can see my record?",
-    a: "You, and the counselor assigned to your cohort — the same record, on both sides of the desk. There is no separate report to keep in sync.",
+    a: "You, and the counselors on staff — the same record, on both sides of the desk. There is no separate report to keep in sync.",
   },
   {
     q: "How long does the first check take?",
-    a: "One sitting, self-paced — you can stop and come back anytime, and your plan keeps everything ranked where you left it.",
+    a: "One sitting, self-paced — a short interest check, picking your direction, and rating your skills. You can stop and come back anytime; your answers save as you go.",
   },
   {
     q: "What happens to my data?",
@@ -123,9 +123,9 @@ export default async function LandingPage({
               Walk into your first career <em>ready</em> — not just qualified.
             </h1>
             <p className="m-lede">
-              One self-paced check turns what you can actually do into an
-              honest score out of 100 — and hands you the ranked plan that
-              closes the gap.
+              One self-paced check — your interests, your degree, and how
+              you rate your own skills — becomes an honest score out of
+              100, and a step-by-step plan for closing the gap.
             </p>
             <div className="m-ctas">
               <a className="m-pill m-fill m-lg" href="/signup">
@@ -163,7 +163,7 @@ export default async function LandingPage({
             <h2>What Baseline does.</h2>
             <p>
               Pick the career you’re aiming at. Take the check. Get your
-              score, your gaps, and a ranked plan to close them — with your
+              score, your gaps, and a step-by-step plan to close them — with your
               counselor reading the same record.
             </p>
           </div>
@@ -174,7 +174,7 @@ export default async function LandingPage({
               </span>
               <div>
                 <b>One score out of 100</b>
-                <p>from skills you build — finished courses and passed checks count.</p>
+                <p>from skills you build and rate yourself — finished courses and passed checks prove a skill; claims stay flagged.</p>
               </div>
             </Reveal>
             <Reveal as="div" className="m-fact" delay={90}>
@@ -194,10 +194,10 @@ export default async function LandingPage({
                 <Icon {...ICON_STEPS} />
               </span>
               <div>
-                <b>A plan that ranks itself</b>
+                <b>A plan that walks core-first</b>
                 <p>
-                  every gap becomes a next step, prices and hours shown up
-                  front.
+                  every gap becomes a next step, with cost and hours where
+                  the provider lists them.
                 </p>
               </div>
             </Reveal>
@@ -247,7 +247,7 @@ export default async function LandingPage({
               {/* eslint-disable-next-line @next/next/no-img-element -- static local asset */}
               <img
                 src="/shots/career.png"
-                alt="The Baseline careers list: roles ranked by skills in common, with entry paths"
+                alt="The Baseline careers list: roles under your degree, ranked by your interest profile, with entry paths"
                 width={1440}
                 height={900}
                 loading="lazy"
@@ -257,18 +257,18 @@ export default async function LandingPage({
 
           <div className="m-feat">
             <div className="m-feat-copy">
-              <h3>A plan that ranks itself.</h3>
+              <h3>A plan that walks core-first.</h3>
               <p>
-                Your gaps become ranked steps — courses and certificates with
-                hours shown up front. Mark each course done as you finish
-                it, and your skill progress moves.
+                Your gaps become steps, core skills first — courses and
+                certificates with cost and hours where listed. Mark each
+                course done as you finish it, and your skill progress moves.
               </p>
             </div>
             <figure className="m-shot">
               {/* eslint-disable-next-line @next/next/no-img-element -- static local asset */}
               <img
                 src="/shots/pathway.png"
-                alt="My Plan — the pathway walk in Baseline: ranked skill steps with resources, prices, and hours shown up front"
+                alt="My Plan — the pathway walk in Baseline: core-first skill steps with resources, cost, and hours where listed"
                 width={1440}
                 height={900}
                 loading="lazy"
@@ -282,7 +282,7 @@ export default async function LandingPage({
               <p>
                 Upload your resume and cover letter — the checkers read the
                 actual file: parse, format, evidence — and show what’s
-                there, line by line. Your materials stay yours: nothing is
+                there, check by check. Your materials stay yours: nothing is
                 auto-written, and nothing promises an ATS pass.
               </p>
             </div>
@@ -336,9 +336,9 @@ export default async function LandingPage({
               <div>
                 <h3>Pick your career</h3>
                 <p className="m-mech">
-                  Choose from {CATALOG_TOTAL} careers under your degree —
-                  ranked by your interest profile. Each one lists its skills
-                  and entry paths.
+                  Browse all {CATALOG_TOTAL} careers — your degree filters
+                  the list, your interest profile ranks what remains. Each
+                  one lists its skills and entry paths.
                 </p>
                 <p className="m-viz" aria-hidden="true">
                   {STEP_CAREER_IDS.map((id) => {
@@ -357,9 +357,9 @@ export default async function LandingPage({
               <div>
                 <h3>Close your gaps</h3>
                 <p className="m-mech">
-                  The Plan ranks what to close next — free and paid courses,
-                  with hours shown. Mark each done and your skill progress
-                  moves.
+                  The Plan walks your gaps core-first — free and paid
+                  courses, with cost and hours where listed. Mark each done
+                  and your skill progress moves.
                 </p>
                 <div className="m-viz m-bars" aria-hidden="true">
                   {CHANNEL_BARS.map((b) => (
@@ -379,8 +379,8 @@ export default async function LandingPage({
                 <h3>Walk in ready</h3>
                 <p className="m-mech">
                   The resume and cover-letter checkers read your actual
-                  files, and declared credentials get verified against your
-                  record.
+                  files, and declared credentials wait for your counselor’s
+                  audit — verified ones close their gaps.
                 </p>
                 <p className="m-viz" aria-hidden="true">
                   <span className="m-chip m-cg">
@@ -389,7 +389,7 @@ export default async function LandingPage({
                   <span className="m-chip m-cb">
                     <CheckCheck size={11} aria-hidden="true" /> check passed
                   </span>
-                  <span className="m-chip">claimed — never closes alone</span>
+                  <span className="m-chip">claimed — flagged as self-reported</span>
                 </p>
               </div>
             </div>
@@ -413,7 +413,7 @@ export default async function LandingPage({
                 to keep — what the student does is what you see.
               </li>
               <li>
-                <b>Finished courses and passed checks close gaps.</b>
+                <b>Finished courses and passed checks prove skills; claims stay flagged.</b>
               </li>
               <li>
                 <b>Data handled cleanly.</b> Students can export or erase
@@ -448,8 +448,8 @@ export default async function LandingPage({
       <section className="m-trust" aria-label="Where the facts come from">
         <div className="m-cap m-trustrow">
           <span>Careers gated by your degree, ranked by your interests</span>
-          <span>Skills sourced from O*NET role maps</span>
-          <span>Finished courses count — claims alone don't close gaps</span>
+          <span>Most skill maps sourced from O*NET role maps</span>
+          <span>Finished courses and passed checks prove skills — claims stay flagged</span>
           <span>Your data stays yours — export or erase anytime</span>
         </div>
       </section>
