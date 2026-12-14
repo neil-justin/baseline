@@ -468,8 +468,9 @@ function LetterResult({ run, staleFor, children }: {
             Findings — {run.findings.length === 0 ? "no fixes found" : `${run.findings.length} to review`}
           </summary>
           <div className="rs-findings">
-            {run.findings.map((f) => (
-              <div className="rs-finding" key={f.id}>
+            {run.findings.map((f, i) => (
+              // index suffix: stored runs from before the lf-kw index fix can carry duplicate ids (C#/C++)
+              <div className="rs-finding" key={`${f.id}-${i}`}>
                 <p className="rs-f-title">
                   <span className={`rs-level rs-${f.level}`}>{f.level === "fix" ? "fix" : f.level === "watch" ? "watch" : "pass"}</span>
                 </p>

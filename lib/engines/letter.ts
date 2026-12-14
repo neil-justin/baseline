@@ -415,9 +415,9 @@ export function runLetterCheck(ctx: LetterRunContext): LetterCheckRun {
       },
     });
   }
-  for (const skill of missing) {
+  for (const [i, skill] of missing.entries()) {
     findings.push({
-      id: `lf-kw-${skill.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+      id: `lf-kw-${i}-${skill.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
       level: "fix",
       title: `“${skill}” doesn't appear for this role`,
       detail: `Role alignment runs against the declared Target Role's core map — ${career.name} — regardless of any employer named.`,
