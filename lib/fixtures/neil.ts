@@ -5,11 +5,7 @@ import type { StudentState } from "@/lib/types";
  * Canon decomposition (self-consistent, computed — see
  * `scripts/verify-fixtures.test.ts`, which owns these numbers):
  *
- *   ES 17 — 4 of 7 NACE competencies verified ·✓ by the step-③ assessment
- *   (round-half-down of 30 × 4/7 = 17.14 → 17). The competency names are the
- *   APPROVED instrument's titles verbatim (lib/fixtures/instrument.ts — 7 of
- *   8 NACE, E&I excluded by recorded choice; re-keyed onto the instrument in
- *   the onboarding round, the verified/claimed SPLIT is unchanged). 
+ *   (ES channel dropped 2026-12-14, ADR 0007 — no competency assessment.)
  *
  *   SP 19 — 6 of 8 closed bars (nearest-integer, .5 down: 25 × 6/8 = 18.75
  *   → 19): M4 recipe-A semantics carried through the catalog round
@@ -55,54 +51,6 @@ export const NEIL_SEED: StudentState = {
   yearLevel: "4th Year",
   track: "it", // TRACKS key → prints "Computer & IT" (TRACK_LABELS)
   careerId: "swd",
-  // Step-③ assessment (ES carrier): 4 of 7 verified ·✓ → 30×4/7 = 17. The
-  // keys are the APPROVED instrument's competency titles verbatim (lib/
-  // fixtures/instrument.ts; was the interim app-facing list — re-keyed in the
-  // onboarding instrument round without moving any number). `assessment` is
-  // the latest full attempt this seed stands for; the demo walk replays it
-  // and gradeInstrumentAnswers reproduces exactly this verified/claimed map.
-  assessment: {
-    takenAt: "2026-10-17 09:12",
-    likert: {
-      "COM-1.1": 3, "COM-1.2": 2, "COM-1.3": 3, "COM-1.4": 4,
-      "COM-2.1": 5, "COM-2.2": 4, "COM-2.3": 4, "COM-2.4": 5,
-      "COM-3.1": 5, "COM-3.2": 4, "COM-3.3": 4, "COM-3.4": 5,
-      "COM-4.1": 3, "COM-4.2": 2, "COM-4.3": 3, "COM-4.4": 4,
-      "COM-5.1": 3, "COM-5.2": 2, "COM-5.3": 3, "COM-5.4": 4,
-      "COM-6.1": 5, "COM-6.2": 4, "COM-6.3": 4, "COM-6.4": 5,
-      "COM-7.1": 5, "COM-7.2": 4, "COM-7.3": 4, "COM-7.4": 5,
-    },
-    // the canon MCQ pattern: both correct on COM-2/3/6/7; claimed fees stay
-    // claimed on their recorded best-distractor miss (COM-1.M1 → A, COM-4.M2
-    // → A "it will be fine", COM-5.M2 → D the silent rewrite)
-    mcq: {
-      "COM-1.M1": 0, "COM-1.M2": 2,
-      "COM-2.M1": 2, "COM-2.M2": 2,
-      "COM-3.M1": 2, "COM-3.M2": 2,
-      "COM-4.M1": 2, "COM-4.M2": 0,
-      "COM-5.M1": 2, "COM-5.M2": 3,
-      "COM-6.M1": 2, "COM-6.M2": 2,
-      "COM-7.M1": 1, "COM-7.M2": 1,
-    },
-    competencies: {
-      "Career & Self-Development": "claimed",
-      Communication: "verified",
-      "Critical Thinking": "verified",
-      Leadership: "claimed",
-      Professionalism: "claimed",
-      Teamwork: "verified",
-      Technology: "verified",
-    },
-  },
-  competencies: {
-    "Career & Self-Development": "claimed",
-    Communication: "verified",
-    "Critical Thinking": "verified",
-    Leadership: "claimed",
-    Professionalism: "claimed",
-    Teamwork: "verified",
-    Technology: "verified",
-  },
   // Beat-5 canon: 6 of 8 bars closed → SP = 25×6/8 = 18.75 → 19 (nearest,
   // .5 down); SQL-design + Business-needs upgraded to ·✓ by the verification
   // mini-quiz (self-report counts toward bars per locked M4 semantics —

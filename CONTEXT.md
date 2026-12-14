@@ -61,11 +61,11 @@ Curated reference content per role — occupational definition (PSOC), demand ou
 _Avoid_: job market trends, salary guide
 
 **Readiness Channels**:
-The five measured dimensions of the index: Employability Skills (ES), Skill Progress (SP), Training & Experience Progress (TP), Application Readiness (AR), and Career Clarity (CC). Each channel is a distinct question about the student that the others cannot substitute for. AR (formerly AIR) measures whether the student's application materials get past automated screening into human hands; interview performance is a documented post-defense roadmap item.
+The four measured dimensions of the index: Skill Progress (SP), Training & Experience Progress (TP), Application Readiness (AR), and Career Clarity (CC). (ES dropped with the competency assessment, ADR 0007.) Each channel is a distinct question about the student that the others cannot substitute for. AR (formerly AIR) measures whether the student's application materials get past automated screening into human hands; interview performance is a documented post-defense roadmap item.
 _Avoid_: rubric criteria (the rubric is the formula; the channels are what it measures)
 
 **Career Readiness Index**:
-The composite diagnostic score (0–100): a formative sum of the five weighted Readiness Channels, signifying measured distance-to-role. Not a grade, not a hiring probability.
+The composite diagnostic score (0–100): a formative sum of the four weighted Readiness Channels, signifying measured distance-to-role. Not a grade, not a hiring probability.
 _Avoid_: readiness percentage (implies mastery), career score
 
 **Diagnostic Tool**:

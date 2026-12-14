@@ -103,7 +103,6 @@ export function newStudentState(id: string, fullName: string) {
     track: "",
     careerId: null,
     bars: {},
-    competencies: {},
     goals: [],
     stageOneDone: 0,
     stageOneQueue: [],

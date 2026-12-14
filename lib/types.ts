@@ -17,30 +17,6 @@ export type BarSource =
  */
 export type AccessState = "direct" | "account" | "exam-paid" | "paidUni";
 
-/** ES carrier — the step-③ competency assessment's per-competency result
- *  (7 NACE competencies, E&I excluded by recorded choice; ADR 0002). */
-export type CompetencyStatus = "verified" | "claimed";
-
-/**
- * The competency instrument's LATEST FULL ATTEMPT (42 items: 28 Likert +
- * 14 verification MCQs — lib/fixtures/instrument.ts, user-approved content
- * bank). The carrier sits beside `competencies` (engines read `competencies`
- * only); every full attempt OVERWRITES it — the state shows the current
- * assessment, never history ("Retake: latest attempt counts", Round 7 lock).
- * MCQ answers persist server-graded — a failed retake recomputes the whole
- * `competencies` map and can drop a verified competency (intended).
- */
-export interface CompetencyAttempt {
-  /** attempt completion stamp (demo-day date format "2026-10-17 09:31") */
-  takenAt: string;
-  /** statement id (COM-x.y) → rating 1–5 */
-  likert: Record<string, number>;
-  /** MCQ id (COM-x.Mn) → chosen option index (graded against the bank key) */
-  mcq: Record<string, number>;
-  /** the grade this attempt produced — mirrors `competencies` at this moment */
-  competencies: Record<string, CompetencyStatus>;
-}
-
 export type GoalType = "training" | "milestone";
 export type GoalStatus = "active" | "completed";
 
@@ -121,11 +97,6 @@ export interface StudentState {
    *  on the active map, so switching roles never loses proven skills.
    *  claimed bars never land here (self-ratings are per-role baselines). */
   provenArchive?: Record<string, { source: "verified" | "checked" }>;
-  /** ES carrier: assessment result per NACE competency name (absent key /
-   *  absent field = that competency has no assessment result yet). */
-  competencies?: Record<string, CompetencyStatus>;
-  /** the instrument's latest full attempt (retakes overwrite — latest counts) */
-  assessment?: CompetencyAttempt;
   goals: Goal[];
   /** locked TP basis: snapshot of stage-① ranked queue at the last re-rank;
    *  a member closing increments stageOneDone (reset on switch/re-assessment) */
