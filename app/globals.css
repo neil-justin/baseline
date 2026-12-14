@@ -1,7 +1,10 @@
 /* ============================================================
-   THE INDEX — app global stylesheet
-   Ported 1:1 from prototype/css/{styles,app,motion}.css (2026-10-14).
-   This file IS the design system — port, do not redesign.
+   RETIRED — "The Index" register. NOT a design system anymore and
+   NOT the law (DESIGN.md v9 is). This file survives only as:
+   (1) the Tailwind import + @theme tokens, and (2) the .auth-body /
+   .auth-panel / .field framework hooks the (auth) pages still use
+   (skinned by v7-auth.css + v9-auth.css on top).
+   Build nothing new here. New surfaces: DESIGN.md + app/(app)/v7.css.
    ============================================================ */
 
 @import "tailwindcss";
@@ -26,16 +29,9 @@
 
 /* ---- Tailwind preflight neutralizer: restore the ported resets after Tailwind base ---- */
 
-/* ============================================================
-   THE INDEX — direction contract tokens + shared system
-   ============================================================ */
+/* retired Index tokens + shared system (legacy; see header) */
 
-/* ============================================================
-   THE INDEX — direction contract tokens + shared system
-   Cool quiet ground, white panels, hairline rules, one deep-green
-   accent reserved for the primary action and verified/earned states.
-   Fonts are self-hosted (venue runs offline) — never a hosted sheet.
-   ============================================================ */
+/* retired Index base (legacy hooks only — do not extend) */
 
 /* Fonts are served from /public/fonts (stable URLs) so the root layout can
    preload them — without preload the 3s `block` window expires on slow
