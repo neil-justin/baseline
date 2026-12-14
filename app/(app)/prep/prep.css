@@ -1,5 +1,8 @@
+/* DNA v9 is the single design law (DESIGN.md). This file's base rules are v7-era anatomy;
+   shared v9 tokens + the tail override blocks win — read the tail before adding rules.
+   .v7* class roots are legacy hooks, not a second register. */
 /* ============================================================
-   DNA v7 — Prep surface (/prep + /prep/guide), the per-section recut.
+   DNA v9 surface — Prep surface (/prep + /prep/guide), the per-section recut.
    The page is a STACK OF CARDS, Dashboard-style — never a card
    inside a card:
      1. named band — Prep + target left, the readiness ring /15

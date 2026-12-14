@@ -1,5 +1,8 @@
+/* DNA v9 is the single design law (DESIGN.md). This file's base rules are v7-era anatomy;
+   shared v9 tokens + the tail override blocks win — read the tail before adding rules.
+   .v7* class roots are legacy hooks, not a second register. */
 /* ============================================================
-   DNA v7 — AUTH SKIN (wave-4 round, 2026-11-02)
+   DNA v9 surface — AUTH SKIN (wave-4 round, 2026-11-02)
 
    The (auth) surfaces (signin · signup · forgot · reset) skin to
    the v7 law without touching a single hook: every page ADDS the
@@ -28,15 +31,15 @@
    ============================================================ */
 
 .v7auth {
-  /* the 19 v7 tokens (lexical copy of .v7) */
+  /* token mirror of .v7 (v9 values) */
   --v-ground: #f8f9fa;
   --v-surface: #ffffff;
   --v-ink: #202124;
   --v-ink2: #5f6368;
   --v-meta: #80868b;
-  --v-blue: #1a73e8;
-  --v-blue-deep: #1557b0;
-  --v-blue-wash: #e8f0fe;
+  --v-blue: #0b57d0;
+  --v-blue-deep: #0842a0;
+  --v-blue-wash: #d3e3fd;
   --v-blue-pill: #c2e7ff;
   --v-blue-ink: #012b53;
   --v-green: #188038;
@@ -50,7 +53,7 @@
   --v-border: #dadce0;
   --v-rows: #e8eaed;
   --v-track: #e8eaed;
-  --v-shadow: 0 1px 2px rgba(60, 64, 67, 0.1);
+  --v-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
 
   /* the var bridge — Index token names the untouched markup reads */
   --accent: var(--v-blue);

@@ -1,3 +1,6 @@
+/* DNA v9 is the single design law (DESIGN.md). This file's base rules are v7-era anatomy;
+   shared v9 tokens + the tail override blocks win — read the tail before adding rules.
+   .v7* class roots are legacy hooks, not a second register. */
 /* ============================================================
    ADMIN TABS — the Wave-1 multi-tab roles console chrome
    (2026-11-03 admin-replacement cutover). Mirrors the approved

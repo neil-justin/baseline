@@ -1,5 +1,8 @@
+/* DNA v9 is the single design law (DESIGN.md). This file's base rules are v7-era anatomy;
+   shared v9 tokens + the tail override blocks win — read the tail before adding rules.
+   .v7* class roots are legacy hooks, not a second register. */
 /* ============================================================
-   DNA v7 — Progress surface (/progress), the v7.2 sweep round
+   DNA v9 surface — Progress surface (/progress), the v7.2 sweep round
    (2026-11-02). The record surface under the family law: the
    white dashboard-register band names the surface and carries
    the two-column head discipline (left prose action / right

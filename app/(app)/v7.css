@@ -1,22 +1,16 @@
 /* ============================================================
-   DNA v7 — the Google-school official console (LOCKED 2026-10-29)
-   App-shell system for every (app) surface. v7.3 sidebar round
-   (user-ruled 2026-11-02): the 56px header band spans the frame
-   ACROSS (brand mark + wordmark; no search, no bells); navigation
-   is the left sidebar spanning VERTICALLY (icon+name .sidenav tabs,
-   the Profile tab pinned at its bottom edge; the avatar disc retired
-   with the old top bar — it duplicated the Profile tab), and the
-   48px icon rail survives solely as the ≤720px Material bottom nav.
-   v7.3 width re-rule (user-ruled 2026-11-02): the shell chrome runs
-   edge-to-edge with the viewport; the CONTENT column caps at 1240px
-   centered inside the main column (see .v7-main).
-   Roboto + Material Symbols are SELF-HOSTED (defense venue runs
-   offline).
-
-   Everything is scoped under `.v7` (the (app) layout root) so the
-   Index system in globals.css — and the surfaces still wearing it —
-   is untouched by this re-skin. Dashboard-page specifics live in
-   app/(app)/dashboard/dashboard.css under `.v7dash`.
+   DNA v9 — the Google-school M3 console (single design law: DESIGN.md).
+   App-shell system for every (app) surface and the (onboarding) group.
+   Class roots (.v7, .v7dash, …) are LEGACY HOOK NAMES kept so markup and
+   e2e selectors don't churn — the values here are v9: borderless tone +
+   M3 level-1 cards, 16px radii, pill controls, #0B57D0 primary, Google
+   Sans hierarchy over Roboto data, 15px body scale.
+   Shell: 56px brand-only header band across the top; left sidebar
+   (icon+name tabs, Profile pinned bottom) spanning vertically; content
+   column capped at 1240px centered, chrome edge-to-edge. Roboto +
+   Material Symbols are SELF-HOSTED (offline venue).
+   Per-surface v9 override blocks live at the TAIL of each surface file
+   and win the cascade — read them before adding rules.
    ============================================================ */
 
 @font-face {
@@ -34,16 +28,16 @@
   font-display: block;
 }
 
-/* v7 tokens — prefixed (--v-) so the Index tokens in globals.css stay valid */
+/* v9 tokens — prefixed (--v-); globals.css Index tokens are retired (DESIGN.md) */
 .v7 {
   --v-ground: #f8f9fa;
   --v-surface: #ffffff;
   --v-ink: #202124;
   --v-ink2: #5f6368;
   --v-meta: #80868b;
-  --v-blue: #1a73e8;
-  --v-blue-deep: #1557b0;
-  --v-blue-wash: #e8f0fe;
+  --v-blue: #0b57d0;
+  --v-blue-deep: #0842a0;
+  --v-blue-wash: #d3e3fd;
   --v-blue-pill: #c2e7ff;
   --v-blue-ink: #012b53;
   --v-green: #188038;
@@ -57,7 +51,15 @@
   --v-border: #dadce0;
   --v-rows: #e8eaed;
   --v-track: #e8eaed;
-  --v-shadow: 0 1px 2px rgba(60, 64, 67, 0.1);
+  --v-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  --v-on-primary-container: #041e49;
+  --v-secondary-container: #eef3fc;
+  --v-blue-hover: color-mix(in srgb, var(--v-blue) 12%, var(--v-blue-wash));
+  /* v9.1 M3 motion vocabulary — the single console home */
+  --ob-dur-fast: 150ms;
+  --ob-dur-base: 200ms;
+  --ob-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ob-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
 
   background: var(--v-ground);
   min-height: 100dvh;
@@ -626,13 +628,10 @@ body:has(.v7) { background: #f8f9fa; }
 }
 
 /* ============================================================
-   DNA v9 amendments — the M3 fidelity upgrade (2026-11-04)
-   Appended per DESIGN.md v9 (user-ruled; see the amendment for
-   the rule-by-rule supersessions). This block rides LAST so its
-   overrides win the cascade: tokens recolor every surface at
-   once; shape/chrome overrides retire the hairline card borders
-   and pill the shared controls. Per-surface sweeps (starting
-   with onboarding) add their own v9 blocks in their files.
+   v9 shell overrides — ride LAST so they win the cascade over the
+   legacy base rules above: chrome borders retire, band/CTA pill,
+   Google Sans hierarchy, console type scale. Tokens themselves were
+   folded into the base .v7 block (single declaration).
    ============================================================ */
 
 @font-face {
@@ -657,27 +656,7 @@ body:has(.v7) { background: #f8f9fa; }
   font-display: block;
 }
 
-/* the v9 token deltas — every surface inherits these */
-.v7 {
-  --v-blue: #0b57d0;
-  --v-blue-deep: #0842a0;
-  --v-blue-wash: #d3e3fd;
-  --v-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
-  /* v9 frontmatter tokens (DESIGN.md colors.v9): container ink + the quiet
-     secondary tonal card tint — surfaces alias these, never re-hex them */
-  --v-on-primary-container: #041e49;
-  --v-secondary-container: #eef3fc;
-  /* tonal-pill hover state layer: ~12% primary pressed into the container
-     (M3 state-layer register; supplants ad-hoc #c5d9f8-magnitude hexes) */
-  --v-blue-hover: color-mix(in srgb, var(--v-blue) 12%, var(--v-blue-wash));
-
-  /* v9.1 M3 motion vocabulary — the single console home; surfaces consume
-     the tokens, they never re-derive durations or easings */
-  --ob-dur-fast: 150ms;  /* hover / press / chip + pill state */
-  --ob-dur-base: 200ms;  /* entrances, verdict bands, bar fills */
-  --ob-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ob-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
-}
+/* token deltas folded into the base .v7 block above (single declaration) */
 
 /* chrome: hairline borders retire (Surface-Tone Rule); the white
    chrome reads against the ground by tone, not by stroke */

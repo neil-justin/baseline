@@ -1,11 +1,13 @@
+/* DNA v9 is the single design law (DESIGN.md). This file's base rules are v7-era anatomy;
+   shared v9 tokens + the tail override blocks win — read the tail before adding rules.
+   .v7* class roots are legacy hooks, not a second register. */
 /* ============================================================
-   DNA v7 — Profile surface (/profile), the 2026-11-03 revamp
+   DNA v9 surface — Profile surface (/profile), the 2026-11-03 revamp
    (folded in from the validated mockup): the band rides Dashboard's
    recipe (name · year / Target line / the shared ScoreSequence, no
-   CTA); THREE family tabs (Competencies · Credentials · Account) —
+   CTA); TWO family tabs (Credentials · Account; Skills tab removed) —
    the strip renders bare (no wrapper card), the panels float real
-   .plancards .card units on the shell ground. Competencies is two
-   cards (skills · NACE); Credentials is the unified ledger card +
+   .plancards .card units on the shell ground. Credentials is the unified ledger card +
    the presence card; Account is Identity + a Security/Data-rights
    two-column row; the declare form is a centered modal (career's
    sw-modal recipe). head/foot/plan-table/lcap VALUES are cloned

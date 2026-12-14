@@ -1,3 +1,6 @@
+/* DNA v9 is the single design law (DESIGN.md). This file's base rules are v7-era anatomy;
+   shared v9 tokens + the tail override blocks win — read the tail before adding rules.
+   .v7* class roots are legacy hooks, not a second register. */
 /* ============================================================
    ADMIN — the counselor's console (v7 law, 2026-10-30 admin round)
    Same DNA as the (app) shell: cool white-grey ground, white
@@ -39,7 +42,7 @@
   font-display: block;
 }
 
-/* v7 tokens — self-contained on the admin route (it does not import
+/* v9 tokens — self-contained on the admin route (it does not import
    the (app) shell's v7.css; values mirror it exactly) */
 .v7admin {
   --v-ground: #f8f9fa;
@@ -47,9 +50,9 @@
   --v-ink: #202124;
   --v-ink2: #5f6368;
   --v-meta: #80868b;
-  --v-blue: #1a73e8;
-  --v-blue-deep: #1557b0;
-  --v-blue-wash: #e8f0fe;
+  --v-blue: #0b57d0;
+  --v-blue-deep: #0842a0;
+  --v-blue-wash: #d3e3fd;
   --v-green: #188038;
   --v-green-text: #137333;
   --v-green-wash: #e6f4ea;
@@ -61,7 +64,7 @@
   --v-border: #dadce0;
   --v-rows: #e8eaed;
   --v-track: #e8eaed;
-  --v-shadow: 0 1px 2px rgba(60, 64, 67, 0.1);
+  --v-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
 
   background: var(--v-ground);
   min-height: 100dvh;
@@ -708,18 +711,7 @@
   font-display: block;
 }
 
-/* the v9 token deltas — recolor the realm at once (Stage Rule:
-   #1A73E8/#E8F0FE are the legacy v7 aliases being migrated) */
-.v7admin {
-  --v-blue: #0b57d0;
-  --v-blue-deep: #0842a0;
-  --v-blue-wash: #d3e3fd;
-  --v-ink: #202124;
-  --v-ink2: #5f6368;
-  --v-border: #dadce0;
-  --v-rows: #e8eaed;
-  --v-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
-}
+/* token deltas folded into the base .v7admin block above */
 
 /* chrome: hairline borders retire (Surface-Tone Rule) — the
    header band + sidebar read as tone, not stroke */

@@ -1,5 +1,8 @@
+/* DNA v9 is the single design law (DESIGN.md). This file's base rules are v7-era anatomy;
+   shared v9 tokens + the tail override blocks win — read the tail before adding rules.
+   .v7* class roots are legacy hooks, not a second register. */
 /* ============================================================
-   DNA v7 — Careers surface (v7.3 distill round, 2026-11-02 —
+   DNA v9 surface — Careers surface (v7.3 distill round, 2026-11-02 —
    user ruling: the standalone current-career card is DEAD; the
    band carries the role identity + the one steer, and the ONE
    role list (Best matches for you default lens + the

@@ -1,3 +1,6 @@
+/* DNA v9 is the single design law (DESIGN.md). This file's base rules are v7-era anatomy;
+   shared v9 tokens + the tail override blocks win — read the tail before adding rules.
+   .v7* class roots are legacy hooks, not a second register. */
 /* ============================================================
    Variant D2 — "Three-region path" (post-defense content-
    structure mockup, user-ruled 2026-11-03). ONE continuous 2px
@@ -511,7 +514,7 @@
   --mk-line: #dadce0;
   --mk-ink: #202124;
   --mk-ink2: #5f6368;
-  --mk-action: #1a73e8;
+  --mk-action: #0b57d0;
   --mk-green: #188038;
   --mk-amber: #b45309;
   --mk-ground: #f8f9fa;

@@ -1,8 +1,10 @@
+/* DNA v9 is the single design law (DESIGN.md). This file's base rules are v7-era anatomy;
+   shared v9 tokens + the tail override blocks win — read the tail before adding rules.
+   .v7* class roots are legacy hooks, not a second register. */
 /* ============================================================
-   DNA v7 — Dashboard surface (LOCKED 2026-10-29)
-   Header band → five channel cells → plan table + queue →
-   competency ledger. Cool white-grey ground, white cards with
-   1px border + whisper shadow, 8px radius; Material wash chips;
+   DNA v9 surface — Dashboard surface (LOCKED 2026-10-29)
+   Header band → four channel cells → plan table + queue →
+   ledger. v9 register via tail blocks (borderless M3 cards, 16px).
    honest fractions — verified solid, self-report hatched,
    unmeasured empty, never red. Scoped under `.v7dash` (the
    page root) — shell chrome lives in ../v7.css, the rest of the
