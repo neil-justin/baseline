@@ -1,17 +1,14 @@
 import "./profile.css";
 
 /**
- * Route skeleton — Profile (2026-11-03 revamp shape, TEXT-FREE; band
- * re-mirrored 2026-11-04: the initials-seal band + the band's own
- * end-to-end channel row).
- * Mirror the committed stage order for the route's DEFAULT tab
- * (Competencies): the named band with the seal leading the identity
- * cluster, the SHARED ScoreSequence composite (count · / 100 · two
- * ratemsg lines), the five-channel bar as its own full-width row → the
- * bare tab strip → the Competencies panel's TWO cards (skills table
- * card in its TWO-column commit · NACE 2-col table card). NO real
- * text — every label is a shape bar; one polite status region
- * announces. Pulse gated by prefers-reduced-motion (../v7.css .skel).
+ * Route skeleton — Profile (TEXT-FREE).
+ * Mirrors the route's DEFAULT tab (Credentials — the Skills tab is removed;
+ * skills live on My Plan / Careers): the named band with the initials seal
+ * leading the identity cluster, the SHARED ScoreSequence composite with the
+ * four-channel read (SP 45 · TP 30 · AR 15 · CC 10) → the bare 2-tab strip →
+ * the Credentials panel's TWO cards (ledger card · professional-presence
+ * card). NO real text — every label is a shape bar; one polite status
+ * region announces. Pulse gated by prefers-reduced-motion (../v7.css .skel).
  */
 export default function Loading() {
   return (
@@ -21,17 +18,12 @@ export default function Loading() {
           <div className="band">
             <div className="bandrow">
               <div className="who">
-                {/* the seal disc (BandSeal's slot, 88px round) */}
                 <span className="skel" style={{ width: 88, height: 88, borderRadius: "50%", flex: "none" }} />
                 <div>
                   <span className="skel" style={{ width: 84, height: 20 }} />
                   <span className="skel" style={{ width: "min(310px, 100%)", height: 17, marginTop: 6, display: "block" }} />
                 </div>
               </div>
-              {/* the shared ScoreSequence's stage shape: the composite
-                  (count + "/ 100") with its two ratemsg lines in the
-                  composite-wrap; the five-channel bar wraps below as
-                  the band's full-width row (the .scoreband .segs rule) */}
               <div className="composite-wrap">
                 <div className="composite">
                   <span className="skel" style={{ width: 52, height: 46 }} />
@@ -40,11 +32,8 @@ export default function Loading() {
                 <span className="skel" style={{ width: "min(236px, 100%)", height: 13, marginTop: 8, display: "block" }} />
                 <span className="skel" style={{ width: "min(250px, 100%)", height: 13, marginTop: 5, display: "block" }} />
               </div>
-              {/* the stacked five-channel read's stage shape: five rows —
-                  name · earned track · numeral, weighted fills armed by
-                  the count-up */}
               <ul className="chanlist">
-                {Array.from([25, 30, 20, 15, 10], (w, i) => (
+                {Array.from([45, 30, 15, 10], (w, i) => (
                   <li className="chan-row" key={i}>
                     <span className="skel" style={{ width: 116, height: 15, borderRadius: 6 }} />
                     <span className="chan-track">
@@ -58,89 +47,46 @@ export default function Loading() {
           </div>
         </section>
 
-        {/* the bare tab strip (no wrapper card) */}
+        {/* the bare tab strip — Credentials · Account (Skills tab removed) */}
         <div className="ptabs" role="presentation">
-          {Array.from({ length: 3 }, (_, i) => (
+          {Array.from({ length: 2 }, (_, i) => (
             <div className="skel" style={{ width: i === 0 ? 116 : 96, height: 30, borderRadius: 6 }} key={i} />
           ))}
         </div>
 
-        {/* the DEFAULT tab's committed stage: the Competencies panel's
-            two cards */}
+        {/* the DEFAULT tab's committed stage: the Credentials panel */}
         <div className="plancards">
-          {/* skills-table card */}
+          {/* ledger card: head line + entry rows + caption lines */}
           <div className="card">
             <div className="head">
-              <span className="skel" style={{ width: 150, height: 19 }} />
-              <span className="skel" style={{ width: "min(210px, 100%)", height: 16 }} />
+              <span className="skel" style={{ width: 110, height: 19 }} />
+              <span className="skel" style={{ width: "min(260px, 100%)", height: 16 }} />
             </div>
-            <table className="plan-table skills-table">
-              <thead>
-                <tr>
-                  <th>
-                    <span className="skel" style={{ width: 58, height: 15 }} />
-                  </th>
-                  <th style={{ textAlign: "right" }}>
-                    <span className="skel" style={{ width: 58, height: 15, marginLeft: "auto" }} />
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {Array.from({ length: 3 }, (_, r) => (
-                  <tr key={r}>
-                    <td>
-                      <span className="skel" style={{ width: "64%", height: 18 }} />
-                    </td>
-                    <td style={{ textAlign: "right" }}>
-                      <span className="skel" style={{ width: 72, height: 20, marginLeft: "auto" }} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="ledger">
+              {Array.from({ length: 3 }, (_, r) => (
+                <div className="lrow" key={r}>
+                  <span className="skel" style={{ width: 20, height: 20, borderRadius: "50%", flex: "none" }} />
+                  <span className="skel" style={{ width: "min(220px, 60%)", height: 17 }} />
+                  <span className="skel" style={{ width: 84, height: 20, borderRadius: 999 }} />
+                  <span className="skel" style={{ width: "min(300px, 100%)", height: 14, display: "block" }} />
+                </div>
+              ))}
+            </div>
+            <p className="lcap num">
+              <span className="skel" style={{ width: "min(280px, 100%)", height: 15 }} />
+              <br />
+              <span className="skel" style={{ width: "min(240px, 100%)", height: 15 }} />
+            </p>
           </div>
 
-          {/* NACE 2-col assessment table card */}
+          {/* professional-presence card: head + declaration lines */}
           <div className="card">
             <div className="head">
-              <span className="skel" style={{ width: 140, height: 19 }} />
-              <span className="skel" style={{ width: 150, height: 16 }} />
+              <span className="skel" style={{ width: 170, height: 19 }} />
+              <span className="skel" style={{ width: "min(230px, 100%)", height: 16 }} />
             </div>
-            {/* the two honest-line captions the live card renders here */}
-            <p className="lcap num">
-              <span className="skel" style={{ width: 130, height: 17 }} />
-              <br />
-              <span className="skel" style={{ width: 190, height: 17 }} />
-            </p>
-            <table className="plan-table assess-table">
-              <thead>
-                <tr>
-                  {Array.from({ length: 2 }, (_, i) => (
-                    <th key={i}>
-                      <span className="skel" style={{ width: 70, height: 15 }} />
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {Array.from({ length: 3 }, (_, r) => (
-                  <tr key={r}>
-                    <td>
-                      <span className="skel" style={{ width: "58%", height: 18 }} />
-                    </td>
-                    <td>
-                      <span className="skel" style={{ width: 74, height: 20 }} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {/* the re-take foot (the live card's .foot + link) */}
-            <div className="foot num">
-              <span className="skel" style={{ width: "min(220px, 100%)", height: 15 }} />
-              <br />
-              <span className="skel" style={{ width: 150, height: 15 }} />
-            </div>
+            <span className="skel" style={{ width: "min(320px, 100%)", height: 38, display: "block", borderRadius: 8 }} />
+            <span className="skel" style={{ width: "min(260px, 100%)", height: 38, display: "block", borderRadius: 8, marginTop: 10 }} />
           </div>
         </div>
       </div>

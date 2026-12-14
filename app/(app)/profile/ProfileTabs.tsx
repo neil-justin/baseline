@@ -3,8 +3,9 @@
 import { useEffect, useState, type ReactNode } from "react";
 
 /**
- * Profile's tab chrome — the v7 family Tab Strip: Competencies ·
- * Credentials · Account over server-rendered panels. The strip renders
+ * Profile's tab chrome — the v7 family Tab Strip: Credentials ·
+ * Account over server-rendered panels (Skills tab removed — skills
+ * live on My Plan / Careers now). The strip renders
  * BARE (no wrapper card — the old `.card tabcard planframe` + `.cardtop`
  * was a card-in-card no other page has): the `.ptabs` tablist stands alone
  * on the shell ground like pathway/prep, the active tabpanel below it.
@@ -23,7 +24,6 @@ import { useEffect, useState, type ReactNode } from "react";
  */
 
 const TABS = [
-  { id: "competencies", label: "Skills" },
   { id: "profile", label: "Credentials", hooks: "profile" },
   { id: "account", label: "Account" },
 ] as const;
@@ -31,7 +31,7 @@ const TABS = [
 type TabId = (typeof TABS)[number]["id"];
 const isTab = (v: string): v is TabId => TABS.some((t) => t.id === v);
 
-/* the shared chip legend — rides both evidence-bearing tabs */
+/* the shared chip legend — rides the evidence-bearing tab */
 const LEGEND =
   "Verified = passed a verification quiz. Checked = passed a comprehension check. Self-reported = your claim, until its check passes";
 
@@ -40,7 +40,7 @@ export default function ProfileTabs({
 }: {
   panels: Partial<Record<TabId, ReactNode>>;
 }) {
-  const [active, setActive] = useState<TabId>("competencies");
+  const [active, setActive] = useState<TabId>("profile");
 
   /* initial hash + back/forward: the hash is the single source of truth */
   useEffect(() => {
@@ -113,7 +113,7 @@ export default function ProfileTabs({
         </section>
       ))}
 
-      {/* the legend — in flow at the bottom of Competencies and Credentials */}
+      {/* the legend — in flow at the bottom of Credentials */}
       {active !== "account" && (
         <p className="tab-legend num" role="note">
           {LEGEND}

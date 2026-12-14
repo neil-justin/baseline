@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import type { BarSource } from "@/lib/types";
 import { getStudentView } from "@/lib/db";
 import { requireStudent } from "@/lib/session";
 import { scoreView } from "@/lib/engines/rubric";
@@ -26,14 +25,6 @@ export const metadata: Metadata = {
   title: "Profile — Baseline",
 };
 
-/* badge voices — the family compact forms (`Verified ·✓` / `Checked ·✓✓` /
-   `Self-reported`); open rows carry the OPEN chip */
-function skillBadge(source: BarSource) {
-  if (source === "verified") return <span className="chip c-green">Verified <Check size={11} aria-hidden="true" /></span>;
-  if (source === "checked") return <span className="chip c-green">Checked <CheckCheck size={11} aria-hidden="true" /></span>;
-  return <span className="chip c-grey hatch-chip">Self-reported</span>;
-}
-
 /* the Program dropdown's vocabulary — the SAME tokens /career's degree gate
    matches against: the canon list now lives in lib/fixtures/programs.ts
    (canonProgramsOf) so the onboarding Background step reads the same
@@ -46,8 +37,7 @@ const canonPrograms = canonProgramsOf();
  * /profile — the 2026-11-03 revamp, folded in from the validated mockup:
  * the band rides Dashboard's recipe (name · year / Target line / the shared
  * ScoreSequence with the SP/ES/TP/AR/CC acronym labels, no CTA);
- * Skills is TWO cards (skills table with the badge in the Source
- * column · the NACE assessment); Credentials is TWO cards (the unified
+ * Credentials is TWO cards (the unified
  * ledger — platform rows, the machine-verified presence stamp, the declared
  * entries and the "Declare a credential" centered modal — and the
  * Professional presence declaration card); Account is Identity plus a
@@ -62,21 +52,7 @@ export default async function ProfilePage() {
 
   const v = scoreView(career, state, ar);
 
-  /* Skills tab — skills rows: closed bars first (verified → checked →
-     claimed), then the open remainder, so every badge traces to its source. */
-  const rank: Record<BarSource, number> = { verified: 0, checked: 1, claimed: 2 };
   const allSkills = skillsFor(career);
-  const skillRows = [
-    ...allSkills
-      .filter((n) => n in state.bars)
-      .sort((a, b) => rank[state.bars[a].source] - rank[state.bars[b].source]),
-    ...allSkills.filter((n) => !(n in state.bars)),
-  ];
-  /* the head-span provenance counts — computed off the exact rows the table
-     renders (this career's map), not the whole bar store */
-  const skVerified = skillRows.filter((n) => state.bars[n]?.source === "verified").length;
-  const skChecked = skillRows.filter((n) => state.bars[n]?.source === "checked").length;
-  const skClaimed = skillRows.filter((n) => state.bars[n]?.source === "claimed").length;
 
   /* Credentials — a platform resource becomes a row only when its check
      passed (M9 gate); the three declared kinds ride the credential store. */
@@ -104,47 +80,6 @@ export default async function ProfilePage() {
   const declaredPending = declaredRows.filter((r) => r.status === "declared").length;
   const declaredVerified = declaredRows.filter((r) => r.status === "verified").length;
   const platformCount = credentialRows.length;
-
-  const competenciesPanel = (
-    <div className="plancards">
-      <div className="card">
-        <div className="head">
-          <b>Skills for this career</b>
-          <span className="num">
-            {skVerified} verified, {skChecked} checked, {skClaimed} self-reported
-          </span>
-        </div>
-        {v.closed === 0 ? (
-          <div className="foot num">
-            Nothing closed yet — your baseline bars are waiting on your first check.
-          </div>
-        ) : (
-          <table className="plan-table skills-table">
-            <thead>
-              <tr>
-                <th scope="col" className="col-item">Skill</th>
-                <th scope="col" className="col-src">Source</th>
-              </tr>
-            </thead>
-            <tbody>
-              {skillRows.map((skill) => {
-                const bar = state.bars[skill];
-                return (
-                  <tr key={skill}>
-                    <td>
-                      <div className="item">{skill}</div>
-                    </td>
-                    <td className="col-src">{bar ? skillBadge(bar.source) : <span className="chip c-grey">OPEN</span>}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        )}
-      </div>
-
-    </div>
-  );
 
   const credentialsPanel = (
     <div className="plancards">
@@ -332,7 +267,6 @@ export default async function ProfilePage() {
 
       <ProfileTabs
         panels={{
-          competencies: competenciesPanel,
           profile: credentialsPanel,
           account: accountPanel,
         }}
