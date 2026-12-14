@@ -109,7 +109,7 @@ function Chev() {
 
 function BarLabel(score: Score, sub: string): string {
   return (
-    `Score ${score.total} of 100 ${sub} — skill progress ${score.sp} of ${WEIGHTS.sp}, employability skills ${score.es} of ${WEIGHTS.es}, ` +
+    `Score ${score.total} of 100 ${sub} — skill progress ${score.sp} of ${WEIGHTS.sp}, ` +
     `training progress ${score.tp} of ${WEIGHTS.tp}, application readiness ${score.ar === null ? "not yet measured" : score.ar + " of " + WEIGHTS.ar}, career direction ${score.cc} of ${WEIGHTS.cc}`
   );
 }
@@ -310,12 +310,11 @@ export default function CareerClient({
       const sp = roundHalfDown((WEIGHTS.sp * fresh) / v.career.skills.length);
       const dipScore: Score = {
         sp,
-        es: v.score.es,
         tp: v.score.tp,
         ar: v.score.ar ?? null,
         arParts: v.score.arParts,
         cc: v.score.cc,
-        total: sp + v.score.es + v.score.tp + (v.score.ar ?? 0) + v.score.cc,
+        total: sp + v.score.tp + (v.score.ar ?? 0) + v.score.cc,
       };
       setReset({
         dip: { score: dipScore, parts: rubricParts(dipScore) },
@@ -863,7 +862,6 @@ export default function CareerClient({
               </div>
               <div className="readout-legend">
                 <span><b>Skill progress</b> {reset.dip.score.sp}/{WEIGHTS.sp}</span>
-                <span><b>Employability</b> {reset.dip.score.es}/{WEIGHTS.es}</span>
                 <span><b>Training</b> {reset.dip.score.tp}/{WEIGHTS.tp}</span>
                 <span><b>Application readiness</b> {reset.dip.score.ar === null ? "—" : `${reset.dip.score.ar}/${WEIGHTS.ar}`}</span>
                 <span><b>Career direction</b> {reset.dip.score.cc}/{WEIGHTS.cc}</span>
@@ -973,7 +971,6 @@ export default function CareerClient({
               </div>
               <div className="readout-legend">
                 <span><b>Skill progress</b> {recovered.score.sp}/{WEIGHTS.sp}</span>
-                <span><b>Employability</b> {recovered.score.es}/{WEIGHTS.es}</span>
                 <span><b>Training</b> {recovered.score.tp}/{WEIGHTS.tp}</span>
                 <span><b>Application readiness</b> {recovered.score.ar === null ? "—" : `${recovered.score.ar}/${WEIGHTS.ar}`}</span>
                 <span><b>Career direction</b> {recovered.score.cc}/{WEIGHTS.cc}</span>

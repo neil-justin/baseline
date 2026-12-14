@@ -447,7 +447,7 @@ export default function Onboarding({
       const res = await fetch("/api/career", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ careerId: id, track: strand ?? undefined, program: program || undefined }),
+        body: JSON.stringify({ careerId: id, track: strand ?? undefined, program: program || undefined, interest }),
       });
       // not fatal: the canon replay hits "already set" and keeps walking —
       // a real new student must get elsewise a 4xx surfaces at the reveal
@@ -1472,9 +1472,6 @@ function Reveal({
   const checkedCount = Object.values(state.bars).filter((b) => b.source === "checked").length;
   const closed = Object.keys(state.bars).length;
   const mapSize = career.skills.length;
-  const competencyEntries = Object.entries(state.competencies ?? {});
-  const esVerified = competencyEntries.filter(([, v]) => v === "verified").length;
-  const esClaimed = competencyEntries.filter(([, v]) => v === "claimed").length;
   const queue = stageOne(career, openSkills(career, state.bars)).queue;
   const activeGoal = state.goals.some((g) => g.type === "training" && g.status === "active");
   // persona line: "NEIL · 4th Year · Computer & IT" — the state's vocabulary
@@ -1485,7 +1482,6 @@ function Reveal({
 
   const parts = [
     { pct: WEIGHTS.sp, earnedFrac: score.sp / WEIGHTS.sp },
-    { pct: WEIGHTS.es, earnedFrac: score.es / WEIGHTS.es },
     { pct: WEIGHTS.tp, earnedFrac: score.tp / WEIGHTS.tp },
     { pct: WEIGHTS.ar, earnedFrac: score.ar === null ? 0 : score.ar / WEIGHTS.ar },
     { pct: WEIGHTS.cc, earnedFrac: score.cc / WEIGHTS.cc },
@@ -1496,8 +1492,7 @@ function Reveal({
       <div className="screen-head">
         <h1>Your starting line</h1>
         <p>
-          Every number reads the same way: only verified and checked bars and the competency check count —
-          nothing else feeds your score. You&apos;ll move it by building the skills your pathway queues.
+          Every number reads the same way: only verified and checked bars count — nothing else feeds your score. You&apos;ll move it by building the skills your pathway queues.
         </p>
       </div>
       <div className="panel readout">
@@ -1514,7 +1509,7 @@ function Reveal({
           <SegRubricBar
             parts={parts}
             armed={armed}
-            ariaLabel={`Readiness ${score.total} of 100 — skills ${score.sp} of ${WEIGHTS.sp}, employability ${score.es} of ${WEIGHTS.es}, training ${score.tp} of ${WEIGHTS.tp}, application readiness ${score.ar === null ? "not yet measured" : `${score.ar} of ${WEIGHTS.ar}`}, direction ${score.cc} of ${WEIGHTS.cc}`}
+            ariaLabel={`Readiness ${score.total} of 100 — skills ${score.sp} of ${WEIGHTS.sp}, training ${score.tp} of ${WEIGHTS.tp}, application readiness ${score.ar === null ? "not yet measured" : `${score.ar} of ${WEIGHTS.ar}`}, direction ${score.cc} of ${WEIGHTS.cc}`}
           />
         </div>
         <div className="stack" style={{ marginTop: 14 }}>
@@ -1528,11 +1523,6 @@ function Reveal({
               </>
             )}
             )
-          </div>
-          <div className="tickline num">
-            <b>Employability</b> — {score.es} of {WEIGHTS.es},{" "}
-            {esVerified} of 7 NACE competencies verified <span className="vbadge ok"><Check size={11} aria-hidden="true" /></span>
-            {esClaimed > 0 && <span>, {esClaimed} claimed (self-report — no points painted)</span>}
           </div>
           <div className="tickline num">
             <b>Training</b> — {score.tp} of {WEIGHTS.tp},{" "}

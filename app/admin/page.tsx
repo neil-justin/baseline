@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: "Admin — Baseline",
 };
 
-type ScoreLike = { sp: number; es: number; tp: number; ar: number | null; cc: number; total: number };
+type ScoreLike = { sp: number; tp: number; ar: number | null; cc: number; total: number };
 
 export interface LiveRow {
   id: string;
@@ -38,7 +38,6 @@ export interface LiveRow {
 
 const ZERO_PARTS: RubricValues = {
   sp: [0, RUBRIC_MAX.sp],
-  es: [0, RUBRIC_MAX.es],
   tp: [0, RUBRIC_MAX.tp],
   ar: [0, RUBRIC_MAX.ar],
   cc: [0, RUBRIC_MAX.cc],
@@ -47,7 +46,6 @@ const ZERO_PARTS: RubricValues = {
 function partsOf(score: ScoreLike): RubricValues {
   return {
     sp: [score.sp, RUBRIC_MAX.sp],
-    es: [score.es, RUBRIC_MAX.es],
     tp: [score.tp, RUBRIC_MAX.tp],
     ar: [score.ar === null ? 0 : score.ar, RUBRIC_MAX.ar],
     cc: [score.cc, RUBRIC_MAX.cc],

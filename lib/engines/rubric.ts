@@ -3,7 +3,7 @@ import { computeScore, WEIGHTS, type ArInput, type Score } from "./score";
 
 /**
  * Segmented-bar parts (the ADR 0002 five-channel proportions).
- * Display order stays the historical SP · ES · TP · AR · CC (the dashboard's
+ * Display order stays SP · TP · AR · CC (the dashboard's
  * sub-rows read top-down in this order); the ADR's ES 30 / SP 25 / TP 20 /
  * AR 15 / CC 10 listing is the weight legend, not a render order.
  * AR's earned fraction fills as its THREE per-file factors land (resume 7 /
@@ -15,7 +15,6 @@ import { computeScore, WEIGHTS, type ArInput, type Score } from "./score";
 export function rubricParts(score: Score) {
   return [
     { pct: WEIGHTS.sp, earnedFrac: score.sp / WEIGHTS.sp },
-    { pct: WEIGHTS.es, earnedFrac: score.es / WEIGHTS.es },
     { pct: WEIGHTS.tp, earnedFrac: score.tp / WEIGHTS.tp },
     {
       pct: WEIGHTS.ar,
@@ -34,12 +33,10 @@ export function scoreView(career: Career, s: StudentState, ar?: ArInput | null) 
     careerSkillCount: career.skills.length,
     goals: s.goals,
     stageOneDone: s.stageOneDone,
-    competencies: s.competencies ?? {},
     ar,
   });
   const goalActive = s.goals.find((g) => g.type === "training" && g.status === "active") ?? null;
   const goalCompleted = s.goals.find((g) => g.type === "training" && g.status === "completed") ?? null;
-  const esVerified = Object.values(s.competencies ?? {}).filter((v) => v === "verified").length;
   return {
     ...score,
     closed: Object.keys(s.bars).length,
@@ -47,8 +44,6 @@ export function scoreView(career: Career, s: StudentState, ar?: ArInput | null) 
     stageOne: { done: s.stageOneDone, target: 3 },
     goalActive,
     goalCompleted,
-    /** ES carrier receipt — "X of 7 competencies verified ·✓" */
-    esVerified,
     ccPicked: s.careerId !== null,
     ccStarted: s.goals.length > 0,
     /** any completed plan item — the "first item done" tick (My Plan Q4b) */

@@ -261,7 +261,7 @@ export default async function ProgressPage() {
   const nextFree = nextRanked ? nextRanked.hasFreeResource : false;
 
   const parts = v.parts;
-  const rubricAria = `Readiness ${score.total} of 100 — skills ${score.sp} of ${WEIGHTS.sp}, employability ${score.es} of ${WEIGHTS.es}, training ${score.tp} of ${WEIGHTS.tp}, application readiness ${score.ar === null ? "not yet measured" : `${score.ar} of ${WEIGHTS.ar}`}, career direction ${score.cc} of ${WEIGHTS.cc}`;
+  const rubricAria = `Readiness ${score.total} of 100 — skills ${score.sp} of ${WEIGHTS.sp}, training ${score.tp} of ${WEIGHTS.tp}, application readiness ${score.ar === null ? "not yet measured" : `${score.ar} of ${WEIGHTS.ar}`}, career direction ${score.cc} of ${WEIGHTS.cc}`;
 
   // checks available on this page (career's resources + goal-linked ones),
   // with the resource meta the overlay needs
@@ -299,7 +299,6 @@ export default async function ProgressPage() {
       parts={parts}
       arFactors={v.arFactors}
       rubricAria={rubricAria}
-      esVerified={v.esVerified}
       updated={lastEvent ? fmtDate(lastEvent.date) : null}
       nextSkill={nextSkill}
       nextFree={nextFree}

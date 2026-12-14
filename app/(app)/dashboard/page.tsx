@@ -7,7 +7,6 @@ import { planHead, planFor } from "@/lib/engines/plan";
 import {
   WEIGHTS,
   CC_TICKS,
-  ASSESSED_COMPETENCIES,
   roundHalfDown,
 } from "@/lib/engines/score";
 import Reveal from "@/components/Reveal";
@@ -18,7 +17,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Dashboard — Baseline",
   description:
-    "Your readiness score, the five channels behind it, and the ranked plan that moves it.",
+    "Your readiness score, the four channels behind it, and the ranked plan that moves it.",
 };
 
 function UndecidedDefault() {
@@ -85,11 +84,7 @@ export default async function DashboardPage() {
   const spAfterNext = roundHalfDown((WEIGHTS.sp * (v.closed + 1)) / mapSize);
   const spDelta = Math.max(0, spAfterNext - score.sp);
 
-  const claimedCompetencies = Object.values(state.competencies ?? {}).filter(
-    (s) => s !== "verified"
-  ).length;
-
-  /* ---------- five channel cells (SP · ES · TP · AR · CC) ---------- */
+  /* ---------- four channel cells (SP · TP · AR · CC) ---------- */
   const pct = (n: number, d: number) => `${((n / d) * 100).toFixed(3)}%`;
 
   /* D1 gauge geometry (user ruling 2026-11-04): the sweep runs from the
@@ -171,7 +166,7 @@ export default async function DashboardPage() {
       </section>
 
       {/* ── five channel KPI cells (the Classroom grid) ── */}
-      <section className="kpis" aria-label="The five channels">
+      <section className="kpis" aria-label="The four channels">
         <div className="kpi k-sp">
           <span className="kicon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--v-blue)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -198,28 +193,6 @@ export default async function DashboardPage() {
           <span className={`chip ${score.sp >= WEIGHTS.sp ? "c-green" : "c-blue"}`}>
             {score.sp >= WEIGHTS.sp ? "Complete" : "In progress"}
           </span>
-        </div>
-
-        <div className="kpi k-es">
-          <span className="kicon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--v-green)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M20 6L9 17l-5-5" />
-            </svg>
-          </span>
-          <div className="sub-row">
-            <span className="s-name">Employability skills</span>
-          </div>
-          <div className="score num">
-            {score.es} <small>/{WEIGHTS.es}</small>
-          </div>
-          <div
-            className="kbar"
-            role="img"
-            aria-label={`Employability skills ${score.es} of ${WEIGHTS.es} — ${v.esVerified} of 7 verified`}
-          >
-            <i className="solid green" style={{ width: pct(score.es, WEIGHTS.es) }} />
-          </div>
-          <span className="chip c-green">{v.esVerified} verified</span>
         </div>
 
         <div className="kpi k-tp">
@@ -441,48 +414,6 @@ export default async function DashboardPage() {
         </Reveal>
       </section>
 
-      {/* ── competency ledger (the ES channel's receipts) ── */}
-      <Reveal as="section" className="card ledger" ariaLabel="Competency ledger — Employability Skills">
-        <div className="head">
-          <b>Competency ledger — Employability Skills</b>
-          <span className="num">
-            {v.esVerified} of {ASSESSED_COMPETENCIES} verified, {claimedCompetencies} self-report
-          </span>
-        </div>
-        <div className="lgrid">
-          {Object.entries(state.competencies ?? {}).map(([name, st]) => (
-            <div className="lrow" key={name}>
-              {/* the ONE icon register, take 2 (user ruling 2026-11-04): the
-                  white check was scribbly at 20px and the ring-in-ring disc
-                  read as a radio control — the claim marker is now a quiet
-                  dash on a grey disc, materially "not yet", not "click me" */}
-              <span className={`ms ${st === "verified" ? "done" : ""}`} aria-hidden="true">
-                {st === "verified" ? (
-                  <svg viewBox="0 0 24 24" className="ms-ic">
-                    <circle cx="12" cy="12" r="11" fill="var(--v-green)" />
-                    <path d="M7.2 12.4l3.1 3.1 6.5-6.9" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                ) : (
-                  <svg viewBox="0 0 24 24" className="ms-ic">
-                    <circle cx="12" cy="12" r="11" fill="var(--v-grey-wash)" />
-                    <path d="M8.5 12h7" fill="none" stroke="var(--v-ink2)" strokeWidth="2.2" strokeLinecap="round" />
-                  </svg>
-                )}
-              </span>
-              <b>{name}</b>
-              <span className={`chip ${st === "verified" ? "c-green" : "c-grey hatch-chip"}`}>
-                {st === "verified" ? (
-                  <>
-                    Verified <Check size={11} aria-hidden="true" />
-                  </>
-                ) : (
-                  "Self-reported"
-                )}
-              </span>
-            </div>
-          ))}
-        </div>
-      </Reveal>
     </div>
   );
 }

@@ -58,12 +58,11 @@ interface Props {
   careerName: string;
   /** persona line ("Neil · 4th Year, Computer & IT") — state vocabulary */
   persona: string;
-  score: { total: number; sp: number; es: number; tp: number; ar: number | null; cc: number };
+  score: { total: number; sp: number; tp: number; ar: number | null; cc: number };
   parts: { pct: number; earnedFrac: number; unmeasured?: boolean }[];
   /** AR split receipts (ticket 12) — computed per-factor views, not painted */
   arFactors: { resume: ArFactorLite; letter: ArFactorLite; presence: ArFactorLite };
   rubricAria: string;
-  esVerified: number;
   updated: string | null;
   nextSkill: string | null;
   nextFree: boolean;
@@ -266,10 +265,6 @@ export default function ProgressView(props: Props) {
               <div className="prog-subrows">
                 <div className="tickline">
                   <b>Skills</b> — {props.score.sp} of {WEIGHTS.sp}
-                </div>
-                <div className="tickline">
-                  <b>Employability</b> — {props.score.es} of {WEIGHTS.es},{" "}
-                  <span className="tick-note">{props.esVerified} of 7 NACE competencies verified <Check size={11} aria-hidden="true" /></span>
                 </div>
                 <div className="tickline">
                   <b>Training</b> — {props.score.tp} of {WEIGHTS.tp}, {props.stageOneDone} of 3 first steps done

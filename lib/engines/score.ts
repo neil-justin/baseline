@@ -4,7 +4,7 @@
  * amendment section). Same half-down rounding convention as before.
  *
  * Channel formulas (recorded bases):
- *  SP = 25 × closed bars ÷ career skill-map size (M4 recipe-A semantics:
+ *  SP = 45 × closed bars ÷ career skill-map size (M4 recipe-A semantics:
  *      self-report claims close a bar, flagged, and count — the live
  *      onboarding baseline IS claims + the verification quiz; demonstrated
  *      provenance always rides the bar itself).
@@ -40,7 +40,7 @@
  *      anchor ("first item done → CC ticks → score climbs" — My Plan Q4b).
  */
 
-export const WEIGHTS = { es: 30, sp: 25, tp: 20, ar: 15, cc: 10 } as const;
+export const WEIGHTS = { sp: 45, tp: 30, ar: 15, cc: 10 } as const;
 
 /** The locked 15-point AR split (ADR 0002 amendment 2): resume 7 / letter 5 /
  *  presence 3 — the letter carries the IJSA-2025 predictive weight; presence
@@ -49,9 +49,6 @@ export const AR_FACTORS = { resume: 7, letter: 5, presence: 3 } as const;
 
 /** The three CC behavior ticks (career picked · plan started · first item done). */
 export const CC_TICKS = { picked: 1, started: 3, firstDone: 6 } as const;
-
-/** Assessed NACE competencies — 7 of 8, E&I excluded (recorded). */
-export const ASSESSED_COMPETENCIES = 7;
 
 /** Locked TP basis: the stage-① queue is 3 slots (M7). */
 export const TP_TARGET = 3;
@@ -63,7 +60,6 @@ export function roundHalfDown(x: number): number {
 
 export interface Score {
   sp: number;
-  es: number;
   tp: number;
   /** earned AR points while ≥1 factor is measured; null = nothing measured yet */
   ar: number | null;
@@ -96,9 +92,8 @@ export interface ArInput {
 
 /**
  * Every sub-score derives from state; the headline is never painted.
- *  SP = 25 × closed bars ÷ career skill-map size
- *  ES = 30 × verified-of-7 NACE competencies (assessment state)
- *  TP = 20 × stage-① done ÷ 3
+ *  SP = 45 × closed bars ÷ career skill-map size
+ *  TP = 30 × stage-① done ÷ 3
  *  CC = picked 1 + started 3 + first item done 6
  *  AR = resume 7 + letter 5 + presence 3 — each factor earns only when
  *       measured; the channel reads null while nothing is measured
@@ -109,16 +104,10 @@ export function computeScore(s: {
   careerSkillCount: number;
   goals: { type: string; status: string }[];
   stageOneDone: number;
-  /** step-③ assessment results (7 NACE competencies, E&I excluded) */
-  competencies?: Record<string, string>;
   /** AR factor feed — per-file persistence reports (absent = unmeasured) */
   ar?: ArInput | null;
 }): Score {
   const sp = roundHalfDown((WEIGHTS.sp * Object.keys(s.bars).length) / Math.max(1, s.careerSkillCount));
-  const verifiedCompetencies = Object.values(s.competencies ?? {}).filter(
-    (v) => v === "verified"
-  ).length;
-  const es = roundHalfDown((WEIGHTS.es * verifiedCompetencies) / ASSESSED_COMPETENCIES);
   const tp = roundHalfDown((WEIGHTS.tp * s.stageOneDone) / TP_TARGET);
 
   const resumeIn =
@@ -154,5 +143,5 @@ export function computeScore(s: {
     (s.careerId ? CC_TICKS.picked : 0) +
     (s.goals.length > 0 ? CC_TICKS.started : 0) +
     (s.goals.some((g) => g.status === "completed") ? CC_TICKS.firstDone : 0);
-  return { sp, es, tp, ar, arParts, cc, total: sp + es + tp + (ar ?? 0) + cc };
+  return { sp, tp, ar, arParts, cc, total: sp + tp + (ar ?? 0) + cc };
 }

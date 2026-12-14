@@ -23,7 +23,7 @@ import { useEffect, useState, type ReactNode } from "react";
  */
 
 const TABS = [
-  { id: "competencies", label: "Competencies" },
+  { id: "competencies", label: "Skills" },
   { id: "profile", label: "Credentials", hooks: "profile" },
   { id: "account", label: "Account" },
 ] as const;

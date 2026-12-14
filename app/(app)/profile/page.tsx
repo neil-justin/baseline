@@ -7,7 +7,6 @@ import { WEIGHTS } from "@/lib/engines/score";
 import { skillsFor } from "@/lib/engines/gaps";
 import { presenceMeasured } from "@/lib/engines/air";
 import { RESOURCES } from "@/lib/fixtures/resources";
-import { INSTRUMENT } from "@/lib/fixtures/instrument";
 import { CAREERS } from "@/lib/fixtures/catalog";
 import { credentialStore, credentialsPersistenceNotice } from "@/lib/db/credential-store";
 import { canonProgramsOf } from "@/lib/fixtures/programs";
@@ -47,7 +46,7 @@ const canonPrograms = canonProgramsOf();
  * /profile — the 2026-11-03 revamp, folded in from the validated mockup:
  * the band rides Dashboard's recipe (name · year / Target line / the shared
  * ScoreSequence with the SP/ES/TP/AR/CC acronym labels, no CTA);
- * Competencies is TWO cards (skills table with the badge in the Source
+ * Skills is TWO cards (skills table with the badge in the Source
  * column · the NACE assessment); Credentials is TWO cards (the unified
  * ledger — platform rows, the machine-verified presence stamp, the declared
  * entries and the "Declare a credential" centered modal — and the
@@ -63,7 +62,7 @@ export default async function ProfilePage() {
 
   const v = scoreView(career, state, ar);
 
-  /* Competencies tab — skills rows: closed bars first (verified → checked →
+  /* Skills tab — skills rows: closed bars first (verified → checked →
      claimed), then the open remainder, so every badge traces to its source. */
   const rank: Record<BarSource, number> = { verified: 0, checked: 1, claimed: 2 };
   const allSkills = skillsFor(career);
@@ -78,13 +77,6 @@ export default async function ProfilePage() {
   const skVerified = skillRows.filter((n) => state.bars[n]?.source === "verified").length;
   const skChecked = skillRows.filter((n) => state.bars[n]?.source === "checked").length;
   const skClaimed = skillRows.filter((n) => state.bars[n]?.source === "claimed").length;
-
-  /* the instrument's 7 competency titles (verbatim from the approved bank) —
-     verified ·✓ vs claimed per competency */
-  const assessed = INSTRUMENT.map((c) => ({
-    ...c,
-    status: state.competencies?.[c.title],
-  }));
 
   /* Credentials — a platform resource becomes a row only when its check
      passed (M9 gate); the three declared kinds ride the credential store. */
@@ -151,50 +143,6 @@ export default async function ProfilePage() {
         )}
       </div>
 
-      <div className="card">
-        <div className="head">
-          <b>NACE assessment</b>
-          <span className="num">
-            {state.assessment ? `Latest attempt, ${fmtEventDate(state.assessment.takenAt)}` : "Not assessed yet"}
-          </span>
-        </div>
-        <div className="lcap num">
-          <p>Employability, {v.es} of {WEIGHTS.es}</p>
-          <p>{v.esVerified} of 7 NACE competencies verified <Check size={11} aria-hidden="true" /></p>
-        </div>
-        <table className="plan-table assess-table">
-          <thead>
-            <tr>
-              <th scope="col" className="col-item">Competency</th>
-              <th scope="col">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {assessed.map((c) => (
-              <tr key={c.title}>
-                <td>
-                  <div className="item">{c.title}</div>
-                </td>
-                <td>
-                  {c.status === "verified" ? (
-                    <span className="chip c-green">Verified <Check size={11} aria-hidden="true" /></span>
-                  ) : c.status === "claimed" ? (
-                    <span className="chip c-grey hatch-chip">Self-reported</span>
-                  ) : (
-                    <span className="chip c-grey">NOT ASSESSED YET</span>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <div className="foot num">
-          Latest attempt counts — a re-take replaces it, never best-ever.{" "}
-          <a className="foot-link" href="/onboarding">
-            Re-take the assessment <ArrowRight size={14} aria-hidden="true" />{" "}
-          </a>
-        </div>
-      </div>
     </div>
   );
 
@@ -349,7 +297,7 @@ export default async function ProfilePage() {
               </div>
             </div>
             {/* the SHARED band instrument (Dashboard parity): the score
-                counts up, the five-channel bar arms after it settles, and
+                counts up, the four-channel bar arms after it settles, and
                 the labels carry the channel acronyms with slash values. AR
                 reads honest when unmeasured. No CTA — the score readout is
                 the band's whole do-area. */}
@@ -357,7 +305,6 @@ export default async function ProfilePage() {
               score={score.total}
               channels={[
                 { name: "Skill progress", value: `${score.sp}/${WEIGHTS.sp}`, fill: score.sp / WEIGHTS.sp },
-                { name: "Employability skills", value: `${score.es}/${WEIGHTS.es}`, fill: v.es / WEIGHTS.es },
                 { name: "Training progress", value: `${score.tp}/${WEIGHTS.tp}`, fill: score.tp / WEIGHTS.tp },
                 {
                   name: "Application readiness",
@@ -371,7 +318,7 @@ export default async function ProfilePage() {
                   ? ""
                   : " — your starting line"
               }
-              ratemsg="Computed from your own records, NACE-aligned"
+              ratemsg="Computed from your own records and O*NET skill maps"
               fine={
                 <>
                   You&apos;re <b className="num">{score.total}%</b> ready for{" "}

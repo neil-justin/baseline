@@ -157,7 +157,6 @@ export async function getStudentView(id: string) {
     careerSkillCount: career.skills.length,
     goals: s.goals,
     stageOneDone: s.stageOneDone,
-    competencies: s.competencies ?? {},
     ar,
   });
   return { state: s, career, score, ar };

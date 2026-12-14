@@ -31,8 +31,6 @@ interface ScreenB {
   arNote: string;
   ccNote: string;
   context: string;
-  /** ES receipt — verified NACE competencies (of the assessed 7) */
-  esVerified: number;
   /** AR channel measured? (unmeasured reads its honest grey row) */
   arMeasured: boolean;
 }
@@ -40,7 +38,6 @@ interface ScreenB {
 function zeroParts(): RubricValues {
   return {
     sp: [0, RUBRIC_MAX.sp],
-    es: [0, RUBRIC_MAX.es],
     tp: [0, RUBRIC_MAX.tp],
     ar: [0, RUBRIC_MAX.ar],
     cc: [0, RUBRIC_MAX.cc],
@@ -70,7 +67,6 @@ async function buildLive(id: string): Promise<ScreenB> {
       arNote: "Not yet measured — the resume diagnostic in Prep opens this channel.",
       ccNote: "Still deciding — direction locks the remaining points when a career is picked.",
       context: "No career measured yet — the numbers hold until one is picked.",
-      esVerified: 0,
       arMeasured: false,
     };
   }
@@ -78,7 +74,6 @@ async function buildLive(id: string): Promise<ScreenB> {
   const v = scoreView(career, state, ar);
   const parts: RubricValues = {
     sp: [v.sp, RUBRIC_MAX.sp],
-    es: [v.es, RUBRIC_MAX.es],
     tp: [v.tp, RUBRIC_MAX.tp],
     ar: [v.ar === null ? 0 : v.ar, RUBRIC_MAX.ar],
     cc: [v.cc, RUBRIC_MAX.cc],
@@ -104,7 +99,6 @@ async function buildLive(id: string): Promise<ScreenB> {
   if (v.ccStarted) ccBits.push("plan started");
   if (v.ccFirstDone) ccBits.push("first item done");
   const ccNote = ccBits.join(" · ") + ".";
-  const esVerified = Object.values(state.competencies ?? {}).filter((x) => x === "verified").length;
   const arMeasured = score.ar !== null;
 
   const context = `${v.closed} of ${v.mapSize} ${career.name} skills counted · First 30 days: ${v.stageOne.done} of ${v.stageOne.target} done`;
@@ -121,7 +115,6 @@ async function buildLive(id: string): Promise<ScreenB> {
     arNote,
     ccNote,
     context,
-    esVerified,
     arMeasured,
   };
 }
@@ -252,11 +245,10 @@ async function StudentDetail({ raw }: { raw?: string }) {
               <div
                 className="rubric"
                 role="img"
-                aria-label={`Score ${s.score} of 100: skill progress ${s.parts.sp[0]} of ${s.parts.sp[1]}, employability skills ${s.parts.es[0]} of ${s.parts.es[1]}, training progress ${s.parts.tp[0]} of ${s.parts.tp[1]}, application readiness ${s.arMeasured ? `${s.parts.ar[0]} of ${s.parts.ar[1]}` : "not yet measured"}, career clarity ${s.parts.cc[0]} of ${s.parts.cc[1]}; segment widths are the rubric weights`}
+                aria-label={`Score ${s.score} of 100: skill progress ${s.parts.sp[0]} of ${s.parts.sp[1]}, training progress ${s.parts.tp[0]} of ${s.parts.tp[1]}, application readiness ${s.arMeasured ? `${s.parts.ar[0]} of ${s.parts.ar[1]}` : "not yet measured"}, career clarity ${s.parts.cc[0]} of ${s.parts.cc[1]}; segment widths are the rubric weights`}
               >
                 {[
                   { pct: RUBRIC_MAX.sp, frac: s.parts.sp[0] / s.parts.sp[1] },
-                  { pct: RUBRIC_MAX.es, frac: s.parts.es[0] / s.parts.es[1] },
                   { pct: RUBRIC_MAX.tp, frac: s.parts.tp[0] / s.parts.tp[1] },
                   { pct: RUBRIC_MAX.ar, frac: s.parts.ar[0] / s.parts.ar[1] },
                   { pct: RUBRIC_MAX.cc, frac: s.parts.cc[0] / s.parts.cc[1] },
@@ -273,13 +265,6 @@ async function StudentDetail({ raw }: { raw?: string }) {
                     {s.parts.sp[0]} of {s.parts.sp[1]}
                   </span>
                   <span className="ss-note">{s.spNote}</span>
-                </div>
-                <div className="ss-row">
-                  <span className="ss-name">Employability skills</span>
-                  <span className="ss-val num">
-                    {s.parts.es[0]} of {s.parts.es[1]}
-                  </span>
-                  <span className="ss-note">NACE assessment: {s.esVerified} of 7 competencies verified ·✓.</span>
                 </div>
                 <div className="ss-row">
                   <span className="ss-name">Training progress</span>
