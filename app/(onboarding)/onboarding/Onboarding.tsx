@@ -5,17 +5,10 @@ import Link from "next/link";
 import { ArrowLeft, Check, X } from "lucide-react";
 import { SegRubricBar } from "@/components/instrument";
 import { Skeleton, SkeletonBlock, SkeletonQuestionCard } from "@/components/skeleton";
-import QuestionCard, { TallyRow } from "@/components/quiz/QuestionCard";
 import { CAREERS, TRACKS, TRACK_LABELS, trackLabelOf } from "@/lib/fixtures/catalog";
 import { RESOURCES } from "@/lib/fixtures/resources";
 import { canonProgramsOf } from "@/lib/fixtures/programs";
 import { INTEREST_ITEMS } from "@/lib/fixtures/interest";
-import {
-  INSTRUMENT,
-  INSTRUMENT_LIKERT_SCALE,
-  gradeInstrumentAnswers,
-  type InstrumentAnswers,
-} from "@/lib/fixtures/instrument";
 import { degreeGateAllows } from "@/lib/degree-gate";
 import {
   scoreInterest,
@@ -26,9 +19,8 @@ import {
 } from "@/lib/engines/interest";
 import { openSkills, stageOne } from "@/lib/engines/gaps";
 import { WEIGHTS } from "@/lib/engines/score";
-import { skillDisplay } from "@/lib/skill-display";
-import { getSkillLadder } from "@/lib/fixtures/skill-banks";
-import type { Career, CompetencyStatus, Goal } from "@/lib/types";
+import { GOAL_SUGGESTION, TRACK_TAGLINES } from "./banks";
+import type { Career, Goal } from "@/lib/types";
 import {
   clearDraft,
   loadDraft,
@@ -36,7 +28,6 @@ import {
   type DraftStep,
   type OnboardingDraft,
 } from "@/lib/onboarding-draft";
-import { GOAL_SUGGESTION, TRACK_TAGLINES, VERIFY_BANK, type VMCQ } from "./banks";
 
 /**
  * Onboarding ①–⑤ — one client-side stepper (funnel rework, 2026-11-06).
@@ -81,14 +72,10 @@ const STEP_OF: Record<Screen, number> = {
   careers: 2,
   quiz: 2,
   cards: 2,
-  verify: 3,
-  assessIntro: 4,
-  nace: 4,
-  assessResult: 4,
-  goal: 5,
-  reveal: 5,
+  goal: 3,
+  reveal: 3,
 };
-const STEP_LABELS = ["Background", "Career", "Skills", "Assess", "Goal"];
+const STEP_LABELS = ["Background", "Career", "Goal"];
 
 /** Steps whose state the restore banner can actually rebuild. Screens that
  * need a server round-trip artifact (the NACE grade) fall back in restore. */
@@ -99,9 +86,6 @@ const RESUMABLE: Screen[] = [
   "careers",
   "quiz",
   "cards",
-  "verify",
-  "assessIntro",
-  "nace",
   "goal",
   "reveal",
 ];
@@ -116,52 +100,7 @@ const INTEREST_SCALE: { v: number; label: string }[] = [
   { v: 1, label: "Strongly dislike" },
 ];
 
-const STATEMENT_TOTAL = INSTRUMENT.reduce((n, c) => n + c.statements.length, 0);
-const MCQ_TOTAL = INSTRUMENT.reduce((n, c) => n + c.mcqs.length, 0);
-/** flat MCQ order: COM-1.M1, COM-1.M2, … COM-7.M2 (the POST contract's key set) */
-const MCQ_RUN = INSTRUMENT.flatMap((c) => c.mcqs.map((m) => ({ comp: c, mcq: m })));
-
-/* ---------- the flat card cadence (2026-11-06, one card at a time) ----------
- * Every question of the step is its own card, in sitting order: per
- * competency its 4 Likert statement cards then its 2 check cards —
- * 28 + 14 = 42 cards for a fresh sitting. Back moves card k-1 whatever
- * it is; the final card (last check) is "Finish". */
-
-type NaceCard =
-  | { kind: "likert"; compIdx: number; stmtIdx: number }
-  | { kind: "check"; compIdx: number; mcqIdx: number };
-
-const NACE_CARDS: NaceCard[] = INSTRUMENT.flatMap((c, compIdx) => [
-  ...c.statements.map((_s, stmtIdx): NaceCard => ({ kind: "likert", compIdx, stmtIdx })),
-  ...c.mcqs.map((_m, mcqIdx): NaceCard => ({ kind: "check", compIdx, mcqIdx })),
-]);
-
 const getCareer = (id: string): Career | null => CAREERS.find((c) => c.id === id) ?? null;
-
-/* ---------- the verify-slot ladder draw (KEPT machinery, 2026-11-05/06
- * agent wiring — only the draw LIST changed: ALL core-tier skills of the
- * picked career, roster order, no claimed filter, no ≤5 cap) ---------- */
-
-type VSlot = { item: VMCQ; skill: string; ladderSkill: string | null; rung: number };
-
-function drawVerifySlots(career: Career | null): VSlot[] {
-  const slots: VSlot[] = [];
-  for (const spec of career?.skills.filter((s) => s.tier === "core") ?? []) {
-    const ladder = getSkillLadder(spec.name);
-    if (ladder) {
-      ladder.items.forEach((it, r) =>
-        slots.push({ item: it, skill: spec.name, ladderSkill: ladder.catalogSkill, rung: r })
-      );
-    } else {
-      const banked = VERIFY_BANK.find((b) => b.catalogSkill === spec.name);
-      if (banked) slots.push({ item: banked, skill: spec.name, ladderSkill: null, rung: 0 });
-    }
-  }
-  if (slots.length === 0) {
-    for (const b of VERIFY_BANK) slots.push({ item: b, skill: b.skill, ladderSkill: null, rung: 0 });
-  }
-  return slots;
-}
 
 /** GET /api/state payload (frozen read-only endpoint). */
 interface StateView {
@@ -172,12 +111,11 @@ interface StateView {
     track: string;
     careerId: string | null;
     bars: Record<string, { source: string }>;
-    competencies?: Record<string, CompetencyStatus>;
     goals: Goal[];
     stageOneDone: number;
   };
   career: Career | null;
-  score: { sp: number; es: number; tp: number; ar: number | null; cc: number; total: number } | null;
+  score: { sp: number; tp: number; ar: number | null; cc: number; total: number } | null;
 }
 
 export default function Onboarding({
@@ -203,38 +141,15 @@ export default function Onboarding({
   const [qi, setQi] = useState(0);
   const [careerId, setCareerId] = useState<string | null>(null);
 
-  /* step ③ Skills — the kept verify-slot machinery */
-  type VView = "question" | "result";
-  const [vView, setVView] = useState<VView>("question");
-  const [vSlots, setVSlots] = useState<VSlot[]>([]);
-  const [vPicks, setVPicks] = useState<(number | null)[]>([]);
-  const [vi, setVi] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
-  const [answered, setAnswered] = useState(false);
-  const [vResults, setVResults] = useState<boolean[]>([]);
-
-  /* step ④ Assess — the flat card cadence (one card per screen) */
-  const [naceCard, setNaceCard] = useState(0);
-  const [likertChoices, setLikertChoices] = useState<Record<string, number>>({});
-  const [mcqChoices, setMcqChoices] = useState<Record<string, number>>({});
-  /** the SERVER's grade for the just-completed attempt (assessResult reads it) */
-  const [grade, setGrade] = useState<Record<string, CompetencyStatus> | null>(null);
-  const [posting, setPosting] = useState(false);
   /* the commit-POST flight (user deferral 2026-11-06: the cards screen
    * holds its skeleton over the grid while /api/career is in flight,
    * then walks on) */
   const [committing, setCommitting] = useState(false);
-  /* the per-ladder verdict-POST flight at the rung-result transition */
-  const [vPosting, setVPosting] = useState(false);
-
   /* the restore banner (re-entry) — `null` = draft still un-read; the banner
    * renders NOTHING until the localStorage check has resolved (fix 2026-11-06:
    * no flash on plain reload) */
   const [restored, setRestored] = useState<OnboardingDraft | null>(null);
   const [draftResolved, setDraftResolved] = useState(false);
-  /* the drawn verify-slot items (kept machinery consumes this array) */
-  const [quizItems, setQuizItems] = useState<VMCQ[]>(VERIFY_BANK);
-
   /* step ⑤ Goal + reveal */
   const [goalTitle, setGoalTitle] = useState("");
   const [goalToast, setGoalToast] = useState<string | null>(null);
@@ -277,11 +192,6 @@ export default function Onboarding({
       program: program || undefined,
       careerId: careerId ?? undefined,
       interest: Object.keys(interest).length ? interest : undefined,
-      vPicks: vPicks.length ? vPicks : undefined,
-      vIndex: vPicks.length ? vi : undefined,
-      naceCard,
-      naceLikert: Object.keys(likertChoices).length ? likertChoices : undefined,
-      naceMcq: Object.keys(mcqChoices).length ? mcqChoices : undefined,
     });
   }, [
     studentId,
@@ -290,11 +200,6 @@ export default function Onboarding({
     program,
     careerId,
     interest,
-    vPicks,
-    vi,
-    naceCard,
-    likertChoices,
-    mcqChoices,
   ]);
 
   function go(next: Screen) {
@@ -312,44 +217,16 @@ export default function Onboarding({
     if (!d) return;
     setStrand(d.track ?? null);
     setProgram(d.program ?? "");
-    let slots: VSlot[] = [];
-    if (d.careerId) {
-      const c = getCareer(d.careerId);
-      if (c) {
-        slots = drawVerifySlots(c);
-        setVSlots(slots);
-        setVPicks(
-          d.vPicks && d.vPicks.length === slots.length
-            ? [...d.vPicks]
-            : new Array(slots.length).fill(null)
-        );
-        setVResults(new Array(slots.length).fill(false));
-        setVi(
-          d.vIndex != null && d.vIndex >= 0 && d.vIndex < slots.length && d.vPicks?.[d.vIndex] != null
-            ? d.vIndex + 1
-            : 0
-        );
-        setPicked(null);
-        setAnswered(false);
-        setVView("question");
-        setCareerId(d.careerId);
-      }
-    }
+    if (d.careerId) setCareerId(d.careerId);
     setInterest(d.interest ?? {});
     setQi(Math.max(INTEREST_ITEMS.findIndex((it) => !((d.interest ?? {})[it.id] != null)), 0));
-    setLikertChoices(d.naceLikert ?? {});
-    setMcqChoices(d.naceMcq ?? {});
-    setNaceCard(restoreNaceCard(d));
 
     const answers = d.interest ?? {};
     const allAnswered = INTEREST_ITEMS.every((it) => answers[it.id] != null);
-    let target = RESUMABLE.includes(d.step) ? d.step : d.careerId ? "goal" : "nace";
+    let target: DraftStep = RESUMABLE.includes(d.step) ? d.step : d.careerId ? "goal" : "careers";
     if (target === "quiz" && allAnswered) target = "cards";
-    if (target === "verify" && slots.length === 0) target = "branch";
-    if ((target === "careers" || target === "quiz" || target === "cards") && !slots.length && d.careerId) {
-      // a career already committed — jumping back into the picker would
-      // re-commit; resume at the skills step instead
-      target = "verify";
+    if ((target === "careers" || target === "quiz" || target === "cards") && d.careerId) {
+      target = "goal";
     }
     setRestored(null);
     setScreen(target);
@@ -372,17 +249,6 @@ export default function Onboarding({
     setCareerId(null);
     setInterest({});
     setQi(0);
-    setVSlots([]);
-    setVPicks([]);
-    setVResults([]);
-    setVi(0);
-    setPicked(null);
-    setAnswered(false);
-    setVView("question");
-    setLikertChoices({});
-    setMcqChoices({});
-    setNaceCard(0);
-    setGrade(null);
     setGoalTitle("");
     setGoalToast(null);
     setView(null);
@@ -430,18 +296,7 @@ export default function Onboarding({
 
   async function commitCareer(id: string) {
     setCareerId(id);
-    const slots = drawVerifySlots(getCareer(id));
-    setVSlots(slots);
-    setQuizItems(slots.map((s) => s.item));
-    setVPicks(new Array(slots.length).fill(null));
-    setVResults(new Array(slots.length).fill(false));
-    setVi(0);
-    setPicked(null);
-    setAnswered(false);
-    setVView("question");
-    saveDraft(studentId, { step: "verify", careerId: id });
-    // user deferral 2026-11-06: the commit NOW carries the walk — the cards
-    // screen holds a skeleton while the POST runs, then the funnel advances.
+    saveDraft(studentId, { step: "goal", careerId: id });
     setCommitting(true);
     try {
       const res = await fetch("/api/career", {
@@ -449,9 +304,6 @@ export default function Onboarding({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ careerId: id, track: strand ?? undefined, program: program || undefined, interest }),
       });
-      // not fatal: the canon replay hits "already set" and keeps walking —
-      // a real new student must get elsewise a 4xx surfaces at the reveal
-      // exit, so we surface rather than silently swallow.
       if (!res.ok && !/already/i.test(await res.text().catch(() => ""))) {
         console.warn("career commit failed", res.status);
       }
@@ -459,163 +311,9 @@ export default function Onboarding({
       /* offline store is the demo — the draft keeps the funnel walkable */
     } finally {
       setCommitting(false);
-      go("verify");
+      go("goal");
     }
   }
-
-  /* ---- step ③ Skills — the kept verify-slot machinery (unmodified
-   *      contract: ladder skills POST ONCE at result time {skill,
-   *      answers:[3]}; legacy single items keep the one-shot
-   *      {skill, passed} POST) ---- */
-
-  function answerVerify(slot: VSlot, i: number) {
-    const passed = i === slot.item.answer;
-    setPicked(i);
-    setAnswered(true);
-    setVResults((prev) => {
-      const next = [...prev];
-      next[vi] = passed;
-      return next;
-    });
-    setVPicks((prev) => {
-      const next = [...prev];
-      next[vi] = i;
-      return next;
-    });
-    // legacy single-item skills keep the OLD immediate one-shot POST.
-    // Ladder skills never POST a rung — one POST per skill at result time,
-    // so the server's all-or-nothing ladder grade is the only verdict.
-    if (!slot.ladderSkill) {
-      fetch("/api/verify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ student: studentId, skill: slot.item.catalogSkill, passed }),
-      }).catch(() => {});
-    }
-  }
-
-  function verifyNext() {
-    if (vi + 1 >= quizItems.length) {
-      // user deferral 2026-11-06: the result transition holds a skeleton
-      // while the per-ladder verdict POSTs run, then paints the verdict.
-      setVPosting(true);
-      sendVerdicts().finally(() => {
-        setVPosting(false);
-        setVView("result");
-      });
-    } else {
-      setVi(vi + 1);
-      setPicked(null);
-      setAnswered(false);
-    }
-  }
-
-  /* One POST per ladder skill whose three rungs were all answered; rungs
-   * left unanswered mean no POST — the claim simply stays a claim.
-   * Returns when every POST has settled (the result skeleton releases). */
-  async function sendVerdicts() {
-    const bySkill = new Map<string, (number | null)[]>();
-    vSlots.forEach((s, idx) => {
-      if (!s.ladderSkill) return;
-      const arr = bySkill.get(s.ladderSkill) ?? [];
-      arr[s.rung] = vPicks[idx];
-      bySkill.set(s.ladderSkill, arr);
-    });
-    const posts: Promise<unknown>[] = [];
-    bySkill.forEach((arr, skill) => {
-      if (arr.length !== 3 || arr.some((a) => typeof a !== "number")) return;
-      posts.push(
-        fetch("/api/verify", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ student: studentId, skill, answers: arr as number[] }),
-        }).catch(() => {})
-      );
-    });
-    await Promise.all(posts);
-  }
-
-  /* ---- step ④ Assess — the flat card cadence (42 cards, one per screen) ---- */
-
-  function rate(item: string, value: number) {
-    setLikertChoices((prev) => ({ ...prev, [item]: value }));
-  }
-
-  function answerSituational(mcqId: string, i: number) {
-    setMcqChoices((prev) => ({ ...prev, [mcqId]: i }));
-  }
-
-  /** the saved card on restore. */
-  function restoreNaceCard(d: OnboardingDraft): number {
-    if (d.naceCard != null && d.naceCard >= 0 && d.naceCard < NACE_CARDS.length) return d.naceCard;
-    /* legacy v1 draft: no card analogue for its page index — re-derive the
-     * running card as the first unanswered card (last card when complete). */
-    const firstOpen = NACE_CARDS.findIndex((c) =>
-      c.kind === "likert"
-        ? (d.naceLikert ?? {})[INSTRUMENT[c.compIdx].statements[c.stmtIdx].id] == null
-        : (d.naceMcq ?? {})[INSTRUMENT[c.compIdx].mcqs[c.mcqIdx].id] == null
-    );
-    return firstOpen >= 0 ? firstOpen : NACE_CARDS.length - 1;
-  }
-
-  function naceBack() {
-    if (naceCard > 0) {
-      setNaceCard(naceCard - 1);
-    } else {
-      back("assessIntro");
-    }
-  }
-
-  function naceNext() {
-    const card = NACE_CARDS[naceCard];
-    if (!card) return;
-    /* the per-item gate: this one card requires its answer (the Next
-     * gating reused per item) */
-    const answered =
-      card.kind === "likert"
-        ? likertChoices[INSTRUMENT[card.compIdx].statements[card.stmtIdx].id] != null
-        : mcqChoices[INSTRUMENT[card.compIdx].mcqs[card.mcqIdx].id] != null;
-    if (!answered) return;
-    if (naceCard + 1 < NACE_CARDS.length) {
-      setNaceCard(naceCard + 1);
-      return;
-    }
-    // last card (the final check) — the full attempt writes ONCE, then the
-    // result screen shows the SERVER's grade (never a client verdict)
-    submitAssessment();
-  }
-
-  async function submitAssessment() {
-    setPosting(true);
-    const payload: InstrumentAnswers = {
-      likert: Object.fromEntries(
-        INSTRUMENT.flatMap((c) => c.statements.map((s) => [s.id, likertChoices[s.id] ?? 0]))
-      ),
-      mcq: Object.fromEntries(
-        MCQ_RUN.map(({ mcq }) => [mcq.id, mcqChoices[mcq.id] ?? -1])
-      ),
-    };
-    try {
-      const res = await fetch("/api/assessment", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (data?.state?.competencies) {
-        setGrade(data.state.competencies);
-      } else {
-        setGrade(gradeInstrumentAnswers(payload)); // honest offline fallback (store is the demo)
-      }
-    } catch {
-      setGrade(gradeInstrumentAnswers(payload)); // store offline → local compute, same rule
-    } finally {
-      setPosting(false);
-      go("assessResult");
-    }
-  }
-
-  const likertAnswered = Object.keys(likertChoices).length;
 
   /* ---- step ⑤ Goal ---- */
   const sug = GOAL_SUGG(((careerId && GOAL_SUGGESTION[careerId]) || (career ? GOAL_SUGGESTION[career.id] : null)) ?? null, career);
@@ -750,7 +448,7 @@ export default function Onboarding({
             step re-runs the 140ms fade/slide (fix 2026-11-06); inside the
             Assess step the key extends to the running card so each card
             move animates too (one-card cadence, 2026-11-06) */}
-        <div className="ob-anim" key={screen === "nace" ? `nace:${naceCard}` : screen}>
+        <div className="ob-anim" key={screen}>
         {/* ============ ①a Background · the track pick ============ */}
         {screen === "strand" && (
           <section className="ob-screen wide">
@@ -1010,394 +708,9 @@ export default function Onboarding({
           );
         })()}
 
-        {/* ============ ③ Skills — QuestionCard ladders, kept machinery ============ */}
-        {screen === "verify" && (
-          <section className="ob-screen">
-            {vView === "question" && vSlots[vi] && (() => {
-              const slot = vSlots[vi];
-              /** the rung-dot state: how many of this skill's rungs are answered */
-              const rungAnswered = slot.ladderSkill
-                ? vSlots.filter(
-                    (s, i) => s.ladderSkill === slot.ladderSkill && vPicks[i] != null
-                  ).length
-                : 0;
-              return (
-                <>
-                  {/* a11y (2026-11-20): the verify sitting's screens render the
-                      qtag row only — this sr-only h1 gives the section a real
-                      heading without changing the shared QuestionCard register */}
-                  <h1 className="sr-only">Check your skills</h1>
-                  <QuestionCard
-                    question={slot.item}
-                    index={vi}
-                    total={quizItems.length}
-                    picked={picked}
-                    onAnswer={(i) => answerVerify(slot, i)}
-                    onNext={verifyNext}
-                    rung={slot.ladderSkill ? { index: slot.rung, answered: rungAnswered } : undefined}
-                    bandPass={
-                      slot.ladderSkill
-                        ? `Correct — part ${slot.rung + 1} of 3. The skill verifies when all three parts pass.`
-                        : undefined
-                    }
-                    bandFail={
-                      slot.ladderSkill
-                        ? `Not quite — part ${slot.rung + 1} of 3. The skill verifies only if all three parts pass.`
-                        : undefined
-                    }
-                    pendingHint="Your verdict appears here — answer to see it."
-                    back={
-                    vi > 0
-                      ? {
-                          label: "Back",
-                          onClick: () => {
-                            setVi(vi - 1);
-                            setPicked(vPicks[vi - 1]);
-                            setAnswered(vPicks[vi - 1] != null);
-                          },
-                        }
-                      : { label: "Back", onClick: () => back("branch") }
-                  }
-                  nextLabel={vi + 1 >= quizItems.length ? "See result" : "Next"}
-                  />
-                </>
-              );
-            })()}
-
-            {vView === "result" && (() => {
-              /* skill-level verdict: a ladder skill counts confirmed only
-               * when all its rungs graded correct client-side (the server's
-               * 3-of-3 markVerified is the authority; this mirrors it). */
-              const skillsOrder: string[] = [];
-              vSlots.forEach((s) => {
-                if (!skillsOrder.includes(s.skill)) skillsOrder.push(s.skill);
-              });
-              const confirmed = new Set<string>();
-              for (const skill of skillsOrder) {
-                const idxs = vSlots.map((s, i) => (s.skill === skill ? i : -1)).filter((i) => i >= 0);
-                if (vSlots[idxs[0]].ladderSkill) {
-                  if (idxs.every((i) => vResults[i] === true)) confirmed.add(skill);
-                } else if (vResults[idxs[0]] === true) confirmed.add(skill);
-              }
-              const passedNames = skillsOrder.filter((s) => confirmed.has(s));
-              const failedNames = skillsOrder.filter((s) => !confirmed.has(s));
-              const n = passedNames.length;
-              /** per-skill tally (fix 2026-11-06): rung score for every skill
-               *  — a ladder skill shows x of 3 correct (3-of-3 ⇒ verified, the
-               *  server's all-or-nothing rule); legacy singles show 1 of 1. */
-              const tally = skillsOrder.map((skill) => {
-                const idxs = vSlots.map((s, i) => (s.skill === skill ? i : -1)).filter((i) => i >= 0);
-                const isLadder = vSlots[idxs[0]].ladderSkill != null;
-                const correct = idxs.filter((i) => vResults[i] === true).length;
-                return { skill, verified: confirmed.has(skill), isLadder, correct, total: isLadder ? 3 : 1 };
-              });
-              let copy: string;
-              if (n === skillsOrder.length) {
-                copy = "A real head start — your profile shows this from day one.";
-              } else if (n > 0) {
-                copy = `${failedNames
-                  .map(skillDisplay)
-                  .join(", ")} stay${
-                  failedNames.length === 1 ? "s" : ""
-                } as your own rating. You can confirm ${
-                  failedNames.length === 1 ? "it" : "them"
-                } later from Assessments, after you've built ${
-                  failedNames.length === 1 ? "it" : "them"
-                } up.`;
-              } else {
-                copy =
-                  "None confirmed yet — that's honest. Your starting gaps still shape your plan, and these short checks confirm skills as you learn.";
-              }
-              return (
-                <div aria-live="polite" aria-busy={vPosting}>
-                  {vPosting ? (
-                    /* user deferral 2026-11-06: skeleton while the verdict
-                       POSTs run — mirrors the result screen's head + tally
-                       register */
-                    <>
-                      <div className="skel-head">
-                        <Skeleton />
-                        <Skeleton />
-                      </div>
-                      <SkeletonBlock lines={3} className="skel-single" />
-                    </>
-                  ) : (
-                    <>
-                  <div className="screen-head">
-                    <h1>
-                      {n > 0
-                        ? `${n} of ${skillsOrder.length} confirmed.`
-                        : "Your ratings stand as claimed."}
-                    </h1>
-                    <p>{copy}</p>
-                  </div>
-                  {tally.length > 0 && (
-                    <div className="panel ob-tally">
-                      {tally.map((t) => (
-                        <TallyRow
-                          key={t.skill}
-                          skill={t.skill}
-                          correct={t.correct}
-                          total={t.total}
-                          verified={t.verified}
-                        />
-                      ))}
-                    </div>
-                  )}
-                  <div className="ob-ctas">
-                    <button className="btn btn-primary" onClick={() => go("assessIntro")}>
-                      Continue
-                    </button>
-                  </div>
-                    </>
-                  )}
-                </div>
-              );
-            })()}
-          </section>
-        )}
-
-        {/* ============ ④ Assess · the competency instrument — intro ============ */}
-        {screen === "assessIntro" && (
-          <section className="ob-screen">
-            <button className="ob-back" onClick={() => { setVView("result"); back("verify"); }}>
-              <ArrowLeft size={14} aria-hidden="true" /> Back
-            </button>
-            {/* distill round 2026-11-20 (critique P0): the H1 + one line carry
-                the whole brief — claimed/verified is taught ONCE on the result
-                screen, never three times here; the NACE E&I fine print moved
-                to the result screen too */}
-            <div className="screen-head" style={{ marginTop: 12 }}>
-              <h1>The competency check — the real one.</h1>
-              <p className="num">
-                {INSTRUMENT.length} competencies · {STATEMENT_TOTAL} ratings + {MCQ_TOTAL} short checks ·
-                about 15 minutes.
-              </p>
-            </div>
-            <div className="ob-parts">
-              <div className="panel nextcard ob-static">
-                <h3>{STATEMENT_TOTAL} statements — how you work</h3>
-                <p className="n-why">Rate each one honestly — a rating marks the competency as claimed.</p>
-              </div>
-              <div className="panel nextcard ob-static">
-                <h3>{MCQ_TOTAL} short checks — what verifies</h3>
-                <p className="n-why">Clear both of a competency&apos;s checks and it verifies.</p>
-              </div>
-            </div>
-            <div className="ob-ctas">
-              <button
-                className="btn btn-primary"
-                onClick={() => { setNaceCard(0); go("nace"); }}
-              >
-                Start the assessment
-              </button>
-            </div>
-          </section>
-        )}
-
-        {/* ============ ④ Assess · 7 paged competencies ============ */}
-        {screen === "nace" && posting && (
-          <section className="ob-screen" aria-live="polite" aria-busy="true">
-            {/* fix 3 (2026-11-06): the final NACE POST's skeleton is
-                pre-shaped for the INCOMING result screen (head + implication
-                panel + CTA pill) — not the outgoing check card */}
-            <div className="skel-head">
-              <Skeleton />
-              <Skeleton />
-            </div>
-            <SkeletonBlock lines={3} className="skel-single" />
-            <div className="ob-ctas">
-              <Skeleton className="skel-pill" />
-            </div>
-          </section>
-        )}
-        {screen === "nace" && !posting && NACE_CARDS[naceCard] && (() => {
-          const card = NACE_CARDS[naceCard];
-          const comp = INSTRUMENT[card.compIdx];
-          const last = naceCard + 1 >= NACE_CARDS.length;
-          const answered =
-            card.kind === "likert"
-              ? likertChoices[comp.statements[card.stmtIdx].id] != null
-              : mcqChoices[comp.mcqs[card.mcqIdx].id] != null;
-          return (
-            <section className="ob-screen">
-              {/* a11y (2026-11-20): the 42-card run renders the qbar tag only —
-                  an sr-only h1 gives the section a real heading */}
-              <h1 className="sr-only">The competency check</h1>
-              <div className="ob-qbar">
-                <span className="q-skill-tag num">
-                  COMPETENCY {card.compIdx + 1} OF {INSTRUMENT.length} · {comp.title}
-                </span>
-                <button className="ob-back" onClick={naceBack}>
-                  <ArrowLeft size={14} aria-hidden="true" /> Back
-                </button>
-              </div>
-              <div
-                className="ob-progbar num"
-                role="progressbar"
-                aria-label="Assessment progress"
-                aria-valuenow={naceCard + 1}
-                aria-valuemin={1}
-                aria-valuemax={NACE_CARDS.length}
-              >
-                <span style={{ width: `${((naceCard + 1) / NACE_CARDS.length) * 100}%` }} />
-              </div>
-              {card.kind === "likert" ? (
-                /* the statement card — the stem stays dominant; the 5-point
-                 * scale is full-width tonal rows (the quiz screen's register,
-                 * 2026-11-20 layout round) and the Next/Finish pill lives in
-                 * the card's own foot — no dead space under the chips */
-                <div className="panel ob-nacecard">
-                  <div className="ob-cardbody">
-                    <span className="q-skill-tag num">
-                      QUESTION {naceCard + 1} OF {NACE_CARDS.length}
-                    </span>
-                    <p className="q-stem-md" style={{ marginTop: 12 }}>
-                      {comp.statements[card.stmtIdx].text}
-                    </p>
-                    <div
-                      className="scale"
-                      role="group"
-                      aria-label={`${comp.title} — statement ${card.stmtIdx + 1}, rate 1 to 5`}
-                    >
-                      {INSTRUMENT_LIKERT_SCALE.map((o) => (
-                        <button
-                          key={o.value}
-                          type="button"
-                          aria-pressed={likertChoices[comp.statements[card.stmtIdx].id] === o.value}
-                          aria-label={`${o.value} — ${o.label}`}
-                          onClick={() => rate(comp.statements[card.stmtIdx].id, o.value)}
-                        >
-                          {o.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="ob-cardfoot">
-                    <button className="btn btn-primary" disabled={!answered || posting} onClick={naceNext}>
-                      {last ? (posting ? "Scoring…" : "Finish") : "Next"}
-                    </button>
-                  </div>
-                </div>
-              ) : (() => {
-                /* the check card — QuestionCard grammar + its immediate verdict
-                 * band. The pending band renders a quiet single line (the old
-                 * 86px void is the band's own occupied spot now); `.ob-live`
-                 * keeps the band in flow — the retake surface's own copy of
-                 * this card (AssessSitting.tsx) keeps the absolute anchor. */
-                const mcq = comp.mcqs[card.mcqIdx];
-                const thisPick = mcqChoices[mcq.id];
-                const didAnswer = thisPick != null;
-                const passed = didAnswer && thisPick === mcq.key;
-                return (
-                  <div className="panel ob-mcqcard ob-live" style={{ marginTop: 16 }} data-mcq={mcq.id}>
-                    <span className="q-skill-tag">
-                      Check {card.mcqIdx + 1} of {comp.mcqs.length} · QUESTION {naceCard + 1} OF {NACE_CARDS.length}
-                    </span>
-                    <p className="q-stem" style={{ marginTop: 10 }}>{mcq.stem}</p>
-                    <div className="q-opts" style={{ marginTop: 18 }}>
-                      {mcq.options.map((t, i) => (
-                        <button key={i} className="opt" type="button" onClick={() => answerSituational(mcq.id, i)}>
-                          {t}
-                        </button>
-                      ))}
-                    </div>
-                    <div
-                      className={`q-band ${didAnswer ? `show ${passed ? "pass" : "fail"}` : ""}`}
-                      aria-live="polite"
-                    >
-                      {didAnswer
-                        ? (passed
-                            ? "Correct — this is the competency's core move. Keep it up."
-                            : `Not quite. The strongest answer is: ${mcq.options[mcq.key]} Both of this competency's checks must be answered correctly to verify it.`)
-                        : "Your verdict appears here — answer to see it."}
-                    </div>
-                    <div className="ob-cardfoot">
-                      <button className="btn btn-primary" disabled={!answered || posting} onClick={naceNext}>
-                        {last ? (posting ? "Scoring…" : "Finish") : "Next"}
-                      </button>
-                    </div>
-                  </div>
-                );
-              })()}
-            </section>
-          );
-        })()}
-
-        {/* ============ ④ Assess result — the server's grade ============ */}
-        {screen === "assessResult" && !grade && (
-          <section className="ob-screen" aria-live="polite" aria-busy="true">
-            {/* user deferral 2026-11-06: skeleton while the server grade
-                is awaited — mirrors the result screen (head + okband +
-                tally panel + CTA pill) */}
-            <div className="skel-head">
-              <Skeleton />
-              <Skeleton />
-            </div>
-            <SkeletonBlock lines={3} className="skel-single" />
-            <div className="ob-ctas">
-              <Skeleton className="skel-pill" />
-            </div>
-          </section>
-        )}
-        {screen === "assessResult" && grade && (() => {
-          /* the TallyRow register (2026-11-20 distill, critique P0): one row
-           * per competency — the SERVER's grade keys the chip (green
-           * "Verified ✓" / grey "N of 2 — not verified yet"), and the dot
-           * count mirrors THIS attempt's own check answers (the same data the
-           * server graded — nothing painted, nothing client-claimed). */
-          const tally = INSTRUMENT.map((c) => ({
-            title: c.title,
-            verified: grade[c.title] === "verified",
-            correct: c.mcqs.filter((m) => mcqChoices[m.id] === m.key).length,
-            total: c.mcqs.length,
-          }));
-          const n = tally.filter((t) => t.verified).length;
-          return (
-            <section className="ob-screen">
-              <div className="screen-head">
-                <h1>
-                  {n > 0
-                    ? `${n} of ${INSTRUMENT.length} verified.`
-                    : "Your ratings stand as claimed."}
-                </h1>
-                <p>The checks are what verify — and your latest attempt always counts.</p>
-              </div>
-              <div className="panel ob-tally">
-                {tally.map((t) => (
-                  <TallyRow
-                    key={t.title}
-                    skill={t.title}
-                    correct={t.correct}
-                    total={t.total}
-                    verified={t.verified}
-                  />
-                ))}
-              </div>
-              <div className="ob-ctas">
-                <button className="btn btn-primary" onClick={() => go("goal")}>
-                  Continue
-                </button>
-                {/* the retake affordance (2026-11-18): the in-funnel retake
-                    redirect retired — the retake lives on the focused
-                    /assessment route now */}
-                <Link className="link-sub" href="/assessment">
-                  Retake the check
-                </Link>
-              </div>
-              <p className="ob-fine">
-                NACE lists 8 competencies — Equity &amp; Inclusion is under review, so 7 are rated here.
-              </p>
-            </section>
-          );
-        })()}
-
         {/* ============ ⑤ Goal suggestion ============ */}
         {screen === "goal" && career && sug && (
           <section className="ob-screen">
-            <button className="ob-back" onClick={() => back("assessIntro")}>
-              <ArrowLeft size={14} aria-hidden="true" /> Back
-            </button>
             <div className="screen-head" style={{ marginTop: 12 }}>
               <h1>Set your first goal</h1>
               <p>One goal is enough to start. We picked it from your first gap.</p>

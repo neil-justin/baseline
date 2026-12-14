@@ -25,10 +25,6 @@ export type DraftStep =
   | "careers"
   | "quiz"
   | "cards"
-  | "verify"
-  | "assessIntro"
-  | "nace"
-  | "assessResult"
   | "goal"
   | "reveal";
 
@@ -48,14 +44,6 @@ export interface OnboardingDraft {
   careerId?: string;
   /** RIASEC answers: itemId → 1..5 (lib/fixtures/interest.ts item ids) */
   interest?: Record<string, number>;
-  /** Skills step: one pick per drawn QuestionCard slot (null = unanswered) */
-  vPicks?: (number | null)[];
-  vIndex?: number;
-  /** Assess step: the one-card cadence — running card index (0..41),
-   *  schema v2 (legacy v1 drafted `nacePage`, dropped on read). */
-  naceCard?: number;
-  naceLikert?: Record<string, number>;
-  naceMcq?: Record<string, number>;
 }
 
 export type OnboardingDraftPatch = Partial<Omit<OnboardingDraft, "version" | "studentId" | "savedAt">> & {

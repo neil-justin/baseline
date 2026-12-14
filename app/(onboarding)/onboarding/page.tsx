@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import Onboarding from "./Onboarding";
 import { requireStudent } from "@/lib/session";
-import { getStudentView } from "@/lib/db";
 import "./onboarding.css";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Getting started — Baseline",
   description:
-    "Five short steps: your background, your career, your skills, a competency check, one goal and a computed starting score.",
+    "Three short steps: your background, your career, and one goal — then your computed starting score.",
 };
 
 /** Onboarding ①–⑤ — markup from prototype/onboarding.html, copy from features/content/onboarding.md.
@@ -29,11 +27,5 @@ export default async function OnboardingPage({
 }) {
   const profile = await requireStudent();
   const { step } = await searchParams;
-  const { state } = await getStudentView(profile.studentId);
-  const retake = step === "assessIntro" && state.careerId !== null;
-  /* deprecated 2026-11-18: the retake sits on its own focused route now
-     (the /verify pattern) — the URL redirects so no stale link or
-     bookmark can serve the in-funnel retake */
-  if (retake) redirect("/assessment");
   return <Onboarding studentId={profile.studentId} program={profile.program} />;
 }

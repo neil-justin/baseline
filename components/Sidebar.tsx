@@ -32,7 +32,7 @@ const NAV = [
   { href: "/dashboard", icon: "space_dashboard", label: "Dashboard" },
   { href: "/career", icon: "work", label: "Careers" },
   { href: "/pathway", icon: "checklist", label: "My Plan" },
-  { href: "/assessments", icon: "fact_check", label: "Assessments" },
+  { href: "/assessments", icon: "fact_check", label: "Interest" },
   { href: "/prep", icon: "description", label: "Prep" },
   { href: "/profile", icon: "account_circle", label: "Profile" },
 ];

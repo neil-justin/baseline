@@ -1,19 +1,14 @@
 /**
- * Core rubric engine — ADR 0002 (amended 2026-10-29, interview cut): FIVE
- * channels, **ES 30 / SP 25 / TP 20 / AR 15 / CC 10** (`docs/adr/0002-rubric-re-lock.md`,
- * amendment section). Same half-down rounding convention as before.
+ * Core rubric engine — ADR 0008: FOUR channels,
+ * **SP 45 / TP 30 / AR 15 / CC 10**. The Employability channel was retired
+ * with the competency assessment; its weight moved to skill progress and
+ * training. Same half-down rounding convention as before.
  *
  * Channel formulas (recorded bases):
  *  SP = 45 × closed bars ÷ career skill-map size (M4 recipe-A semantics:
- *      self-report claims close a bar, flagged, and count — the live
- *      onboarding baseline IS claims + the verification quiz; demonstrated
+ *      self-report claims close a bar, flagged, and count; demonstrated
  *      provenance always rides the bar itself).
- *  ES = 30 × verified NACE competencies ÷ 7 — the E&I competency is excluded
- *      by recorded choice, so the assessment instrument covers exactly 7
- *      ("7 of 8, E&I excluded", onboarding-college-scope §③). Carried in
- *      `state.competencies`; a state without the field simply hasn't sat the
- *      assessment and reads ES 0 (no invented competency data anywhere).
- *  TP = 20 × closed stage-① "First 30 days" items ÷ 3 (the stage basis is
+ *  TP = 30 × closed stage-① "First 30 days" items ÷ 3 (the stage basis is
  *      unchanged; the internship/OJT answer and verified credentials join
  *      this channel as their surfaces ship — ADR 0002 re-anchor).
  *  AR — the 15-point channel splits THREE per-file factors (ADR 0002
