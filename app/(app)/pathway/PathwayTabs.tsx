@@ -65,10 +65,11 @@ const closedChip = (state: ClosedState) => {
 };
 
 /* the access-audit chip labels removed (user ruling: the audit lane
-   doesn't render) — access folds into the meta line as one word */
+   doesn't render) — access folds into the meta line as one word.
+   `account` omitted: cost already says "free" and the signup gate is
+   Coursera-implicit — "free, ~4 hrs, free (signup)" said free twice */
 const ACCESS_WORD: Record<string, string> = {
   direct: "self-serve",
-  account: "free (signup)",
   "exam-paid": "credential paid",
   /* AccessState graduated to lib/types (mockup/access.ts's `paid` and
      `unclassified` are gone): the suggested slot only ever holds the
@@ -302,7 +303,8 @@ export default function PathwayTabs({
                             <span className="vd2-resmeta">
                               {", "}
                               {node.material.cost}, {node.material.hrs}
-                              {node.material.access
+                              {node.material.access &&
+                              ACCESS_WORD[node.material.access]
                                 ? `, ${ACCESS_WORD[node.material.access]}`
                                 : ""}
                             </span>
