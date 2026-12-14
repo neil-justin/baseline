@@ -1,0 +1,139 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      domain:
+        description: Custom domain to alias the Vercel production deployment to (optional)
+        required: false
+        type: string
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  integration:
+    runs-on: ubuntu-latest
+    needs: unit
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: npm ci
+      - name: Start local Supabase (db + auth + rest)
+        run: supabase start
+      - name: Apply schema
+        run: |
+          source <(supabase status -o env)
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/schema.sql
+      - name: Behavioral tests inside the image
+        run: docker build --target test -t app-test .
+      - name: Build image
+        run: |
+          source <(supabase status -o env)
+          docker build -t "$IMAGE:ci" \
+            --build-arg NEXT_PUBLIC_SUPABASE_URL="$API_URL" \
+            --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY="$ANON_KEY" .
+      - name: Smoke test the container against the local stack
+        run: |
+          source <(supabase status -o env)
+          docker run -d --name app -p 3000:3000 \
+            --add-host host.docker.internal:host-gateway \
+            -e NEXT_PUBLIC_SUPABASE_URL=http://host.docker.internal:54321 \
+            -e NEXT_PUBLIC_SUPABASE_ANON_KEY="$ANON_KEY" \
+            -e SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY" \
+            "$IMAGE:ci"
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/ >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          docker logs app
+          exit 1
+
+  image:
+    runs-on: ubuntu-latest
+    needs: [unit, integration]
+    if: github.event_name != 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/metadata-action@v5
+        id: meta
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=ref,event=branch
+            type=semver,pattern={{version}}
+            type=sha
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            NEXT_PUBLIC_SUPABASE_URL=${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+            NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy-vercel:
+    runs-on: ubuntu-latest
+    needs: [unit, integration]
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm install --global vercel@latest
+      - run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+      - run: vercel build --prod --token="$VERCEL_TOKEN"
+      - name: Deploy and alias
+        env:
+          DOMAIN: ${{ inputs.domain }}
+        run: |
+          url=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN" | tail -n 1)
+          echo "Deployed to $url"
+          if [ -n "$DOMAIN" ]; then
+            vercel alias set "$url" "$DOMAIN" --token="$VERCEL_TOKEN"
+          fi
