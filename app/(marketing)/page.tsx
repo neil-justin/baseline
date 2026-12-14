@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Baseline — know exactly where you stand",
   description:
-    "Know where you stand for your first career — a readiness score for 36 Philippine careers, computed from checks you actually pass, with a ranked path for every gap.",
+    "Know where you stand for your first career — a readiness score from skills you build, careers ranked by your degree and interests, with a ranked path for every gap.",
 };
 
 /**
@@ -48,11 +48,10 @@ async function authedRedirect(): Promise<void> {
 /** How-it-works step visuals: real catalog names, no invented careers. */
 const STEP_CAREER_IDS = ["swd", "book", "csr"] as const;
 
-/** The five channels in rubric order, with each channel's share as the bar fill. */
+/** The four channels in rubric order, with each channel's share as the bar fill. */
 const CHANNEL_BARS = [
-  { n: "Skill progress", pct: 25 },
-  { n: "Employability", pct: 30 },
-  { n: "Training", pct: 20 },
+  { n: "Skill progress", pct: 45 },
+  { n: "Training", pct: 30 },
   { n: "Application", pct: 15 },
   { n: "Direction", pct: 10 },
 ] as const;
@@ -65,7 +64,7 @@ const FAQS = [
   },
   {
     q: "What counts toward the score?",
-    a: "Only checks you actually pass: the competency assessment, verified skills, checked resources, and credentials verified against your record. What you claim alone stays visible but never closes a gap.",
+    a: "Skills close as you complete resources: mark a course done, pass its check, or declare a credential. What you claim alone stays visible but never closes a gap.",
   },
   {
     q: "Who can see my record?",
@@ -130,7 +129,7 @@ export default async function LandingPage() {
               </a>
             </div>
             <p className="m-note">
-              {CATALOG_TOTAL} careers, four tracks, five channels, scored
+              {CATALOG_TOTAL} careers, four tracks, four channels, scored
               honestly
             </p>
           </Reveal>
@@ -165,7 +164,7 @@ export default async function LandingPage() {
               </span>
               <div>
                 <b>One score out of 100</b>
-                <p>computed from your own records — never self-report alone.</p>
+                <p>from skills you build — finished courses and passed checks count.</p>
               </div>
             </Reveal>
             <Reveal as="div" className="m-fact" delay={90}>
@@ -175,8 +174,8 @@ export default async function LandingPage() {
               <div>
                 <b>{CATALOG_TOTAL} careers, four tracks</b>
                 <p>
-                  IT, business, accounting, and office — mapped from
-                  Philippine labor-demand reports.
+                  IT, business, accounting, and office — gated by your degree,
+                  ranked by your interest profile.
                 </p>
               </div>
             </Reveal>
@@ -208,17 +207,16 @@ export default async function LandingPage() {
             <div className="m-feat-copy">
               <h3>See your readiness as one number.</h3>
               <p>
-                The Career Readiness Index covers five channels, written out
-                in plain words: skill progress, employability skills,
-                training progress, application readiness, and career
-                clarity.
+                The Career Readiness Index covers four channels, written out
+                in plain words: skill progress, training progress,
+                application readiness, and career clarity.
               </p>
             </div>
             <figure className="m-shot">
               {/* eslint-disable-next-line @next/next/no-img-element -- static local asset */}
               <img
                 src="/shots/dashboard.png"
-                alt="The Baseline dashboard: a 61 out of 100 Career Readiness Index with five channel scores and the next plan items"
+                alt="The Baseline dashboard: readiness score with its channel scores and the next plan items"
                 width={1440}
                 height={900}
                 loading="lazy"
@@ -228,11 +226,11 @@ export default async function LandingPage() {
 
           <div className="m-feat m-flip">
             <div className="m-feat-copy">
-              <h3>Find the career that fits what you can already do.</h3>
+              <h3>Find the career your degree and interests point to.</h3>
               <p>
-                Careers are ranked by the skills you share with each role,
+                Careers under your degree, ranked by your interest profile —
                 with the full skill map and entry path on the same page.
-                Switching direction later? Verified skills travel with you.
+                Switching direction later? Proven skills travel with you.
               </p>
             </div>
             <figure className="m-shot">
@@ -251,8 +249,9 @@ export default async function LandingPage() {
             <div className="m-feat-copy">
               <h3>A plan that ranks itself.</h3>
               <p>
-                Your gaps become ranked steps — courses, certificates, and
-                assessments with prices and hours shown up front.
+                Your gaps become ranked steps — courses and certificates with
+                hours shown up front. Mark each course done as you finish
+                it, and your skill progress moves.
               </p>
             </div>
             <figure className="m-shot">
@@ -260,27 +259,6 @@ export default async function LandingPage() {
               <img
                 src="/shots/pathway.png"
                 alt="My Plan — the pathway walk in Baseline: ranked skill steps with resources, prices, and hours shown up front"
-                width={1440}
-                height={900}
-                loading="lazy"
-              />
-            </figure>
-          </div>
-
-          <div className="m-feat m-flip">
-            <div className="m-feat-copy">
-              <h3>Prove it again — latest attempt counts.</h3>
-              <p>
-                The employability check and the role-based skill checks live
-                in one place. A re-take replaces your result — the score
-                reads your latest sitting, never a best-ever.
-              </p>
-            </div>
-            <figure className="m-shot">
-              {/* eslint-disable-next-line @next/next/no-img-element -- static local asset */}
-              <img
-                src="/shots/assessments.png"
-                alt="Assessments in Baseline: the NACE competency card reading 7 of 7 verified and the per-skill verification list"
                 width={1440}
                 height={900}
                 loading="lazy"
@@ -314,8 +292,8 @@ export default async function LandingPage() {
             <div className="m-feat-copy">
               <h3>Your whole record, in one place.</h3>
               <p>
-                Your score's five channels, every skill with its actual
-                source — verified, checked, or still open — and your account
+                Your score's four channels, every skill with its actual
+                source — finished, checked, or still open — and your account
                 controls. The same record your counselor reads: nothing to
                 keep in sync.
               </p>
@@ -324,7 +302,7 @@ export default async function LandingPage() {
               {/* eslint-disable-next-line @next/next/no-img-element -- static local asset */}
               <img
                 src="/shots/profile.png"
-                alt="Profile in Baseline: the 61 out of 100 score with its five channel bars and the per-skill source list"
+                alt="Profile in Baseline: the readiness score with its channel bars and your credentials"
                 width={1440}
                 height={900}
                 loading="lazy"
@@ -348,9 +326,9 @@ export default async function LandingPage() {
               <div>
                 <h3>Pick your career</h3>
                 <p className="m-mech">
-                  Choose from {CATALOG_TOTAL} careers mapped from Philippine
-                  labor-demand reports. Each one lists its skills and entry
-                  paths.
+                  Choose from {CATALOG_TOTAL} careers under your degree —
+                  ranked by your interest profile. Each one lists its skills
+                  and entry paths.
                 </p>
                 <p className="m-viz" aria-hidden="true">
                   {STEP_CAREER_IDS.map((id) => {
@@ -369,8 +347,9 @@ export default async function LandingPage() {
               <div>
                 <h3>Close your gaps</h3>
                 <p className="m-mech">
-                  readiness, and career direction. The Plan ranks what to
-                  close next — free and paid courses, with prices shown.
+                  The Plan ranks what to close next — free and paid courses,
+                  with hours shown. Mark each done and your skill progress
+                  moves.
                 </p>
                 <div className="m-viz m-bars" aria-hidden="true">
                   {CHANNEL_BARS.map((b) => (
@@ -395,11 +374,10 @@ export default async function LandingPage() {
                 </p>
                 <p className="m-viz" aria-hidden="true">
                   <span className="m-chip m-cg">
-                    <Check size={11} aria-hidden="true" /> verified — closes the
-                    gap
+                    <Check size={11} aria-hidden="true" /> course marked done
                   </span>
                   <span className="m-chip m-cb">
-                    <CheckCheck size={11} aria-hidden="true" /> checked resource
+                    <CheckCheck size={11} aria-hidden="true" /> check passed
                   </span>
                   <span className="m-chip">claimed — never closes alone</span>
                 </p>
@@ -425,7 +403,7 @@ export default async function LandingPage() {
                 to keep — what the student does is what you see.
               </li>
               <li>
-                <b>Only checks close a gap.</b>
+                <b>Finished courses and passed checks close gaps.</b>
               </li>
               <li>
                 <b>Data handled cleanly.</b> Students can export or erase
@@ -459,9 +437,9 @@ export default async function LandingPage() {
       {/* ── trust ribbon ── */}
       <section className="m-trust" aria-label="Where the facts come from">
         <div className="m-cap m-trustrow">
-          <span>Careers mapped from Philippine labor-demand reports</span>
-          <span>Skills anchored to national career-framework standards</span>
-          <span>Checks verify — claims never count alone</span>
+          <span>Careers gated by your degree, ranked by your interests</span>
+          <span>Skills sourced from O*NET role maps</span>
+          <span>Finished courses count — claims alone don't close gaps</span>
           <span>Your data stays yours — export or erase anytime</span>
         </div>
       </section>
