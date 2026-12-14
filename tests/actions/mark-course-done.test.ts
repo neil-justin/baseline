@@ -7,7 +7,7 @@ import type { StudentState } from "../../lib/types.ts";
 // resolve; register the test-only resolver before importing them.
 register("../helpers/node-alias-loader.mjs", import.meta.url);
 
-const { markCourseDone } = await import("../../lib/actions.ts");
+const { markCourseDone, markCourseUndone } = await import("../../lib/actions.ts");
 const { getCareer } = await import("../../lib/fixtures/catalog.ts");
 const { computeScore } = await import("../../lib/engines/score.ts");
 
@@ -75,6 +75,48 @@ test("marking a course done rejects a skill not on the career map", () => {
 
   // act
   const result = markCourseDone(state, skill);
+
+  // assert
+  assert.ok(result.error);
+  assert.deepEqual(result.state.bars, barsBefore);
+});
+
+test("unmarking a course reopens the skill and lowers SP", () => {
+  // arrange
+  const skill = career.skills[0].name;
+  const state = markCourseDone(swdState({}), skill).state;
+  const spBefore = scoreOf(state).sp;
+
+  // act
+  const result = markCourseUndone(state, skill);
+
+  // assert
+  assert.ok(!(skill in result.state.bars));
+  assert.ok(scoreOf(result.state).sp < spBefore);
+});
+
+test("unmarking does not reopen a verified skill", () => {
+  // arrange
+  const skill = career.skills[0].name;
+  const state = swdState({ [skill]: { source: "verified" } });
+  const barsBefore = structuredClone(state.bars);
+
+  // act
+  const result = markCourseUndone(state, skill);
+
+  // assert
+  assert.equal(result.state.bars[skill].source, "verified");
+  assert.deepEqual(result.state.bars, barsBefore);
+});
+
+test("unmarking a skill not on the career map errors and changes nothing", () => {
+  // arrange
+  const skill = `${career.skills[0].name} (not on this map)`;
+  const state = swdState({ [career.skills[0].name]: { source: "checked" } });
+  const barsBefore = structuredClone(state.bars);
+
+  // act
+  const result = markCourseUndone(state, skill);
 
   // assert
   assert.ok(result.error);

@@ -105,15 +105,16 @@ export default function PathwayTabs({
 }) {
   const router = useRouter();
   const [doneBusy, setDoneBusy] = useState<string | null>(null);
-  /* mark-as-done (self-marked completion): closes the skill → SP rises */
-  const markDone = async (skill: string) => {
+  /* mark-as-done toggle (self-marked completion): done closes the skill
+     (SP rises); unmark reopens it (SP falls back) */
+  const markDone = async (skill: string, done: boolean) => {
     if (doneBusy) return;
     setDoneBusy(skill);
     try {
       const res = await fetch("/api/course-done", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ skill }),
+        body: JSON.stringify({ skill, done }),
       });
       if (res.ok) router.refresh();
     } finally {
@@ -337,9 +338,21 @@ export default function PathwayTabs({
                               type="button"
                               className="btn btn-ghost vd2-done-btn"
                               disabled={doneBusy !== null}
-                              onClick={() => markDone(node.skill)}
+                              onClick={() => markDone(node.skill, true)}
                             >
                               {doneBusy === node.skill ? "Marking…" : "Mark course done"}
+                            </button>
+                          </span>
+                        ) : null}
+                        {node.state === "checked" ? (
+                          <span className="vd2-done">
+                            <button
+                              type="button"
+                              className="btn btn-ghost vd2-done-btn"
+                              disabled={doneBusy !== null}
+                              onClick={() => markDone(node.skill, false)}
+                            >
+                              {doneBusy === node.skill ? "Unmarking…" : "Mark not done"}
                             </button>
                           </span>
                         ) : null}

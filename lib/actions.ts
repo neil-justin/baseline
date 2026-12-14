@@ -348,6 +348,38 @@ export function markCourseDone(state: StudentState, skill: string): ActionResult
   return { state: next, note: "course marked done" };
 }
 
+/**
+ * Undo a self-marked course completion — reopens a ·✓✓checked bar (SP falls
+ * back). Verified bars are never reopened here (they came from a quiz/check,
+ * not the toggle); claimed bars aren't course completions either.
+ */
+export function markCourseUndone(state: StudentState, skill: string): ActionResult {
+  const career = getCareer(state.careerId);
+  if (!career || !career.skills.some((s) => s.name === skill)) {
+    return { state, error: "skill not on this career's map" };
+  }
+  if (state.bars[skill]?.source !== "checked") {
+    return { state, note: "not a checked course completion" };
+  }
+  const bars = { ...state.bars };
+  delete bars[skill];
+  const provenArchive = { ...state.provenArchive };
+  if (provenArchive[skill]?.source === "checked") delete provenArchive[skill];
+  let next: StudentState = { ...state, bars, provenArchive };
+  // stage-①: resume the queue slot the close consumed (if it ranks back in)
+  const queue = stageOne(career, openSkills(career, bars)).queue;
+  next = {
+    ...next,
+    stageOneQueue: queue,
+    stageOneDone: queue.includes(skill) && next.stageOneDone > 0 ? next.stageOneDone - 1 : next.stageOneDone,
+  };
+  next.events = [
+    ...next.events,
+    { date: nowStamp(), kind: "bar-reopened", detail: `${skill} reopened — course unmarked`, source: "checked" },
+  ];
+  return { state: next, note: "course unmarked" };
+}
+
 function RESOURCES_LOOKUP(resourceId: string): Resource | undefined {
   return RESOURCES.find((r) => r.id === resourceId);
 }

@@ -35,6 +35,7 @@ export type DemoEventKind =
   | "check-passed"
   | "check-failed"
   | "bar-closed"
+  | "bar-reopened" // a self-marked course completion was undone (My Plan toggle)
   | "goal-completed"
   | "goal-set"
   | "career-switched"
