@@ -64,6 +64,8 @@ export default function Loading() {
                 {r % 2 === 0 ? (
                   <span className="skel" style={{ width: "min(210px, 100%)", height: 13, marginTop: 12, display: "block" }} />
                 ) : null}
+                {/* mark-course-done button slot on open nodes */}
+                <span className="skel" style={{ width: 124, height: 30, borderRadius: 8, marginTop: 12, display: "block" }} />
               </div>
             </li>
           ))}

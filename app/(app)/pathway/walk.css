@@ -384,13 +384,9 @@
   background: #fff;
   max-width: 260px;
 }
-/* §6.2 honest micro-line (state-bearing grey = ink2, ≥ floor) */
-.v7plan .vd2-nocheck {
-  display: block;
-  font: 400 11px/1.4 Roboto, system-ui, sans-serif;
-  color: var(--mk-ink2);
-  margin-top: 2px;
-}
+/* mark-course-done action row */
+.v7plan .vd2-done { display: block; margin-top: 8px; }
+.v7plan .vd2-done-btn { padding: 6px 12px; font-size: 12.5px; }
 
 /* ── the student-facing lane (user ruling: the audit lane doesn't render)
    learn line = the authored per-claim sentence, why this resource teaches

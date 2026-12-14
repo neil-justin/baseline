@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Check, CheckCheck } from "lucide-react";
 import type { WalkNode, WalkView } from "@/lib/engines/walk";
 import "./walk.css";
@@ -102,6 +103,24 @@ export default function PathwayTabs({
   undecided: boolean;
   walk: WalkView | null;
 }) {
+  const router = useRouter();
+  const [doneBusy, setDoneBusy] = useState<string | null>(null);
+  /* mark-as-done (self-marked completion): closes the skill → SP rises */
+  const markDone = async (skill: string) => {
+    if (doneBusy) return;
+    setDoneBusy(skill);
+    try {
+      const res = await fetch("/api/course-done", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ skill }),
+      });
+      if (res.ok) router.refresh();
+    } finally {
+      setDoneBusy(null);
+    }
+  };
+
   /* the working-on marker — component-local only, defaults empty */
   const [working, setWorking] = useState<ReadonlySet<string>>(new Set());
   const toggle = (id: string) =>
@@ -312,8 +331,17 @@ export default function PathwayTabs({
                             your adviser.
                           </span>
                         ) : null}
-                        {node.state === "open" && node.noCheck && node.material ? (
-                          <span className="vd2-nocheck">No platform check yet</span>
+                        {node.state === "open" && node.material ? (
+                          <span className="vd2-done">
+                            <button
+                              type="button"
+                              className="btn btn-ghost vd2-done-btn"
+                              disabled={doneBusy !== null}
+                              onClick={() => markDone(node.skill)}
+                            >
+                              {doneBusy === node.skill ? "Marking…" : "Mark course done"}
+                            </button>
+                          </span>
                         ) : null}
                       </div>
                       {/* the personal overlay register — digits stay plain

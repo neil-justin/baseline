@@ -315,6 +315,39 @@ export function submitCheck(state: StudentState, resourceId: string, answers: nu
   return { state: next, note: "passed" };
 }
 
+/**
+ * Mark a course done (self-marked completion, ADR 0007 step 8) — closes the
+ * skill as ·✓✓checked so SP rises (score.ts counts closed bars). Never
+ * downgrades a verified bar; a claimed bar upgrades. Mirrors submitCheck's
+ * stage-① tick so TP moves with the same close.
+ */
+export function markCourseDone(state: StudentState, skill: string): ActionResult {
+  const career = getCareer(state.careerId);
+  if (!career || !career.skills.some((s) => s.name === skill)) {
+    return { state, error: "skill not on this career's map" };
+  }
+  if (state.bars[skill]?.source === "verified") {
+    return { state, note: "already verified" };
+  }
+  const wasOpen = !(skill in state.bars);
+  let next: StudentState = {
+    ...state,
+    bars: { ...state.bars, [skill]: { source: "checked" as const } },
+    provenArchive: { ...state.provenArchive, [skill]: { source: "checked" as const } },
+  };
+  if (wasOpen) {
+    const queue = next.stageOneQueue ?? stageOne(career, openSkills(career, next.bars)).queue;
+    if (queue.includes(skill)) {
+      next = { ...next, stageOneDone: next.stageOneDone + 1, stageOneQueue: queue.filter((q) => q !== skill) };
+    }
+  }
+  next.events = [
+    ...next.events,
+    { date: nowStamp(), kind: "bar-closed", detail: `${skill} closed — course marked done`, source: "checked" },
+  ];
+  return { state: next, note: "course marked done" };
+}
+
 function RESOURCES_LOOKUP(resourceId: string): Resource | undefined {
   return RESOURCES.find((r) => r.id === resourceId);
 }

@@ -25,7 +25,6 @@
  * Plan build (bars already carry the ·✓ source; the walk renders no
  * separate transferred line).
  */
-import { CHECK_SKILL } from "@/lib/fixtures/checks";
 import { pickMaterial } from "@/lib/engines/suggestions";
 import { roundHalfDown, WEIGHTS } from "@/lib/engines/score";
 import type { AccessState, BarSource, Career, Resource } from "@/lib/types";
@@ -48,10 +47,6 @@ export interface WalkNode {
      *  one word (spec §6; the audit lane does not render) */
     access: AccessState | null;
   } | null;
-  hasCheck: boolean;
-  /** honest micro-line flag (§6.2): open row whose material has no
-   *  platform check pairing */
-  noCheck: boolean;
   startHere: boolean;
   /** claims that exist but failed the audit gates */
   unvetted: number;
@@ -100,7 +95,6 @@ export function buildWalk(
 
     const pick = pickMaterial(career, s.name);
     const res = pick.resource;
-    const hasCheck = res != null && CHECK_SKILL[res.id] === s.name;
     return {
       skill: s.name,
       what: s.what,
@@ -117,8 +111,6 @@ export function buildWalk(
             access: pick.access,
           }
         : null,
-      hasCheck,
-      noCheck: open && !hasCheck,
       startHere: false,
       unvetted: pick.unvetted,
     };
