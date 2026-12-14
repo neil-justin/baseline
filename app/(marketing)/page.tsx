@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Baseline — know exactly where you stand",
   description:
-    "Know where you stand for your first career — a readiness score from skills you build and rate yourself, careers filtered by your degree and ranked by your interests, with a step-by-step path for every gap.",
+    "Know where you stand for your first career — a readiness score from skills you build, careers filtered by your degree and ranked by your interests, with a step-by-step path for every gap.",
 };
 
 /**
@@ -64,7 +64,7 @@ const FAQS = [
   },
   {
     q: "What counts toward the score?",
-    a: "Skills close as you complete resources: mark a course done, pass its check, or declare a credential your counselor verifies. Skills you rate as your own during setup count toward your score too, but they stay flagged as claimed — never passed off as proven.",
+    a: "Skills close as you complete resources: mark a course done, pass its check, or declare a credential your counselor verifies. Already know a skill? Mark it done in your plan and it counts.",
   },
   {
     q: "Who can see my record?",
@@ -72,7 +72,7 @@ const FAQS = [
   },
   {
     q: "How long does the first check take?",
-    a: "One sitting, self-paced — a short interest check, picking your direction, and rating your skills. You can stop and come back anytime; your answers save as you go.",
+    a: "One sitting, self-paced — a short interest check and picking your direction. You can stop and come back anytime; your answers save as you go.",
   },
   {
     q: "What happens to my data?",
@@ -123,9 +123,9 @@ export default async function LandingPage({
               Walk into your first career <em>ready</em> — not just qualified.
             </h1>
             <p className="m-lede">
-              One self-paced check — your interests, your degree, and how
-              you rate your own skills — becomes an honest score out of
-              100, and a step-by-step plan for closing the gap.
+              One self-paced check — your interests and your degree —
+              becomes an honest score out of 100, and a step-by-step plan
+              for closing the gap.
             </p>
             <div className="m-ctas">
               <a className="m-pill m-fill m-lg" href="/signup">
@@ -174,7 +174,7 @@ export default async function LandingPage({
               </span>
               <div>
                 <b>One score out of 100</b>
-                <p>from skills you build and rate yourself — finished courses and passed checks prove a skill; claims stay flagged.</p>
+                <p>from skills you build — finished courses and passed checks prove a skill.</p>
               </div>
             </Reveal>
             <Reveal as="div" className="m-fact" delay={90}>
@@ -389,7 +389,7 @@ export default async function LandingPage({
                   <span className="m-chip m-cb">
                     <CheckCheck size={11} aria-hidden="true" /> check passed
                   </span>
-                  <span className="m-chip">claimed — flagged as self-reported</span>
+                  <span className="m-chip">credential verified by your counselor</span>
                 </p>
               </div>
             </div>
@@ -413,7 +413,7 @@ export default async function LandingPage({
                 to keep — what the student does is what you see.
               </li>
               <li>
-                <b>Finished courses and passed checks prove skills; claims stay flagged.</b>
+                <b>Finished courses and passed checks prove skills.</b>
               </li>
               <li>
                 <b>Data handled cleanly.</b> Students can export or erase
@@ -449,7 +449,7 @@ export default async function LandingPage({
         <div className="m-cap m-trustrow">
           <span>Careers gated by your degree, ranked by your interests</span>
           <span>Most skill maps sourced from O*NET role maps</span>
-          <span>Finished courses and passed checks prove skills — claims stay flagged</span>
+          <span>Finished courses and passed checks prove your skills</span>
           <span>Your data stays yours — export or erase anytime</span>
         </div>
       </section>
